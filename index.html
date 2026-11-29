@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Nov 29, 8:29 AM';</script>
+<script>window.__plannerBuild = 'Nov 29, 8:46 AM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -220,6 +220,18 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </sc-if>
 <sc-if value="{{bg.empty}}" hint-placeholder-val="{{ false }}">
 <button onClick="{{bg.fill}}" onDragOver="{{allowDrop}}" onDrop="{{bg.drop}}" style="height: 40px; border: 1.5px dashed {{b3Line}}; border-radius: 8px; background: {{bg.bg}}; font-size: calc(13px * {{fsK}}); color: {{b3Muted}}; text-align: left; padding: 0 10px">{{bg.num}}. {{bg.hint}}</button>
+<sc-if value="{{bg.picking}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; max-height: 240px; overflow-y: auto; background: #FFFFFF; border: 1px solid {{b3Line}}; border-radius: 8px; margin-top: -2px">
+<sc-for list="{{bg.cands}}" as="bc" hint-placeholder-count="3">
+<button onClick="{{bc.pick}}" style="flex: none; display: flex; align-items: center; gap: 8px; min-height: 40px; border: 0; border-bottom: 1px solid #F1EBDD; background: transparent; padding: 0 10px; text-align: left; font: inherit">
+<span style="flex: 1; min-width: 0; font-size: calc(14px * {{fsK}}); color: #2B2722; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{bc.title}}</span>
+<span style="flex: none; font-size: calc(12px * {{fsK}}); color: {{bc.whenFg}}">{{bc.when}}</span>
+</button>
+</sc-for>
+<sc-if value="{{bg.noCands}}" hint-placeholder-val="{{ false }}"><span style="padding: 10px; font-size: calc(13px * {{fsK}}); color: #7A7064">Nothing else is planned for this week yet.</span></sc-if>
+<button onClick="{{bg.closePick}}" style="flex: none; align-self: flex-end; height: 32px; border: 0; background: transparent; padding: 0 10px; font-size: calc(12.5px * {{fsK}}); font-weight: 700; color: {{b3Accent}}">Close</button>
+</div>
+</sc-if>
 </sc-if>
 </sc-for>
 </div>
@@ -467,7 +479,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <div style="display: flex; align-items: center; gap: 6px; min-height: 34px">
 <span aria-hidden="true" style="width: 20px; flex: none; text-align: center; color: #B9AF9C; font-size: calc(16px * {{fsK}})">+</span>
 <label for="{{t.clAddId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Add checklist items</label>
-<textarea id="{{t.clAddId}}" rows="1" value="{{t.clDraft}}" onChange="{{t.clOnDraft}}" onInput="{{t.clOnDraft}}" onKeyDown="{{t.clKey}}" placeholder="Add an item, or paste a whole list" style="flex: 1; min-width: 0; height: {{tAddH}}px; box-sizing: border-box; border: 0; border-bottom: 1px dashed #E2D8C4; border-radius: 6px 6px 0 0; background: transparent; padding: 5px 8px; font: inherit; font-size: calc({{tAreaFs}}px * {{fsK}}); line-height: calc({{tAddH}}px - 12px); color: #2B2722; resize: none; overflow: hidden; outline-color: {{TK.tA0526A}}"></textarea>
+<textarea id="{{t.clAddId}}" rows="1" value="{{t.clDraft}}" onChange="{{t.clOnDraft}}" onInput="{{t.clOnDraft}}" onKeyDown="{{t.clKey}}" onBlur="{{t.clBlur}}" placeholder="Add an item, or paste a whole list" style="flex: 1; min-width: 0; height: {{tAddH}}px; box-sizing: border-box; border: 0; border-bottom: 1px dashed #E2D8C4; border-radius: 6px 6px 0 0; background: transparent; padding: 5px 8px; font: inherit; font-size: calc({{tAreaFs}}px * {{fsK}}); line-height: calc({{tAddH}}px - 12px); color: #2B2722; resize: none; overflow: hidden; outline-color: {{TK.tA0526A}}"></textarea>
 </div>
 <sc-if value="{{t.clAsk}}" hint-placeholder-val="{{ false }}">
 <div role="status" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #E2F1E7; border-radius: 10px; padding: 8px 10px; margin-top: 4px">
@@ -628,7 +640,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <div style="display: flex; align-items: center; gap: 6px; min-height: 34px">
 <span aria-hidden="true" style="width: 20px; flex: none; text-align: center; color: #B9AF9C; font-size: calc(16px * {{fsK}})">+</span>
 <label for="{{t.clAddId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Add checklist items</label>
-<textarea id="{{t.clAddId}}" rows="1" value="{{t.clDraft}}" onChange="{{t.clOnDraft}}" onInput="{{t.clOnDraft}}" onKeyDown="{{t.clKey}}" placeholder="Add an item, or paste a whole list" style="flex: 1; min-width: 0; height: {{tAddH}}px; box-sizing: border-box; border: 0; border-bottom: 1px dashed #E2D8C4; border-radius: 6px 6px 0 0; background: transparent; padding: 5px 8px; font: inherit; font-size: calc({{tAreaFs}}px * {{fsK}}); line-height: calc({{tAddH}}px - 12px); color: #2B2722; resize: none; overflow: hidden; outline-color: {{TK.tA0526A}}"></textarea>
+<textarea id="{{t.clAddId}}" rows="1" value="{{t.clDraft}}" onChange="{{t.clOnDraft}}" onInput="{{t.clOnDraft}}" onKeyDown="{{t.clKey}}" onBlur="{{t.clBlur}}" placeholder="Add an item, or paste a whole list" style="flex: 1; min-width: 0; height: {{tAddH}}px; box-sizing: border-box; border: 0; border-bottom: 1px dashed #E2D8C4; border-radius: 6px 6px 0 0; background: transparent; padding: 5px 8px; font: inherit; font-size: calc({{tAreaFs}}px * {{fsK}}); line-height: calc({{tAddH}}px - 12px); color: #2B2722; resize: none; overflow: hidden; outline-color: {{TK.tA0526A}}"></textarea>
 </div>
 <sc-if value="{{t.clAsk}}" hint-placeholder-val="{{ false }}">
 <div role="status" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #E2F1E7; border-radius: 10px; padding: 8px 10px; margin-top: 4px">
@@ -968,7 +980,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 </sc-if>
 <sc-if value="{{showTrayWeek}}" hint-placeholder-val="{{ true }}">
-<div onDragOver="{{trayOver}}" onDrop="{{trayDrop}}" style="flex: none; display: flex; flex-direction: column; margin-bottom: 14px; background: {{trayHot}}; border: 1px solid {{trayBorder}}; border-radius: 10px; overflow: hidden">
+<div onDragOver="{{trayOver}}" onDrop="{{trayDrop}}" style="flex: {{trayWkFlex}}; min-height: {{trayWkMin}}; display: flex; flex-direction: column; margin-bottom: 14px; background: {{trayHot}}; border: 1px solid {{trayBorder}}; border-radius: 10px; overflow: hidden">
 <button onClick="{{toggleTray}}" aria-expanded="{{trayExpanded}}" style="height: 34px; display: flex; align-items: center; gap: 8px; border: 0; background: transparent; padding: 0 10px; text-align: left; color: #4A443B">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
 <span style="font-size: calc(12px * {{fsK}}); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase">{{trayTitle}}</span>
@@ -977,7 +989,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="transform: {{trayChevron}}"><path d="M6 15l6-6 6 6"></path></svg>
 </button>
 <sc-if value="{{trayOpen}}" hint-placeholder-val="{{ true }}">
-<div class="scrollbox" style="max-height: 168px; overflow-y: auto; padding: 0 6px 6px">
+<div class="scrollbox" style="max-height: {{trayWkMaxH}}; flex: 1; min-height: 0; overflow-y: auto; padding: 0 6px 6px">
 <sc-for list="{{trayRows}}" as="tr" hint-placeholder-count="3">
 <div draggable="true" onDragStart="{{tr.dragStart}}" onDragEnd="{{dragEnd}}" style="display: flex; align-items: center; gap: 6px; min-height: calc(36px * {{rowK}}); padding: 0 2px 0 4px; border-top: 1px solid #E8DFCC; cursor: grab">
 <sc-if value="{{tr.isBig3}}" hint-placeholder-val="{{ false }}">
@@ -3906,7 +3918,7 @@ Salsa" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px
 <div style="display: flex; align-items: center; gap: 6px; min-height: 34px">
 <span aria-hidden="true" style="width: 20px; flex: none; text-align: center; color: #B9AF9C; font-size: calc(16px * {{fsK}})">+</span>
 <label for="{{t.clAddId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Add checklist items</label>
-<textarea id="{{t.clAddId}}" rows="1" value="{{t.clDraft}}" onChange="{{t.clOnDraft}}" onInput="{{t.clOnDraft}}" onKeyDown="{{t.clKey}}" placeholder="Add an item, or paste a whole list" style="flex: 1; min-width: 0; height: {{tAddH}}px; box-sizing: border-box; border: 0; border-bottom: 1px dashed #E2D8C4; border-radius: 6px 6px 0 0; background: transparent; padding: 5px 8px; font: inherit; font-size: calc({{tAreaFs}}px * {{fsK}}); line-height: calc({{tAddH}}px - 12px); color: #2B2722; resize: none; overflow: hidden; outline-color: {{TK.tA0526A}}"></textarea>
+<textarea id="{{t.clAddId}}" rows="1" value="{{t.clDraft}}" onChange="{{t.clOnDraft}}" onInput="{{t.clOnDraft}}" onKeyDown="{{t.clKey}}" onBlur="{{t.clBlur}}" placeholder="Add an item, or paste a whole list" style="flex: 1; min-width: 0; height: {{tAddH}}px; box-sizing: border-box; border: 0; border-bottom: 1px dashed #E2D8C4; border-radius: 6px 6px 0 0; background: transparent; padding: 5px 8px; font: inherit; font-size: calc({{tAreaFs}}px * {{fsK}}); line-height: calc({{tAddH}}px - 12px); color: #2B2722; resize: none; overflow: hidden; outline-color: {{TK.tA0526A}}"></textarea>
 </div>
 <sc-if value="{{t.clAsk}}" hint-placeholder-val="{{ false }}">
 <div role="status" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #E2F1E7; border-radius: 10px; padding: 8px 10px; margin-top: 4px">
@@ -7558,6 +7570,7 @@ class Component extends DCLogic {
     clearTimeout(this.toastTimer); this.toastTimer = setTimeout(() => this.setState({ toast: null }), 4000);
   }
   closeTaskEdit(id) {
+    if (this.state.clDraftFor === id && String(this.state.clDraft || '').trim()) { this.clAdd(id, this.state.clDraft); this.state.clDraft = ''; }
     const s = this.state, o = this._editOrig && this._editOrig.id === id ? this._editOrig : null; this._editOrig = null;
     const t = s.tasks.find(x => x.id === id);
     const tasks = t && t.title !== String(t.title || '').trim() ? s.tasks.map(x => x.id === id ? Object.assign({}, x, { title: String(x.title).trim() || o && o.task.title || x.title }) : x) : s.tasks;
@@ -8458,6 +8471,7 @@ class Component extends DCLogic {
       }),
       clAddId: 'cka-' + t.id, clDraft: s.clDraftFor === t.id ? (s.clDraft || '') : '',
       clOnDraft: (e) => { const v = e.target.value; if (/\n/.test(v)) { this.clAdd(t.id, v); this.setState({ clDraftFor: t.id }); return; } this.setState({ clDraft: v, clDraftFor: t.id }); },
+      clBlur: (e) => { const v = String((e && e.target && e.target.value) || '').trim(); if (!v) return; this.clAdd(t.id, v); this.setState({ clDraftFor: t.id, clDraft: '' }); },
       clKey: (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); const v = (e.target && e.target.value) || (this.state.clDraftFor === t.id ? this.state.clDraft : ''); this.clAdd(t.id, v); this.setState({ clDraftFor: t.id, clDraft: '' }); } },
       clAddBtn: () => { this.clAdd(t.id, this.state.clDraftFor === t.id ? this.state.clDraft : ''); },
       clAsk: s.clAsk === t.id,
@@ -9739,7 +9753,7 @@ class Component extends DCLogic {
     const b3ids = s.big3ByWeek[ws] || [];
     const big3 = [0, 1, 2].map(k => {
       const t = b3ids[k] ? taskById[b3ids[k]] : null;
-      const fill = () => { if (wSel) this.setBig3(ws, k, wSel.id); };
+      const fill = () => { if (wSel) { this.setBig3(ws, k, wSel.id); return; } this.setState({ b3Pick: (this.state.b3Pick && this.state.b3Pick.k === k && this.state.b3Pick.ws === ws) ? null : { ws: ws, k: k } }); };
       const drop = (e) => {
         e.preventDefault();
         const d = this.drag;
@@ -9747,7 +9761,11 @@ class Component extends DCLogic {
         if (d && d.kind === 'task') this.setBig3(ws, k, d.id);
       };
       if (!t) {
-        return { filled: false, empty: true, num: k + 1, hint: wSel ? 'Tap to make "' + wSel.title + '" a Week Maker' : 'Drag a task here', bg: wSel ? '#FCE9A6' : 'transparent', fill: fill, drop: drop };
+        const picking = !!(s.b3Pick && s.b3Pick.ws === ws && s.b3Pick.k === k);
+        const cands = picking ? s.tasks.filter(x => !x.done && b3ids.indexOf(x.id) < 0 && this.effWeek(x) === ws).map(x => { const sc3 = sm[x.id]; const d3 = sc3 ? sc3.day : (typeof x.dayAssign === 'number' ? x.dayAssign : null); return { x: x, d: d3, sc: sc3 }; })
+          .sort((a, b) => (a.d === null ? 99 : a.d) - (b.d === null ? 99 : b.d)).map(o => ({ title: o.x.title, whenFg: o.d !== null && o.d < 0 ? '#B03A2E' : '#6B6358', when: o.d === null ? 'This week' : (o.d < 0 ? '↻ ' : '') + this.DSHORT[this.dowFor(o.d)] + (o.sc ? ' ' + this.fmtTime(o.sc.start, false) : ''), pick: () => { this.setBig3(ws, k, o.x.id); this.setState({ b3Pick: null }); } })) : [];
+        return { filled: false, empty: true, num: k + 1, hint: wSel ? 'Tap to make "' + wSel.title + '" a Week Maker' : (picking ? 'Pick one of this week\'s tasks' : 'Drag a task here, or tap to pick'), bg: wSel ? '#FCE9A6' : 'transparent', fill: fill, drop: drop,
+          picking: picking, cands: cands, noCands: picking && !cands.length, closePick: () => this.setState({ b3Pick: null }) };
       }
       const p = this.PRI[t.pri];
       const sc2 = sm[t.id];
@@ -12012,6 +12030,7 @@ class Component extends DCLogic {
                 clCount: cl.length ? cl.filter(x => x.done).length + '/' + cl.length : '', hasCl: cl.length > 0,
                 clDraft: s.asClFor === a.id ? (s.asCl || '') : '',
                 clOnDraft: (e) => { const v = e.target.value; if (/\n/.test(v)) { const lines = v.split(/\r?\n/).map(x => x.replace(/^\s*(?:[-*•]|\d+[.)]|\[[ xX]?\])\s*/, '').trim()).filter(Boolean); let n = this.state.nextId; const items = lines.map(x => ({ id: 'ck' + (n++), text: x, done: false })); updA(a.id, x => ({ checklist: (x.checklist || []).concat(items) })); this.setState({ nextId: n, asCl: '', asClFor: a.id }); return; } this.setState({ asCl: v, asClFor: a.id }); },
+                clBlur: (e) => { const v = String((e && e.target && e.target.value) || '').trim(); if (!v) return; const n = this.state.nextId; updA(a.id, x => ({ checklist: (x.checklist || []).concat([{ id: 'ck' + n, text: v, done: false }]) })); this.setState({ nextId: n + 1, asCl: '', asClFor: a.id }); },
                 clKey: (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); const v = ((e.target && e.target.value) || '').trim(); if (!v) return; const n = this.state.nextId; updA(a.id, x => ({ checklist: (x.checklist || []).concat([{ id: 'ck' + n, text: v, done: false }]) })); this.setState({ nextId: n + 1, asCl: '', asClFor: a.id }); } },
                 planLine: planned ? this.fmtDur(planned) + ' planned' + (doneM ? ' · ' + this.fmtDur(doneM) + ' done' : '') + (a.mins ? ' of ' + this.fmtDur(a.mins) : '') : (a.mins ? 'Not planned yet' : 'Add the time needed to plan it'),
                 showPlan: false,
@@ -13241,6 +13260,7 @@ class Component extends DCLogic {
       habitRows: habitRows,
       hasDone: isDesk && doneRows.length > 0,
       showTrayDay: isDay && dayTab === 'list', showTrayWeek: isWeek,
+      trayWkFlex: isWeek && !!s.trayOpenWeek ? '0 1 auto' : 'none', trayWkMin: isWeek && !!s.trayOpenWeek ? '150px' : 'auto', trayWkMaxH: isWeek && !!s.trayOpenWeek ? 'none' : '168px',
       // Day page: when "From this week" is open, it sits right under the lists and uses the leftover space for more rows.
       ...((isDay && dayTab === 'list' && !!s.trayOpen) ? { listFlex: '0 1 auto', listMin: '96px', trayFlex: '0 1000 auto', trayMin: '150px', trayMaxH: 'none', spacerFlex: '1 1 0' }
         : { listFlex: '1', listMin: '0', trayFlex: 'none', trayMin: 'auto', trayMaxH: '168px', spacerFlex: 'none' }),
