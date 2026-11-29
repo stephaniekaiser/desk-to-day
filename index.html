@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Nov 27, 2:55 PM';</script>
+<script>window.__plannerBuild = 'Nov 29, 8:29 AM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -5139,7 +5139,9 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
-    this.clock = setInterval(() => this.forceUpdate(), 60000);
+    this.clock = setInterval(() => { this.checkNewDay(); this.forceUpdate(); }, 60000);
+    this.onDayWake = () => { try { if (document.visibilityState !== 'hidden') this.checkNewDay(); } catch (err) {} };
+    try { window.addEventListener('pageshow', this.onDayWake); window.addEventListener('focus', this.onDayWake); document.addEventListener('visibilitychange', this.onDayWake); } catch (err) {}
     this.onResize = () => {
       const vw = window.innerWidth, vh = window.innerHeight;
       let touch = false; try { touch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || (navigator.maxTouchPoints || 0) > 1; } catch (err) {}
@@ -6994,6 +6996,19 @@ class Component extends DCLogic {
   scheduleSave() {
     clearTimeout(this.saveT);
     this.saveT = setTimeout(() => { this.saveT = null; this.saveNow(); }, 500);
+  }
+  checkNewDay() {
+    const n = new Date();
+    if (n.getFullYear() === this.Y0 && n.getMonth() === this.M0 && n.getDate() === this.D0) return;
+    if (this._dayReloading) return;
+    let ae = null; try { ae = document.activeElement; } catch (e) {}
+    if (ae && (/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) || ae.isContentEditable)) {
+      if (!this._dayWait) { this._dayWait = () => { try { document.removeEventListener('focusout', this._dayWait, true); } catch (e) {} this._dayWait = null; setTimeout(() => this.checkNewDay(), 400); }; try { document.addEventListener('focusout', this._dayWait, true); } catch (e) {} }
+      return;
+    }
+    this._dayReloading = true;
+    try { this.saveNow(); } catch (e) {}
+    setTimeout(() => { try { window.location.reload(); } catch (e) { this._dayReloading = false; } }, this.db ? 2500 : 300);
   }
   saveNow() {
     let docs;
