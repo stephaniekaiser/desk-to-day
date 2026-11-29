@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Nov 29, 8:46 AM';</script>
+<script>window.__plannerBuild = 'Nov 29, 8:54 AM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2895,8 +2895,8 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <label for="irep-len" style="font-size: calc(12px * {{fsK}}); font-weight: 700; color: #2B2722">for</label>
 <select id="irep-len" value="{{iRepLen}}" onChange="{{iOnRepLen}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722"><sc-for list="{{iRepLenOpts}}" as="irl" hint-placeholder-count="5"><option value="{{irl.v}}">{{irl.l}}</option></sc-for></select>
 <span style="flex: 1"></span>
-<sc-if value="{{iRepIsOn}}" hint-placeholder-val="{{ false }}"><button onClick="{{iRepStop}}" style="height: 30px; border: 0; background: transparent; padding: 0 4px; font-size: calc(12.5px * {{fsK}}); font-weight: 600; color: #9A4A3A">Stop</button></sc-if>
-<button onClick="{{iRepSave}}" style="height: 30px; padding: 0 12px; border: 0; border-radius: 8px; background: {{TK.t6E2F43}}; color: #FFFFFF; font-size: calc(12.5px * {{fsK}}); font-weight: 700">Save</button>
+<sc-if value="{{iRepIsOn}}" hint-placeholder-val="{{ false }}"><button onClick="{{iRepStop}}" style="height: 30px; border: 0; background: transparent; padding: 0 4px; font-size: calc(12.5px * {{fsK}}); font-weight: 600; color: #9A4A3A">Stop repeating</button></sc-if>
+<button onClick="{{iRepSave}}" style="height: 30px; padding: 0 12px; border: 0; border-radius: 8px; background: {{TK.t6E2F43}}; color: #FFFFFF; font-size: calc(12.5px * {{fsK}}); font-weight: 700">{{iRepSaveLbl}}</button>
 </div>
 </div>
 </sc-if>
@@ -10613,7 +10613,7 @@ class Component extends DCLogic {
             const perR = /^min/i.test(g.unit || 'minutes') ? 0 : (/^steps?$/i.test(g.unit || '') && (hb.perMin || 1) <= 1 ? 100 : (hb.perMin || 1));
             return {
               iRepText: on ? 'Repeats ' + dt(rp.dows) + ' at ' + this.fmtTime(rp.start, false) + ' for ' + this.fmtDur(rp.mins || hb.chunk) + '. It shows up on your calendar 4 weeks ahead.' : 'Put a ' + String(hb.title || 'block').toLowerCase() + ' on your calendar on the same days each week.',
-              iRepIsOn: on,
+              iRepSaveLbl: on ? 'Update calendar' : 'Add to calendar', iRepIsOn: on,
               iRepDays: [1, 2, 3, 4, 5, 6, 0].map(dw => { const sel = dr.dows.indexOf(dw) >= 0; return { label: this.DSHORT[dw].charAt(0), full: this.DAYS[dw], on: sel ? 'true' : 'false', bg: sel ? this.TK.t6E2F43 : '#FFFFFF', fg: sel ? '#FFFFFF' : '#4A443B', bd: sel ? this.TK.t6E2F43 : this.TK.tE2B9C4, toggle: () => setD({ dows: sel ? dr.dows.filter(x => x !== dw) : dr.dows.concat([dw]) }) }; }),
               iRepTime: dr.time, iOnRepTime: (e) => setD({ time: e.target.value }),
               iRepLen: String(dr.mins), iOnRepLen: (e) => setD({ mins: parseInt(e.target.value, 10) || 30 }),
