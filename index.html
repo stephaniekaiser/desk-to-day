@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Nov 29, 7:38 PM';</script>
+<script>window.__plannerBuild = 'Nov 29, 7:42 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2844,9 +2844,9 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <span style="font-size: calc(15px * {{fsK}}); font-weight: 700; color: #2B2722">{{fg.title}}</span>
 <div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 18px">
 <sc-for list="{{fg.fields}}" as="fd" hint-placeholder-count="3">
-<div style="display: flex; flex-direction: column; gap: 4px; max-width: 100%; min-width: 0">
+<div style="position: relative; display: flex; flex-direction: column; gap: 4px; max-width: 100%; min-width: 0">
 <div style="display: flex; align-items: center; gap: 4px"><label for="{{fd.id}}" style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C; white-space: nowrap">{{fd.label}}</label><sc-if value="{{fd.hasTip}}" hint-placeholder-val="{{ false }}"><button onClick="{{fd.toggleTip}}" aria-label="What is this?" title="{{fd.tip}}" style="width: 18px; height: 18px; flex: none; border: 1px solid #CFC2A8; border-radius: 9px; background: transparent; color: #8A8174; padding: 0; font-size: 11px; font-weight: 700; font-family: Georgia, serif; font-style: italic; line-height: 1; display: flex; align-items: center; justify-content: center">i</button></sc-if></div>
-<sc-if value="{{fd.tipOpen}}" hint-placeholder-val="{{ false }}"><span role="note" style="width: max(100%, 220px); box-sizing: border-box; font-size: calc(12px * {{fsK}}); line-height: 1.4; color: #4A443B; background: {{TK.tF6EDEF}}; border-radius: 7px; padding: 6px 8px">{{fd.tip}}</span></sc-if>
+<sc-if value="{{fd.tipOpen}}" hint-placeholder-val="{{ false }}"><span role="note" onClick="{{fd.toggleTip}}" style="position: absolute; top: 24px; left: 0; z-index: 30; width: 250px; box-shadow: 0 6px 18px rgba(0,0,0,0.16); border: 1px solid #E6DCC8; box-sizing: border-box; font-size: calc(12px * {{fsK}}); line-height: 1.4; color: #4A443B; background: {{TK.tF6EDEF}}; border-radius: 7px; padding: 6px 8px">{{fd.tip}}</span></sc-if>
 <sc-if value="{{fd.isInput}}" hint-placeholder-val="{{ true }}">
 <span style="display: flex; align-items: center; gap: 6px; min-width: 0"><input id="{{fd.id}}" type="{{fd.type}}" value="{{fd.value}}" onChange="{{fd.set}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722; background: #FFFFFF; width: {{fd.inW}}; min-width: 0"><sc-if value="{{fd.hasSuffix}}" hint-placeholder-val="{{ false }}"><span style="font-size: calc(12.5px * {{fsK}}); color: #6B6358; white-space: nowrap">{{fd.suffix}}</span></sc-if></span>
 </sc-if>
@@ -2869,14 +2869,14 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 </div>
 <sc-if value="{{iCanOnDay}}" hint-placeholder-val="{{ true }}">
-<span style="display: flex; align-items: center; gap: 6px; min-height: 34px">
+<span style="position: relative; display: flex; align-items: center; gap: 6px; min-height: 34px">
 <button role="checkbox" aria-checked="{{iOnDayA}}" onClick="{{iToggleOnDay}}" style="display: flex; align-items: center; gap: 8px; min-height: 34px; border: 0; background: transparent; padding: 0; text-align: left; font: inherit; cursor: pointer">
 <span aria-hidden="true" style="width: 20px; height: 20px; flex: none; box-sizing: border-box; border: 1.5px solid {{TK.t6E2F43}}; border-radius: 5px; background: {{iOnDayBox}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
 <span style="font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722">Show on my Day page</span>
 </button>
 <button onClick="{{iOnDayTipToggle}}" aria-label="What is this?" title="{{iOnDayHelp}}" style="width: 18px; height: 18px; flex: none; border: 1px solid #CFC2A8; border-radius: 9px; background: transparent; color: #8A8174; padding: 0; font-size: 11px; font-weight: 700; font-family: Georgia, serif; font-style: italic; line-height: 1; display: flex; align-items: center; justify-content: center; ">i</button>
+<sc-if value="{{iOnDayTipOpen}}" hint-placeholder-val="{{ false }}"><span role="note" onClick="{{iOnDayTipToggle}}" style="position: absolute; top: 36px; left: 0; z-index: 30; width: 260px; box-shadow: 0 6px 18px rgba(0,0,0,0.16); border: 1px solid #E6DCC8; box-sizing: border-box; font-size: calc(12px * {{fsK}}); line-height: 1.4; color: #4A443B; background: {{TK.tF6EDEF}}; border-radius: 7px; padding: 6px 8px">{{iOnDayHelp}}</span></sc-if>
 </span>
-<sc-if value="{{iOnDayTipOpen}}" hint-placeholder-val="{{ false }}"><span role="note" style="flex: 1 1 100%; font-size: calc(12px * {{fsK}}); line-height: 1.4; color: #4A443B; background: {{TK.tF6EDEF}}; border-radius: 7px; padding: 6px 8px">{{iOnDayHelp}}</span></sc-if>
 </sc-if>
 </div>
 </sc-if>
@@ -10027,7 +10027,7 @@ class Component extends DCLogic {
         gHas: true, gNone: false,
         gColor: (this.COLORS[selG.color] || this.COLORS.gray).swatch,
         gTitle: selG.title, gWhy: selG.why || '',
-        gOnTitle: (e) => { const v = e.target.value; updG(selG.id, { title: v }); },
+        gOnTitle: (e) => { const v = e.target.value; const hb0 = selG.habitId ? (this.state.habits || []).find(h => h.id === selG.habitId) : null; updG(selG.id, { title: v }); if (hb0 && String(v || '').trim() && (hb0.title === 'New habit' || hb0.title === 'Habit' || hb0.title === selG.title)) this.setState({ habits: this.state.habits.map(h => h.id === hb0.id ? Object.assign({}, h, { title: v }) : h) }); },
         gOnWhy: (e) => { const v = e.target.value; updG(selG.id, { why: v }); },
         gDesc: selG.desc || '',
         gOnDesc: (e) => { const v = e.target.value; updG(selG.id, { desc: v }); },
@@ -10251,7 +10251,8 @@ class Component extends DCLogic {
       else if (k === 'track') Object.assign(g, { unit: '', daily: 0, aim: 'atLeast', labels: [], tlog: [] });
       else Object.assign(g, { measure: 'tasks', target: null });
       patch.goals = this.state.goals.concat([g]);
-      patch.selGoal = g.id; patch.iNew = false; patch.iTab = k === 'track' ? 'progress' : 'details';
+      patch.selGoal = g.id; patch.iNew = false; patch.iTab = k === 'track' ? 'progress' : 'details'; if ((this.state.vw || 1194) < 900) patch.mobilePage = 'right';
+      setTimeout(() => { try { const el = document.getElementById('gtitle'); if (el) { el.focus(); el.select(); } } catch (e) {} }, 80);
       this.setState(patch);
     };
     const brkRows = s.view === 'day' && s.day === 0 ? goals.filter(g => kindOf(g) === 'break' && g.status === 'active' && g.onDay).map(g => {
@@ -10627,7 +10628,7 @@ class Component extends DCLogic {
           iTodayText: kShort(b.today) + ' of ' + kShort(b.tgt) + ' ' + (g.unit || '') + (b.today >= b.tgt ? '. You did it!' : (b.today >= b.mn ? '. That already counts.' : '')),
           iQuick: [g.quick || 1, (g.quick || 1) * 5].map(q => ({ label: '+' + kShort(q), add: () => this.goalAddHand(g, 0, q) })),
           iFields: [
-            num('short', 'Day page name', hb ? hb.title : '', (v) => updHabit({ title: v || 'Habit' }), 'text'),
+            num('short', 'Day page name', hb ? hb.title : '', (v) => updHabit({ title: String(v || '').trim() ? v : (g.title || 'Habit') }), 'text'),
             num('daily', 'Daily goal', g.daily, (v) => { const n = Math.max(1, +v || 1); upd({ daily: n }); updHabit({ goal: n }); }),
             num('min', 'Still counts', g.minimum, (v) => upd({ minimum: Math.max(0, +v || 0) })),
             num('unit', 'Measured in', g.unit, (v) => { upd({ unit: v }); const isMin = /^min/i.test(v || '') || !v; updHabit(Object.assign({ unit: v }, isMin ? { perMin: 1 } : (/^steps?$/i.test(v) && hb && (hb.perMin || 1) === 1 ? { perMin: 100 } : {}))); }, 'text'),
