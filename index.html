@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Nov 29, 7:42 PM';</script>
+<script>window.__plannerBuild = 'Dec 2, 7:16 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -5182,6 +5182,19 @@ class Component extends DCLogic {
     this.clock = setInterval(() => { this.checkNewDay(); this.forceUpdate(); }, 60000);
     this.onDateFocus = (e) => { const el = e.target; if (el && el.type === 'date' && el.value) el.setAttribute('data-last', el.value); };
     this.onDateClear = (e) => { const el = e.target; if (!el || el.type !== 'date' || el.value !== '' || el.getAttribute('data-clear') === '1') return; const prev = el.getAttribute('data-last') || el.getAttribute('value') || ''; if (prev) { el.value = prev; } e.stopImmediatePropagation(); };
+    // Home Screen app on iPad/iPhone: send web links to Safari itself instead of the in-app sheet
+    this.onExtLink = (e) => {
+      try {
+        if (!(window.navigator && window.navigator.standalone === true)) return;
+        const el = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+        if (!el || el.hasAttribute('download')) return;
+        const href = el.href || '';
+        if (!/^https?:\/\//i.test(href) || href.indexOf(location.origin) === 0) return;
+        e.preventDefault(); e.stopPropagation();
+        window.location.href = 'x-safari-' + href;
+      } catch (err) {}
+    };
+    try { document.addEventListener('click', this.onExtLink, true); } catch (err) {}
     try { document.addEventListener('focusin', this.onDateFocus, true); document.addEventListener('change', this.onDateClear, true); document.addEventListener('input', this.onDateClear, true); } catch (err) {}
     this.onDayWake = () => { try { if (document.visibilityState !== 'hidden') this.checkNewDay(); } catch (err) {} };
     try { window.addEventListener('pageshow', this.onDayWake); window.addEventListener('focus', this.onDayWake); document.addEventListener('visibilitychange', this.onDayWake); } catch (err) {}
