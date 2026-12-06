@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 6, 1:16 PM';</script>
+<script>window.__plannerBuild = 'Dec 6, 2:40 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -337,34 +337,47 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </sc-if>
 
 <sc-if value="{{isDesk}}" hint-placeholder-val="{{ false }}">
-<div role="group" aria-label="Quick add" style="display: flex; align-items: center; gap: 8px; margin: 10px 0 0; padding: 0 2px 6px; border-bottom: 1px solid #E6DCC8">
+<div role="group" aria-label="Quick add" style="display: flex; align-items: center; gap: 8px; margin: 8px 0 0; padding: 0 2px 4px; border-bottom: 1px solid #E6DCC8">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A8174" stroke-width="2.2" stroke-linecap="round" style="flex: none"><path d="M12 5v14M5 12h14"></path></svg>
 <label for="deskQuick" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Quick add a task</label>
-<input id="deskQuick" value="{{draft}}" onChange="{{onDraft}}" onInput="{{onDraft}}" onKeyDown="{{quickKey}}" placeholder="Quick add a task and press Enter" autocomplete="off" style="outline-color: {{TK.tA0526A}}; flex: 1; min-width: 0; height: {{tIn}}px; border: 0; background: transparent; font: inherit; font-size: calc({{tFs}}px * {{fsK}}); color: #2B2722; padding: 0 8px; border-radius: 6px">
+<input id="deskQuick" value="{{draft}}" onChange="{{onDraft}}" onInput="{{onDraft}}" onKeyDown="{{quickKey}}" placeholder="Quick add a task and press Enter" autocomplete="off" style="outline-color: {{TK.tA0526A}}; flex: 1; min-width: 0; height: {{qaH}}px; border: 0; background: transparent; font: inherit; font-size: calc({{tFs}}px * {{fsK}}); color: #2B2722; padding: 0 8px; border-radius: 6px">
+<div style="position: relative; flex: none; display: flex; align-items: center">
+<svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{qaCatFg}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 8px; pointer-events: none"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"></path><circle cx="8" cy="8" r="1.4"></circle></svg>
+<label for="deskQuickCat" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Category for new tasks</label>
+<select id="deskQuickCat" value="{{qaCatVal}}" onChange="{{onQaCat}}" title="Category for new tasks" style="outline-color: {{TK.tA0526A}}; max-width: 140px; height: 28px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 14px; background: #FFFFFF; padding: 0 6px 0 25px; font: inherit; font-size: calc(12.5px * {{fsK}}); font-weight: 600; color: {{qaCatFg}}"><sc-for list="{{qaCatOpts}}" as="qo" hint-placeholder-count="4"><option value="{{qo.v}}">{{qo.l}}</option></sc-for></select>
+</div>
 <sc-if value="{{hasDraft}}" hint-placeholder-val="{{ false }}">
 <button type="button" onClick="{{quickAdd}}" style="height: 30px; flex: none; padding: 0 12px; border: 0; border-radius: 8px; background: {{TK.t6E2F43}}; color: #FFFFFF; font-size: calc(12px * {{fsK}}); font-weight: 700">Add</button>
 </sc-if>
 </div>
 </sc-if>
 <sc-if value="{{isDesk}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px">
-<div role="radiogroup" aria-label="Show" style="display: flex; flex: none; gap: 2px; background: #EFE7D6; border-radius: 8px; padding: 2px">
-<sc-for list="{{deskShowBtns}}" as="ds" hint-placeholder-count="3">
-<button role="radio" aria-checked="{{ds.checked}}" onClick="{{ds.set}}" style="height: 26px; padding: 0 10px; border: 0; border-radius: 6px; background: {{ds.bg}}; color: {{ds.fg}}; font-size: calc(12px * {{fsK}}); font-weight: 700; box-shadow: {{ds.shadow}}; white-space: nowrap">{{ds.label}}</button>
-</sc-for>
+<sc-if value="{{deskHasSel}}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="Selected tasks" style="display: flex; align-items: center; gap: 8px; margin-top: 10px; min-height: 34px; box-sizing: border-box; padding: 2px 3px 2px 10px; border-radius: 8px; background: {{TK.tFBEDEE}}">
+<span role="status" style="flex: 1; min-width: 0; font-size: calc(13px * {{fsK}}); font-weight: 700; color: {{TK.t6E2F43}}; white-space: nowrap">{{deskSelLabel}}</span>
+<label for="desk-selcat" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Set category for the selected tasks</label>
+<select id="desk-selcat" value="" onChange="{{deskSelCat}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722; max-width: 150px"><option value="">Set category…</option><sc-for list="{{deskSelCatOpts}}" as="so" hint-placeholder-count="4"><option value="{{so.v}}">{{so.l}}</option></sc-for></select>
+<button onClick="{{deskSelClear}}" style="height: 30px; flex: none; border: 0; background: transparent; padding: 0 8px; color: {{TK.t6E2F43}}; font-size: calc(12.5px * {{fsK}}); font-weight: 700">Clear</button>
 </div>
-<sc-if value="{{deskGroupOn}}" hint-placeholder-val="{{ true }}"><label for="desk-group" style="font-size: calc(11px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Group by</label></sc-if>
-<sc-if value="{{deskWhenOpt}}" hint-placeholder-val="{{ false }}"><select id="desk-group" value="{{deskGroupVal}}" onChange="{{onDeskGroup}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722"><option value="when">When</option><option value="category">Category</option><option value="size">Size</option><option value="age">Age</option><option value="flag">Flag</option><option value="none">None (my order)</option></select></sc-if><sc-if value="{{deskNoWhen}}" hint-placeholder-val="{{ true }}"><select id="desk-group" value="{{deskGroupVal}}" onChange="{{onDeskGroup}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722"><option value="category">Category</option><option value="size">Size</option><option value="age">Age</option><option value="flag">Flag</option><option value="none">None (my order)</option></select></sc-if>
-<div style="flex: 1 1 160px; min-width: 140px; position: relative; display: flex; align-items: center">
+</sc-if>
+<sc-if value="{{deskNoSel}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; align-items: center; gap: 6px; margin-top: 10px">
+<label for="desk-show" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Show</label>
+<select id="desk-show" value="{{deskShowVal}}" onChange="{{onDeskShow}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722; flex: none"><option value="desk">Unplanned</option><option value="planned">Planned</option><option value="all">All</option><option value="done">Done</option></select>
+<sc-if value="{{deskGroupOn}}" hint-placeholder-val="{{ true }}"><label for="desk-group" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Group by</label></sc-if>
+<sc-if value="{{deskWhenOpt}}" hint-placeholder-val="{{ false }}"><select id="desk-group" value="{{deskGroupVal}}" onChange="{{onDeskGroup}}" style="outline-color: {{TK.tA0526A}}; height: 30px; max-width: 132px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722"><option value="when">By when</option><option value="category">By category</option><option value="size">By size</option><option value="age">By age</option><option value="flag">By flag</option><option value="none">My order</option></select></sc-if><sc-if value="{{deskNoWhen}}" hint-placeholder-val="{{ true }}"><select id="desk-group" value="{{deskGroupVal}}" onChange="{{onDeskGroup}}" style="outline-color: {{TK.tA0526A}}; height: 30px; max-width: 132px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722"><option value="category">By category</option><option value="size">By size</option><option value="age">By age</option><option value="flag">By flag</option><option value="none">My order</option></select></sc-if>
+<sc-if value="{{deskQShown}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1 1 120px; min-width: 100px; position: relative; display: flex; align-items: center">
 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A8174" stroke-width="2.2" stroke-linecap="round" style="position: absolute; left: 9px; pointer-events: none"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
 <label for="desk-q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search tasks</label>
-<input id="desk-q" type="text" enterkeyhint="search" value="{{deskQ}}" onChange="{{onDeskQ}}" onInput="{{onDeskQ}}" onKeyDown="{{deskQKey}}" autocomplete="off" placeholder="Search" style="outline-color: {{TK.tA0526A}}; width: 100%; height: 30px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 15px; background: #FFFFFF; padding: 0 28px 0 28px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722">
+<input id="desk-q" type="text" enterkeyhint="search" value="{{deskQ}}" onChange="{{onDeskQ}}" onInput="{{onDeskQ}}" onKeyDown="{{deskQKey}}" onBlur="{{deskQBlur}}" autocomplete="off" placeholder="Search" style="outline-color: {{TK.tA0526A}}; width: 100%; height: 30px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 15px; background: #FFFFFF; padding: 0 28px 0 28px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722">
 <sc-if value="{{deskQOn}}" hint-placeholder-val="{{ false }}"><button onClick="{{deskQClear}}" aria-label="Clear search" style="position: absolute; right: 4px; width: 24px; height: 24px; border: 0; border-radius: 12px; background: #EFE7D6; color: #6B6358; padding: 0; font-size: 14px; line-height: 1">×</button></sc-if>
 </div>
-<sc-if value="{{deskCanFold}}" hint-placeholder-val="{{ false }}">
-<button onClick="{{deskFoldAll}}" style="height: 30px; border: 0; background: transparent; padding: 0 4px; color: {{TK.tA0526A}}; font-size: calc(12.5px * {{fsK}}); font-weight: 700">{{deskFoldLabel}}</button>
 </sc-if>
+<sc-if value="{{deskQHidden}}" hint-placeholder-val="{{ true }}"><span style="flex: 1"></span><button onClick="{{deskQOpenGo}}" aria-label="Search tasks" title="Search" style="width: 30px; height: 30px; flex: none; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button></sc-if>
+<sc-if value="{{deskCanFold}}" hint-placeholder-val="{{ false }}"><button onClick="{{deskFoldAll}}" aria-label="{{deskFoldLabel}}" title="{{deskFoldLabel}}" style="width: 30px; height: 30px; flex: none; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{deskFoldD}}"></path></svg></button></sc-if>
 </div>
+</sc-if>
 </sc-if>
 <div class="scrollbox" style="flex: {{listFlex}}; min-height: {{listMin}}; overflow-y: auto; padding-right: 4px; margin-top: 8px">
 <sc-if value="{{deskDoneMode}}" hint-placeholder-val="{{ false }}">
@@ -418,10 +431,14 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </sc-if>
 <sc-if value="{{t.isTask}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; padding-left: {{t.indent}}">
-<div draggable="true" onDragStart="{{t.dragStart}}" onDragEnd="{{dragEnd}}" onDragOver="{{t.over}}" onDrop="{{t.drop}}" style="display: flex; align-items: center; gap: 4px; min-height: {{t.rowH}}px; box-sizing: border-box; padding: calc(2px * {{rowK}}) 0; border-bottom: 1px solid #E8DFCC; background: {{t.rowBg}}; box-shadow: {{t.dropShadow}}">
-<span aria-hidden="true" title="Drag to reorder" style="width: 14px; flex: none; align-self: stretch; display: flex; align-items: center; justify-content: center; color: #B9AF9C; cursor: grab">
+<div draggable="true" data-tid="{{t.id}}" onDragStart="{{t.dragStart}}" onDragEnd="{{dragEnd}}" onDragOver="{{t.over}}" onDrop="{{t.drop}}" style="display: flex; align-items: center; gap: 4px; min-height: {{t.rowH}}px; box-sizing: border-box; padding: calc(2px * {{rowK}}) 0; border-bottom: 1px solid #E8DFCC; background: {{t.rowBg}}; box-shadow: {{t.dropShadow}}">
+<sc-if value="{{t.noSel}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" title="Drag to reorder" style="width: 14px; flex: none; align-self: stretch; display: flex; align-items: center; justify-content: center; color: #B9AF9C; cursor: grab">
 <svg width="8" height="14" viewBox="0 0 12 18" fill="currentColor"><circle cx="3" cy="3" r="1.6"></circle><circle cx="9" cy="3" r="1.6"></circle><circle cx="3" cy="9" r="1.6"></circle><circle cx="9" cy="9" r="1.6"></circle><circle cx="3" cy="15" r="1.6"></circle><circle cx="9" cy="15" r="1.6"></circle></svg>
-</span>
+</span></sc-if>
+<sc-if value="{{t.canSel}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{t.selTap}}" aria-pressed="{{t.selA}}" aria-label="Select {{t.title}}" title="Tap to select, hold to drag" style="width: 22px; flex: none; align-self: stretch; border: 0; padding: 0; margin-right: -4px; background: transparent; display: flex; align-items: center; justify-content: center; color: #B9AF9C; cursor: grab">
+<sc-if value="{{t.isSelD}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 4px; background: {{TK.t6E2F43}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span></sc-if>
+<sc-if value="{{t.notSelD}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="display: flex"><svg width="8" height="14" viewBox="0 0 12 18" fill="currentColor"><circle cx="3" cy="3" r="1.6"></circle><circle cx="9" cy="3" r="1.6"></circle><circle cx="3" cy="9" r="1.6"></circle><circle cx="9" cy="9" r="1.6"></circle><circle cx="3" cy="15" r="1.6"></circle><circle cx="9" cy="15" r="1.6"></circle></svg></span></sc-if>
+</button></sc-if>
 <button onClick="{{t.toggleDone}}" aria-label="Mark {{t.title}} done" style="width: calc(32px * {{rowK}}); height: calc(32px * {{rowK}}); flex: none; border: 0; border-radius: 16px; background: transparent; color: #3F7A5A; display: flex; align-items: center; justify-content: center; padding: 0">
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle></svg>
 </button>
@@ -6746,6 +6763,7 @@ class Component extends DCLogic {
         g.removeAttribute('id');
         Object.assign(g.style, { position: 'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', margin: '0', zIndex: '9999', pointerEvents: 'none', opacity: '0.92', transform: 'scale(1.03)', boxShadow: '0 10px 24px rgba(0,0,0,0.25)', borderRadius: '8px', background: '#FFFFFF' });
         st.dx = st.x - r.left; st.dy = st.y - r.top;
+        try { const tid = src.getAttribute('data-tid'); const n = tid ? this.bundleIds(tid).length : 1; if (n > 1) { const bd = doc.createElement('span'); bd.textContent = n + ' tasks'; Object.assign(bd.style, { position: 'absolute', top: '-10px', right: '10px', padding: '2px 9px', borderRadius: '10px', background: this.TK.t6E2F43, color: '#FFFFFF', fontSize: '12px', fontWeight: '700' }); g.appendChild(bd); } } catch (er) {}
         doc.body.appendChild(g);
         st.ghost = g;
         src.style.opacity = '0.35';
@@ -7848,6 +7866,8 @@ class Component extends DCLogic {
     m[ws] = arr;
     this.setState({ big3ByWeek: m, sel: null, dropKey: null });
   }
+  bundleIds(id) { const sel = this.state.deskSel || {}; if (!sel[id]) return [id]; const ids = (this.state.tasks || []).filter(t => sel[t.id] && !t.done).map(t => t.id); return ids.length > 1 ? ids : [id]; }
+  patchBundle(ids, patch) { const set = {}; ids.forEach(i => { set[i] = true; }); this.setState(st => Object.assign({ dropKey: null, tasks: st.tasks.map(x => set[x.id] ? Object.assign({}, x, patch) : x) }, ids.length > 1 ? { deskSel: {} } : {})); }
   dropTask(e, opts) {
     e.preventDefault();
     e.stopPropagation();
@@ -7859,6 +7879,15 @@ class Component extends DCLogic {
       if (!b) { this.setState({ dropKey: null, sel: null }); return; }
       this.unschedule(b.id);
       if (b.taskId) setTimeout(() => this.moveTask(b.taskId, opts), 0);
+      return;
+    }
+    const ids = d.kind === 'task' ? this.bundleIds(d.id) : [d.id];
+    if (ids.length > 1) {
+      const lead = ids.indexOf(d.id) >= 0 ? d.id : ids[0];
+      this.moveTask(lead, opts);
+      const rest = ids.filter(i => i !== lead);
+      const step = (k) => { if (k >= rest.length) { this.setState({ deskSel: {} }); return; } setTimeout(() => { this.moveTask(rest[k], opts); step(k + 1); }, 0); };
+      step(0);
       return;
     }
     this.moveTask(d.id, opts);
@@ -8061,6 +8090,7 @@ class Component extends DCLogic {
     const st = s.settings;
     const bucket = s.view === 'desk' ? 'desk' : (st.landing === 'week' ? s.listTab : 'desk');
     const nt = { id: id, title: text, pri: st.defaultPri, mins: st.defaultMins, bucket: bucket };
+    if (s.view === 'desk' && st.quickCat && this.CATS[st.quickCat]) nt.cat = st.quickCat;
     let tasks2 = s.tasks.concat([nt]);
     if (s.view === 'desk') {
       const first = s.tasks.findIndex(x => x.bucket === 'desk' && !x.done);
@@ -8743,7 +8773,7 @@ class Component extends DCLogic {
         }
         const closed = (s.settings.deskClosed || {})[gby] || {};
         const setClosed = (fn) => { const all = Object.assign({}, this.state.settings.deskClosed || {}); all[gby] = fn(Object.assign({}, all[gby] || {})); this.setSetting({ deskClosed: all }); };
-        const withPatch = (patch, fn) => (e) => { const d = this.drag; fn(e); if (patch && d && d.kind === 'task') { const id = d.id; this.setState(st => ({ tasks: st.tasks.map(x => x.id === id ? Object.assign({}, x, patch) : x) })); } };
+        const withPatch = (patch, fn) => (e) => { const d = this.drag; const ids = d && d.kind === 'task' ? this.bundleIds(d.id) : []; fn(e); if (patch && ids.length) { const set = {}; ids.forEach(i => { set[i] = true; }); this.setState(st => ({ tasks: st.tasks.map(x => set[x.id] ? Object.assign({}, x, patch) : x) })); } };
         sections = groups.map(g => {
           const key = 'grp:' + g.id, hot = s.dropKey === key, isClosed = !!closed[g.id];
           const rows = isClosed ? [] : buildRows(g.list);
@@ -8767,11 +8797,20 @@ class Component extends DCLogic {
         drop: (e) => this.dropTask(e, isWeek ? { bucket: 'week', weekOf: listWs, dayAssign: null } : { bucket: leftBucket })
       }];
     }
+    { const dsel = s.deskSel || {}; const canS = isDesk && s.settings.deskShow !== 'done';
+      (sections || []).forEach(x => (x.rows || []).forEach(r => {
+        const on = canS && r.isTask && !!dsel[r.id]; r.canSel = canS && !!r.isTask; r.noSel = !r.canSel; r.isSelD = on; r.notSelD = !on; r.selA = on ? 'true' : 'false';
+        if (r.canSel) {
+          const rid = r.id; r.selTap = (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState(st => { const m = Object.assign({}, st.deskSel || {}); if (m[rid]) delete m[rid]; else m[rid] = true; return { deskSel: m }; }); };
+          if (on) r.rowBg = this.TK.tFBEDEE;
+          const ds0 = r.dragStart; r.dragStart = (e) => { if (ds0) ds0(e); const n = this.bundleIds(rid).length; if (n > 1) { try { const el = document.createElement('div'); el.textContent = n + ' tasks'; Object.assign(el.style, { position: 'fixed', top: '-100px', left: '0', padding: '6px 12px', borderRadius: '14px', background: this.TK.t6E2F43, color: '#FFFFFF', font: '700 13px system-ui, sans-serif' }); document.body.appendChild(el); e.dataTransfer.setDragImage(el, 12, 14); setTimeout(() => { try { el.remove(); } catch (er) {} }, 0); } catch (er) {} } };
+        } else r.selTap = () => {};
+      })); }
     (sections || []).forEach(x => { x.notCollapsible = !x.collapsible; if (!x.addDone) x.addDone = x.toggleAdd || (() => {}); if (x.showAddLine === undefined) { x.showAddLine = false; x.addLineTxt = ''; } if (!x.emptyTap) { x.emptyTap = () => {}; x.emptyCur = 'default'; x.emptyRole = 'presentation'; } });
     if (allMode) {
       const byIdA = {}; s.tasks.forEach(t => { byIdA[t.id] = t; });
       const noDrop = (e) => { if (e && e.preventDefault) e.preventDefault(); this.drag = null; this.setState({ dropKey: null }); };
-      const patchDrop = (patch) => (e) => { if (e && e.preventDefault) { e.preventDefault(); e.stopPropagation(); } const d = this.drag; this.drag = null; if (d && d.kind === 'task') { const id = d.id; this.setState(st => ({ dropKey: null, tasks: st.tasks.map(x => x.id === id ? Object.assign({}, x, patch) : x) })); } else this.setState({ dropKey: null }); };
+      const patchDrop = (patch) => (e) => { if (e && e.preventDefault) { e.preventDefault(); e.stopPropagation(); } const d = this.drag; this.drag = null; if (d && d.kind === 'task') this.patchBundle(this.bundleIds(d.id), patch); else this.setState({ dropKey: null }); };
       (sections || []).forEach(x => { x.drop = x._patch ? patchDrop(x._patch) : noDrop; (x.rows || []).forEach(r => { if (r.drop) r.drop = r._patch ? patchDrop(r._patch) : noDrop; const t = byIdA[r.id]; if (r.isTask && t) { const w = deskQ ? qWhy(t) : ''; r.why = whereAll(t) + (w && w !== 'title' ? ' · ' + w : ''); r.hasWhy = true; } }); });
     }
     if (deskQ && !allMode) {
@@ -13300,7 +13339,26 @@ class Component extends DCLogic {
       weekTabCurrent: isWeek ? 'page' : 'false',
       sections: sections,
       deskQ: s.deskQ || '', onDeskQ: (e) => this.setState({ deskQ: e.target.value }), deskQOn: !!String(s.deskQ || '').trim(),
-      deskQClear: () => this.setState({ deskQ: '' }),
+      deskQClear: () => this.setState({ deskQ: '', deskQOpen: false }),
+      deskQShown: !!s.deskQOpen || !!String(s.deskQ || '').trim(), deskQHidden: !(s.deskQOpen || String(s.deskQ || '').trim()),
+      deskQOpenGo: () => { this.setState({ deskQOpen: true }); setTimeout(() => { try { const el = document.getElementById('desk-q'); if (el) el.focus(); } catch (er) {} }, 60); },
+      deskQBlur: (e) => { const v = e && e.target ? e.target.value : ''; if (!String(v || '').trim()) setTimeout(() => this.setState({ deskQOpen: false, deskQ: '' }), 150); },
+      deskShowVal: ['all', 'planned', 'done'].indexOf(s.settings.deskShow) >= 0 ? s.settings.deskShow : 'desk',
+      onDeskShow: (e) => { const v = e.target.value || 'desk'; this.setState({ deskSel: {} }); this.setSetting({ deskShow: v }); },
+      deskFoldD: (() => { const g = this._deskGby || 'category', c = (s.settings.deskClosed || {})[g] || {}; const ids = this._deskGroupIds || []; return ids.length && ids.every(id => c[id]) ? 'M7 15l5 5 5-5M7 9l5-5 5 5' : 'M7 20l5-5 5 5M7 4l5 5 5-5'; })(),
+      ...(() => { const sel = s.deskSel || {}; const n = s.view === 'desk' && s.settings.deskShow !== 'done' ? s.tasks.filter(t => sel[t.id] && !t.done).length : 0;
+        return { deskHasSel: n > 0, deskNoSel: !(n > 0), deskSelLabel: n + (n === 1 ? ' selected' : ' selected'),
+          deskSelCatOpts: this.CAT_ORDER.map(k => ({ v: k, l: this.CATS[k].name })).concat([{ v: 'none', l: 'No category' }]),
+          deskSelClear: () => this.setState({ deskSel: {} }),
+          deskSelCat: (e) => { const v = e.target.value; if (!v) return; const m = this.state.deskSel || {}; const ids = this.state.tasks.filter(t => m[t.id] && !t.done).map(t => t.id); if (!ids.length) return;
+            const before = {}; this.state.tasks.forEach(t => { if (m[t.id]) before[t.id] = t.cat || null; });
+            const cat = v === 'none' ? null : v; this.patchBundle(ids, { cat: cat }); this.setState({ deskSel: {} });
+            this._oldToast('Moved ' + ids.length + (ids.length === 1 ? ' task' : ' tasks') + ' to ' + (cat ? this.CATS[cat].name : 'No category') + '.', 'Undo', () => { this.setState(st => ({ toast: null, tasks: st.tasks.map(x => Object.prototype.hasOwnProperty.call(before, x.id) ? Object.assign({}, x, { cat: before[x.id] }) : x) })); }); } }; })(),
+      qaH: s.touch ? 38 : 30,
+      qaCatVal: (s.settings.quickCat && this.CATS[s.settings.quickCat]) ? s.settings.quickCat : '',
+      qaCatFg: (s.settings.quickCat && this.CATS[s.settings.quickCat]) ? this.CATS[s.settings.quickCat].color : '#8A8174',
+      qaCatOpts: [{ v: '', l: 'No category' }].concat(this.CAT_ORDER.map(k => ({ v: k, l: this.CATS[k].name }))),
+      onQaCat: (e) => this.setSetting({ quickCat: e.target.value || '' }),
       deskQKey: (e) => { if (e.key === 'Escape') this.setState({ deskQ: '' }); },
       deskElse: deskElsewhere, deskHasElse: deskElsewhere.length > 0, deskDoneMode: doneMode, deskDoneGroups: deskDoneGroups, deskDoneEmpty: doneMode && deskDoneEmpty, deskDoneEmptyMsg: deskDoneEmptyMsg,
       deskGroupVal: this._deskGby || 'category',
