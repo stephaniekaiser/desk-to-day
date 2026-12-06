@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 2, 7:16 PM';</script>
+<script>window.__plannerBuild = 'Dec 6, 1:16 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2990,14 +2990,6 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <label for="scn-book" style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Book or video course (optional)</label>
 <input id="scn-book" value="{{scNBook}}" onChange="{{scOnNBook}}" placeholder="Title" style="outline-color: {{TK.tA0526A}}; height: 34px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; padding: 0 10px; font: inherit; font-size: calc(14px * {{fsK}}); color: #2B2722; background: #FFFFFF; min-width: 0">
 </div>
-<div style="flex: 2; min-width: 140px; display: flex; flex-direction: column; gap: 4px">
-<label for="scn-author" style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Author (optional)</label>
-<input id="scn-author" value="{{scNAuthor}}" onChange="{{scOnNAuthor}}" style="outline-color: {{TK.tA0526A}}; height: 34px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; padding: 0 10px; font: inherit; font-size: calc(14px * {{fsK}}); color: #2B2722; background: #FFFFFF; min-width: 0">
-</div>
-<div style="flex: 1; min-width: 120px; display: flex; flex-direction: column; gap: 4px">
-<label for="scn-isbn" style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">ISBN (optional)</label>
-<input id="scn-isbn" value="{{scNIsbn}}" onChange="{{scOnNIsbn}}" style="outline-color: {{TK.tA0526A}}; height: 34px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; padding: 0 10px; font: inherit; font-size: calc(14px * {{fsK}}); color: #2B2722; background: #FFFFFF; min-width: 0">
-</div>
 </div>
 <div style="display: flex; flex-direction: column; gap: 4px">
 <label for="scn-url" style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Link (optional)</label>
@@ -3342,24 +3334,17 @@ Lesson 2: Trees 6h" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box
 <div style="display: flex; flex-direction: column; gap: 6px; padding: 0 12px 10px; border-top: 1px solid {{TK.tF6EDEF}}">
 <div style="height: 4px"></div>
 <sc-if value="{{rs.detOpen}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; gap: 8px; flex-wrap: wrap">
-<div style="flex: 1 1 100%; display: flex; align-items: center; gap: 8px"><span style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Type</span><select aria-label="Type of material" title="Type of material" id="{{rs.typeId}}" value="{{rs.typeVal}}" onChange="{{rs.onType}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722"><option value="book">Book</option><option value="video">Video</option><option value="article">Article</option><option value="website">Website</option><option value="general">General</option></select></div>
-<sc-if value="{{rs.showAuthor}}" hint-placeholder-val="{{ true }}">
-<div style="flex: 2; min-width: 140px; display: flex; flex-direction: column; gap: 4px">
-<label for="{{rs.authorId}}" style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">{{rs.authorLabel}}</label>
-<input id="{{rs.authorId}}" value="{{rs.author}}" onChange="{{rs.onAuthor}}" placeholder="Optional" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; padding: 0 8px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722; background: #FFFFFF; min-width: 0">
+<div style="display: flex; flex-direction: column; gap: 6px; padding-bottom: 4px">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<select aria-label="Type of material" title="Type of material" id="{{rs.typeId}}" value="{{rs.typeVal}}" onChange="{{rs.onType}}" style="outline-color: {{TK.tA0526A}}; height: 32px; width: 130px; flex: none; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722"><option value="book">Book</option><option value="video">Video</option><option value="article">Article</option><option value="website">Website</option><option value="general">General</option></select>
+<label for="{{rs.urlId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Link</label>
+<input id="{{rs.urlId}}" type="url" inputmode="url" value="{{rs.url}}" onChange="{{rs.onUrl}}" placeholder="Link (optional)" style="flex: 1 1 180px; width: auto; outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; padding: 0 8px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722; background: #FFFFFF; min-width: 0">
+<sc-if value="{{rs.rAddNote}}" hint-placeholder-val="{{ true }}"><button onClick="{{rs.rAddNoteGo}}" style="height: 30px; flex: none; border: 0; background: transparent; padding: 0 2px; font-size: calc(12.5px * {{fsK}}); font-weight: 700; color: {{TK.t6E2F43}}">+ Note</button></sc-if>
 </div>
+<sc-if value="{{rs.rShowNotes}}" hint-placeholder-val="{{ false }}">
+<label for="{{rs.rNotesId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Notes</label>
+<textarea id="{{rs.rNotesId}}" value="{{rs.rNotes}}" onChange="{{rs.rOnNotes}}" rows="2" placeholder="Author, edition, ISBN, which chapters, the citation…" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; padding: 6px 9px; font: inherit; font-size: calc(13px * {{fsK}}); line-height: 1.4; color: #2B2722; background: #FFFFFF; resize: vertical"></textarea>
 </sc-if>
-<sc-if value="{{rs.showIsbn}}" hint-placeholder-val="{{ true }}">
-<div style="flex: 1; min-width: 110px; display: flex; flex-direction: column; gap: 4px">
-<label for="{{rs.isbnId}}" style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">ISBN</label>
-<input id="{{rs.isbnId}}" value="{{rs.isbn}}" onChange="{{rs.onIsbn}}" placeholder="Optional" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; padding: 0 8px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722; background: #FFFFFF; min-width: 0">
-</div>
-</sc-if>
-<div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 4px">
-<label for="{{rs.urlId}}" style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Link</label>
-<input id="{{rs.urlId}}" type="url" inputmode="url" value="{{rs.url}}" onChange="{{rs.onUrl}}" placeholder="https://…" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; padding: 0 8px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722; background: #FFFFFF; min-width: 0">
-</div>
 </div>
 </sc-if>
 <div style="display: flex; flex-direction: column">
@@ -12305,12 +12290,12 @@ class Component extends DCLogic {
             orderNote: allR.length > 1 ? 'Study ' + (ri + 1) + ' of ' + allR.length + '. Plans follow this order.' : 'Plans follow this order.',
             title: r.title, name: r.title || 'Untitled study material', inputId: 'scr-' + r.id,
             onTitle: (e) => { const v = e.target.value; updR(() => ({ title: v })); },
-            meta: [ls.length + (ls.length === 1 ? ' lesson' : ' lessons') + ' · ' + (this.fmtDur(mins) || '0h'), (r.author || '').trim(), (r.isbn || '').trim() ? 'ISBN ' + r.isbn.trim() : ''].filter(Boolean).join(' · '),
+            meta: ls.length + (ls.length === 1 ? ' lesson' : ' lessons') + ' · ' + (this.fmtDur(mins) || '0h'),
             open: s.resOpen === r.id, openA: s.resOpen === r.id ? 'true' : 'false', chev: s.resOpen === r.id ? 'rotate(90deg)' : 'none',
             toggle: () => this.setState({ resOpen: this.state.resOpen === r.id ? null : r.id }),
             hasUrl: /^\s*(https?:\/\/)?[^\s.]+\.[^\s]+/i.test(u) && !/^\s*javascript:/i.test(u),
             urlHref: /^https?:\/\//i.test(u) ? u : (u ? 'https://' + u : ''),
-            detOpen: det, detBtn: det ? 'Hide details' : '+ Type, author, ISBN, link', detOpenA: det ? 'true' : 'false', detChev: det ? 'rotate(90deg)' : 'none',
+            detOpen: det, detBtn: det ? 'Hide details' : 'Details', detOpenA: det ? 'true' : 'false', detChev: det ? 'rotate(90deg)' : 'none',
             detToggle: () => this.setState({ resDetails: this.state.resDetails === r.id ? null : r.id }),
             detSummary: [r.author, r.isbn ? 'ISBN ' + r.isbn : ''].filter(x => (x || '').trim()).join(' · ') || 'Author, ISBN, link',
             author: r.author || '', isbn: r.isbn || '', url: r.url || '',
@@ -12323,6 +12308,12 @@ class Component extends DCLogic {
             onAuthor: (e) => { const v = e.target.value; updR(() => ({ author: v })); },
             onIsbn: (e) => { const v = e.target.value; updR(() => ({ isbn: v })); },
             onUrl: (e) => { const v = e.target.value; updR(() => ({ url: v })); },
+            ...(() => { const legacy = [(r.author || '').trim() ? 'Author: ' + r.author.trim() : '', (r.isbn || '').trim() ? 'ISBN: ' + r.isbn.trim() : ''].filter(Boolean).join('\n');
+              const nv = typeof r.notes === 'string' ? r.notes : legacy; const showN = !!nv.trim() || s.resNoteOpen === r.id;
+              return { rNotes: nv, rNotesId: 'srn-' + r.id, rShowNotes: showN, rAddNote: !showN,
+                rOnNotes: (e) => { const v = e.target.value; updR(() => ({ notes: v, author: '', isbn: '' })); },
+                rAddNoteGo: () => { this.setState({ resNoteOpen: r.id }); setTimeout(() => { try { const el = document.getElementById('srn-' + r.id); if (el) el.focus(); } catch (er) {} }, 60); },
+                hasUrlR: !!String(r.url || '').trim(), urlHref: /^https?:\/\//i.test(String(r.url || '').trim()) ? String(r.url).trim() : 'https://' + String(r.url || '').trim() }; })(),
             inPlan: r.skip ? 'false' : 'true', planBoxBg: r.skip ? '#FFFFFF' : this.TK.t6E2F43, planTrack: r.skip ? '#B9AF9C' : this.TK.t6E2F43, planKnob: r.skip ? 3 : 17,
             togglePlan: () => updR(x => ({ skip: !x.skip })),
             lessons: ls.map((l, li) => lessonVals(l, li)),
