@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 6, 2:40 PM';</script>
+<script>window.__plannerBuild = 'Dec 6, 2:54 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -183,10 +183,9 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 </sc-if>
 <sc-if value="{{isDesk}}" hint-placeholder-val="{{ false }}">
-<header style="display: flex; flex-direction: column; gap: 4px">
-<div style="font-size: calc(12px * {{fsK}}); letter-spacing: 0.14em; text-transform: uppercase; color: #6B6358; font-weight: 700">My Desk</div>
-<h1 style="margin: 0; font-family: {{TK.fHead}}; font-weight: 600; font-size: calc(32px * {{fsK}}); line-height: 1.1; color: {{TK.t6E2F43}}">Everything on my plate</h1>
-<p style="margin: 0; font-size: calc(14px * {{fsK}}); color: #6B6358">Let it land here. Drag tasks into the order you want to tackle them, then pull what matters into this week or this month.</p>
+<header style="display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; padding-right: 96px; font-family: {{TK.fHead}}; font-weight: 600; font-size: calc(32px * {{fsK}}); line-height: 1.1; color: {{TK.t6E2F43}}">Everything on my plate</h1>
+<p style="margin: 0; font-size: calc(13.5px * {{fsK}}); color: #6B6358"><strong style="color: {{statInk}}">{{statBNum}}</strong> {{deskTaskWord}} · <strong style="color: {{statInk}}">{{statANum}}</strong>{{deskSubTail}}</p>
 </header>
 </sc-if>
 <sc-if value="{{isWeek}}" hint-placeholder-val="{{ false }}">
@@ -337,7 +336,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </sc-if>
 
 <sc-if value="{{isDesk}}" hint-placeholder-val="{{ false }}">
-<div role="group" aria-label="Quick add" style="display: flex; align-items: center; gap: 8px; margin: 8px 0 0; padding: 0 2px 4px; border-bottom: 1px solid #E6DCC8">
+<div role="group" aria-label="Quick add" style="display: flex; align-items: center; gap: 8px; margin: 4px 0 0; padding: 0 2px 3px; border-bottom: 1px solid #E6DCC8">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A8174" stroke-width="2.2" stroke-linecap="round" style="flex: none"><path d="M12 5v14M5 12h14"></path></svg>
 <label for="deskQuick" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Quick add a task</label>
 <input id="deskQuick" value="{{draft}}" onChange="{{onDraft}}" onInput="{{onDraft}}" onKeyDown="{{quickKey}}" placeholder="Quick add a task and press Enter" autocomplete="off" style="outline-color: {{TK.tA0526A}}; flex: 1; min-width: 0; height: {{qaH}}px; border: 0; background: transparent; font: inherit; font-size: calc({{tFs}}px * {{fsK}}); color: #2B2722; padding: 0 8px; border-radius: 6px">
@@ -353,7 +352,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </sc-if>
 <sc-if value="{{isDesk}}" hint-placeholder-val="{{ false }}">
 <sc-if value="{{deskHasSel}}" hint-placeholder-val="{{ false }}">
-<div role="group" aria-label="Selected tasks" style="display: flex; align-items: center; gap: 8px; margin-top: 10px; min-height: 34px; box-sizing: border-box; padding: 2px 3px 2px 10px; border-radius: 8px; background: {{TK.tFBEDEE}}">
+<div role="group" aria-label="Selected tasks" style="display: flex; align-items: center; gap: 8px; margin-top: 6px; min-height: 34px; box-sizing: border-box; padding: 2px 3px 2px 10px; border-radius: 8px; background: {{TK.tFBEDEE}}">
 <span role="status" style="flex: 1; min-width: 0; font-size: calc(13px * {{fsK}}); font-weight: 700; color: {{TK.t6E2F43}}; white-space: nowrap">{{deskSelLabel}}</span>
 <label for="desk-selcat" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Set category for the selected tasks</label>
 <select id="desk-selcat" value="" onChange="{{deskSelCat}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722; max-width: 150px"><option value="">Set category…</option><sc-for list="{{deskSelCatOpts}}" as="so" hint-placeholder-count="4"><option value="{{so.v}}">{{so.l}}</option></sc-for></select>
@@ -361,7 +360,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 </sc-if>
 <sc-if value="{{deskNoSel}}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; align-items: center; gap: 6px; margin-top: 10px">
+<div style="display: flex; align-items: center; gap: 6px; margin-top: 6px">
 <label for="desk-show" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Show</label>
 <select id="desk-show" value="{{deskShowVal}}" onChange="{{onDeskShow}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722; flex: none"><option value="desk">Unplanned</option><option value="planned">Planned</option><option value="all">All</option><option value="done">Done</option></select>
 <sc-if value="{{deskGroupOn}}" hint-placeholder-val="{{ true }}"><label for="desk-group" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Group by</label></sc-if>
@@ -407,7 +406,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 </sc-if>
 <sc-for list="{{sections}}" as="sec" hint-placeholder-count="3">
-<div style="display: flex; flex-direction: column; margin-bottom: calc(20px * {{rowK}})">
+<div style="display: flex; flex-direction: column; margin-bottom: calc({{secGap}}px * {{rowK}})">
 <div onDragOver="{{sec.over}}" onDrop="{{sec.drop}}" style="display: flex; align-items: center; gap: 8px; min-height: 30px; box-sizing: border-box; padding: 4px 2px; border-bottom: 1px solid {{sec.line}}; background: {{sec.headBg}}; border-radius: 4px 4px 0 0">
 <sc-if value="{{sec.collapsible}}" hint-placeholder-val="{{ false }}"><button onClick="{{sec.toggleClosed}}" aria-expanded="{{sec.closedA}}" aria-label="Show or hide {{sec.name}}" style="flex: 1; min-width: 0; align-self: stretch; border: 0; background: transparent; padding: 0; display: flex; align-items: center; gap: 8px; text-align: left; color: {{sec.color}}"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; transform: {{sec.chev}}"><path d="M6 9l6 6 6-6"></path></svg><span style="min-width: 0; font-size: calc(12px * {{fsK}}); font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sec.name}}</span></button></sc-if>
 <sc-if value="{{sec.notCollapsible}}" hint-placeholder-val="{{ true }}">
@@ -13412,7 +13411,9 @@ class Component extends DCLogic {
       monthTabShadow: s.listTab === 'month' ? '0 1px 3px rgba(0,0,0,0.15)' : 'none',
       showWeek: () => this.setState({ listTab: 'week', sel: null }),
       showMonth: () => this.setState({ listTab: 'month', sel: null }),
-      statShow: (!isDay && !isWeek) || (isDay && (dayTab === 'list' || dayTab === 'done')),
+      statShow: (!isDay && !isWeek && !isDesk) || (isDay && (dayTab === 'list' || dayTab === 'done')),
+      deskTaskWord: (leftTasks0.length === 1 ? 'task' : 'tasks') + (allMode ? ' not done yet' : ''), deskSubTail: allMode ? ' in all' : ' · Pull what matters into this week.',
+      secGap: isDesk ? 10 : 20,
       statANum: this.fmtDur(leftMins),
       statAText: isDesk ? (allMode ? 'in all' : 'on the desk') : (isWeek ? 'left to plan' : 'still to do'),
       statBNum: isDesk ? String(leftTasks0.length) : ((isWeek ? weekOpenSum : today.open) > 0 ? this.fmtDur(isWeek ? weekOpenSum : today.open) : '0h'),
