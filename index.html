@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 6, 2:54 PM';</script>
+<script>window.__plannerBuild = 'Dec 6, 3:15 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2116,9 +2116,10 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </button>
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
 <div style="display: flex; align-items: center; gap: 10px; min-height: 18px">
-<div aria-hidden="true" title="{{wc.barTip}}" style="flex: 1; min-width: 40px; height: 7px; border-radius: 4px; background: #EFE7D6; overflow: hidden; display: flex"><div style="height: 100%; width: {{wc.fixedPct}}%; background: #B9AFA0"></div><div style="height: 100%; width: {{wc.planPct}}%; background: {{TK.t6E2F43}}; opacity: 0.8"></div><div style="height: 100%; width: {{wc.anyPct}}%; background: {{TK.tC9849A}}"></div></div>
+<div aria-hidden="true" style="flex: 1; min-width: 40px; height: 9px; border-radius: 5px; background: #EFE7D6; overflow: hidden; display: flex"><sc-for list="{{wc.bkSegs}}" as="bs" hint-placeholder-count="4"><div style="height: 100%; width: {{bs.w}}%; background: {{bs.bg}}; opacity: {{bs.op}}"></div></sc-for></div>
 <span style="flex: none; font-size: calc(12px * {{fsK}}); font-weight: 700; color: {{wc.capColor}}; white-space: nowrap">{{wc.openLabel}}</span>
 </div>
+<div style="margin-top: -2px; font-size: calc(11.5px * {{fsK}}); color: #7A7064; line-height: 1.35">{{wc.bkText}}<sc-if value="{{wc.bkSep}}" hint-placeholder-val="{{ true }}"> · </sc-if><strong style="color: #3A342D">{{wc.bkOpen}}</strong></div>
 <sc-if value="{{wc.hasSpecial}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-wrap: wrap; gap: 4px">
 <sc-for list="{{wc.specials}}" as="sp" hint-placeholder-count="1">
@@ -2146,6 +2147,9 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 </div>
 </sc-for>
+</div>
+<div role="note" aria-label="Key" style="flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 6px 4px 2px; font-size: calc(11.5px * {{fsK}}); color: #7A7064">
+<sc-for list="{{weekKey}}" as="wk" hint-placeholder-count="5"><span style="display: inline-flex; align-items: center; gap: 5px"><span aria-hidden="true" style="width: 14px; height: 8px; border-radius: 2px; background: {{wk.bg}}"></span>{{wk.l}}</span></sc-for>
 </div>
 </div>
 </sc-if>
@@ -8205,6 +8209,43 @@ class Component extends DCLogic {
     if (d.join() === '0,6') return 'Weekends';
     return 'Every ' + d.map(x => this.DSHORT[x]).join(', ');
   }
+  dayBreakdown(off, anyM) {
+    const w = this.win(), DS = this.DS || 0;
+    const ws = w.vs + DS, we = w.ve + DS;
+    const key = new Array(1440).fill('');
+    const names = [], order = {};
+    this.state.commitments.forEach(c => {
+      if (c.counts === false) return;
+      const nm = (c.title || 'Fixed').trim() || 'Fixed';
+      this.cSegs(c, off).forEach(g => { if (g.skipped) return; for (let m = Math.max(0, g.a); m < Math.min(1440, g.b); m++) if (!key[m]) { key[m] = 'c:' + nm; if (!(nm in order)) { order[nm] = names.length; names.push(nm); } } });
+    });
+    const placed = this.dayItems(off);
+    placed.forEach(b => { if (b.fixed) for (let m = b.start + DS; m < Math.min(1440, b.start + DS + b.mins); m++) if (m >= 0 && !key[m]) key[m] = 'ev'; });
+    placed.forEach(b => { if (!b.fixed) for (let m = Math.max(ws, b.start + DS); m < Math.min(we, b.start + DS + b.mins); m++) if (!key[m]) key[m] = 'tk'; });
+    const from = off < 0 ? we : (off === 0 ? Math.max(ws, Math.min(we, Math.ceil(this.nowFor(0)) + DS)) : ws);
+    let anyLeft = Math.max(0, anyM || 0);
+    for (let m = 0; m < 1440; m++) {
+      if (key[m]) continue;
+      if (m < ws || m >= we) key[m] = 'out';
+      else if (m < from) key[m] = 'past';
+      else if (anyLeft > 0) { key[m] = 'any'; anyLeft--; }
+      else key[m] = 'open';
+    }
+    const tot = {}; key.forEach(k => { tot[k] = (tot[k] || 0) + 1; });
+    const shades = ['#A69E90', '#7E776B', '#C2BAAB', '#5F594F', '#958B7B'];
+    const shade = (nm) => shades[(order[nm] || 0) % shades.length];
+    const look = (k) => k.indexOf('c:') === 0 ? shade(k.slice(2)) : k === 'ev' ? '#B3A27F' : k === 'tk' ? this.TK.t6E2F43 : k === 'any' ? this.TK.tC9849A : k === 'out' ? 'repeating-linear-gradient(45deg, #D9D2C4 0 3px, #F4EFE5 3px 6px)' : k === 'past' ? '#E2DACA' : '#EFE7D6';
+    const segs = []; let i = 0;
+    while (i < 1440) { let j = i; while (j < 1440 && key[j] === key[i]) j++; segs.push({ w: ((j - i) / 14.4).toFixed(3), bg: look(key[i]), op: key[i] === 'tk' ? 0.8 : 1 }); i = j; }
+    const parts = names.map(nm => nm + ' ' + this.fmtDur(tot['c:' + nm] || 0));
+    if (tot.ev) parts.push('Events ' + this.fmtDur(tot.ev));
+    if (tot.out) parts.push('Outside my day ' + this.fmtDur(tot.out));
+    if (tot.past) parts.push('Already passed ' + this.fmtDur(tot.past));
+    const tasks = (tot.tk || 0) + Math.max(0, anyM || 0);
+    if (tasks) parts.push('Tasks ' + this.fmtDur(tasks));
+    const openM = (tot.open || 0) - anyLeft;
+    return { segs: segs, text: parts.join(' · '), openText: openM > 0 ? 'Open ' + this.fmtDur(openM) : (anyLeft > 0 ? '' : 'Open 0h'), hasPast: !!tot.past, names: names, shade: shade, hasEv: !!tot.ev, hasOut: !!tot.out };
+  }
   dayStats(off) {
     const placed = this.dayItems(off);
     const dow = this.dowFor(off);
@@ -9696,7 +9737,7 @@ class Component extends DCLogic {
       shownOffs.push(off);
     }
     const tlOffset = 4 + 44 + 5 + (wSel ? 35 : 0);
-    const weekCols = [];
+    const weekCols = []; const weekKeyNames = []; let weekKeyEv = false, weekKeyOut = false, weekKeyPast = false;
     for (let ci = 0; ci < (isWeek ? shownOffs.length : 0); ci++) {
       const off = shownOffs[ci];
       const dd = this.dateFor(off);
@@ -9772,7 +9813,10 @@ class Component extends DCLogic {
       const nearEnd = ci >= shownOffs.length - 2 && shownOffs.length > 2;
       const anyM = this.anyTimeMins(off, sm);
       const wSp = this.specialsFor(off).filter(x => x.kind !== 'heads').map(x => { const st = this.spStyle(x); return { label: x.label, icon: st.icon, bg: st.bg, fg: st.fg, border: st.border }; });
+      const bkd = this.dayBreakdown(off, anyM);
+      bkd.names.forEach(nm => { if (!weekKeyNames.some(x => x.l === nm)) weekKeyNames.push({ l: nm, bg: bkd.shade(nm) }); }); if (bkd.hasEv) weekKeyEv = true; if (bkd.hasOut) weekKeyOut = true; if (bkd.hasPast) weekKeyPast = true;
       weekCols.push({
+        bkSegs: bkd.segs, bkText: bkd.text, bkOpen: bkd.openText, bkSep: !!bkd.text && !!bkd.openText,
         hasSpecial: wSp.length > 0, specials: wSp,
         hasTip: tipHere,
         tipTitle: tipHere ? tip.title : '',
@@ -13192,6 +13236,7 @@ class Component extends DCLogic {
       trayEmptyMsg: isWeek ? 'Your desk is empty. Drag a task here to send it back.' : 'Everything for this week is already on a day. Drag a task here to take it off this day.',
       rightLabel: s.view === 'meals' ? 'Meal details' : s.view === 'journal' ? 'Journal entry' : s.view === 'school' ? 'Course plan' : isDesk ? 'Weekly planning' : (isWeek ? 'Week at a glance' : 'Day page'),
       isWeek: isWeek,
+      weekKey: weekKeyNames.concat(weekKeyEv ? [{ l: 'Events', bg: '#B3A27F' }] : []).concat(weekKeyOut ? [{ l: 'Outside my day', bg: 'repeating-linear-gradient(45deg, #D9D2C4 0 3px, #F4EFE5 3px 6px)' }] : []).concat(weekKeyPast ? [{ l: 'Already passed', bg: '#E2DACA' }] : []).concat([{ l: 'Tasks', bg: this.TK.t6E2F43 }, { l: 'Open', bg: '#EFE7D6' }]),
       weekCols: weekCols, weekTlH: weekTlH, weekTitle: weekTitle,
       weekN: Math.max(1, weekCols.length),
       weekNoDays: isWeek && !weekCols.length,
