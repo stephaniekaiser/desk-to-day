@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 12, 1:06 PM';</script>
+<script>window.__plannerBuild = 'Dec 12, 1:11 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -11878,7 +11878,18 @@ class Component extends DCLogic {
         scFinishLabel: sel.finished ? 'Reopen course' : 'Mark course finished',
         scFinishIcon: sel.finished ? 'M3 12a9 9 0 1 0 3-6.7M3 4v5h5' : 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M8 12.5l3 3 5-6',
         scDelAsk: !!s.schoolDel, scDelCancel: () => this.setState({ schoolDel: false }),
-        scToggleFinished: () => updC(sel.id, c => ({ finished: !c.finished })),
+        scToggleFinished: () => {
+          const wasDone = !!sel.finished;
+          updC(sel.id, c => ({ finished: !c.finished }));
+          if (wasDone) return;
+          const open = this.state.tasks.filter(t => t.courseId === sel.id && !t.done).map(t => t.id);
+          if (!open.length) return;
+          const set = {}; open.forEach(i => { set[i] = true; }); const now = Date.now();
+          this.setState(st => ({ tasks: st.tasks.map(t => set[t.id] ? Object.assign({}, t, { done: true, doneDay: 0, doneAt: now }) : t) }));
+          this._oldToast('Course finished. ' + open.length + (open.length === 1 ? ' task' : ' tasks') + ' for it marked done.', 'Undo', () => {
+            this.setState(st => ({ toast: null, tasks: st.tasks.map(t => set[t.id] ? Object.assign({}, t, { done: false, doneDay: undefined, doneAt: undefined }) : t), courses: st.courses.map(c => c.id === sel.id ? Object.assign({}, c, { finished: false }) : c) }));
+          });
+        },
         scTitle: sel.title, scOnTitle: (e) => { const v = e.target.value; this.setState({ courses: this.state.courses.map(c => c.id === sel.id ? Object.assign({}, c, { title: v }) : c) }); },
         scBook: sel.book || '', scIsbn: sel.isbn || '',
         scBookOpen: !!s.scBookOpen, scBookOpenA: s.scBookOpen ? 'true' : 'false', scBookChev: s.scBookOpen ? 'rotate(90deg)' : 'none',
