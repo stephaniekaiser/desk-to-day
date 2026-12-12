@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 12, 3:44 PM';</script>
+<script>window.__plannerBuild = 'Dec 12, 3:56 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -61,7 +61,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 .pile-pop{opacity:0;animation:pilePop .7s cubic-bezier(.3,.7,.4,1) 1.2s forwards}
 @keyframes pilePop{0%{opacity:0;transform:translateY(-70px) rotate(-90deg) scale(.8)}20%{opacity:1}75%{transform:translateY(6px) rotate(0) scale(1)}100%{opacity:0;transform:translateY(14px) scale(.9)}}
 @media (prefers-reduced-motion: reduce){.scene-drop{display:none}.pile-pop{display:none}.scene-ly,.scene-ly span{animation:none!important}.scene-visit,.scene-visit-drop{display:none}}
-.rte:empty:before{content:attr(data-ph);color:#A39882}.rte ul,.rte ol{margin:2px 0;padding-left:22px}.rte p{margin:0}.rte a{color:#6E2F43}.rte mark{background:#FCE9A6;color:inherit;border-radius:2px}</style>
+.rte:empty:before{content:attr(data-ph);color:#A39882}.rtebar{display:none}.rtew:focus-within .rtebar{display:flex}.rte ul,.rte ol{margin:2px 0;padding-left:22px}.rte p{margin:0}.rte a{color:#6E2F43}.rte mark{background:#FCE9A6;color:inherit;border-radius:2px}</style>
 </helmet>
 <div style="width: 100%; height: 100vh; height: 100dvh; min-height: 560px; box-sizing: border-box; padding: {{rootPad}}; padding-top: calc({{rootPadTop}} + env(safe-area-inset-top, 0px)); padding-bottom: calc({{rootPadTop}} + env(safe-area-inset-bottom, 0px)); background: {{bdDesk}}; font-family: {{TK.fBody}}; color: #2B2722; display: flex; flex-direction: column; gap: 10px">
 <sc-if value="{{showPageToggle}}" hint-placeholder-val="{{ false }}">
@@ -648,7 +648,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <span style="flex: 1"></span>
 <button onPointerDown="{{rteKeep}}" onClick="{{rteClear}}" aria-label="Clear formatting" title="Clear formatting" style="width: 32px; height: 30px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(14px * {{fsK}}); width: auto; padding: 0 6px; font-size: calc(11.5px * {{fsK}}); color: #8A8174">Clear</button>
 </div>
-<div id="{{t.noteId}}" data-rte="{{t.id}}" contentEditable="true" role="textbox" aria-multiline="true" aria-label="Notes" data-ph="Details, links, addresses, confirmation numbers…" onInput="{{t.rteInput}}" onBlur="{{t.rteBlur}}" onPaste="{{rtePaste}}" class="rte" style="flex: 1 1 auto; min-height: 200px; overflow-y: auto; outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid #E8DFCC; border-radius: 8px; padding: 8px 10px; font-size: calc({{tAreaFs}}px * {{fsK}}); line-height: 1.5; color: #2B2722; background: #FFFDF8; white-space: pre-wrap; word-break: break-word; -webkit-user-select: text; user-select: text"></div>
+<div id="{{t.noteId}}" data-rte="{{t.rteKey}}" contentEditable="true" role="textbox" aria-multiline="true" aria-label="Notes" data-ph="Details, links, addresses, confirmation numbers…" onInput="{{rteIn}}" onBlur="{{rteOut}}" onPaste="{{rtePaste}}" class="rte" style="flex: 1 1 auto; min-height: 200px; overflow-y: auto; outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid #E8DFCC; border-radius: 8px; padding: 8px 10px; font-size: calc({{tAreaFs}}px * {{fsK}}); line-height: 1.5; color: #2B2722; background: #FFFDF8; white-space: pre-wrap; word-break: break-word; -webkit-user-select: text; user-select: text"></div>
 </div>
 </sc-if>
 <sc-if value="{{t.tabCl}}" hint-placeholder-val="{{ false }}">
@@ -966,7 +966,19 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 </div>
 <label for="j-daytab" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{jPrompt}}</label>
-<textarea id="j-daytab" value="{{jText}}" onChange="{{jOnText}}" rows="9" placeholder="A few words is plenty. Tap the mic on your keyboard to talk instead." style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid {{TK.tEBC3CD}}; border-radius: 10px; padding: 10px 12px; font: inherit; font-size: calc(15px * {{fsK}}); line-height: 1.5; color: #2B2722; background: #FFFFFF; resize: vertical"></textarea>
+<div class="rtew" style="display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto">
+<div class="rtebar" role="toolbar" aria-label="Text formatting" style="align-items: center; gap: 2px; padding: 0 0 3px">
+<button onPointerDown="{{rteKeep}}" onClick="{{rteBold}}" aria-label="Bold" title="Bold (⌘B)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); font-weight: 800">B</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteItalic}}" aria-label="Italic" title="Italic (⌘I)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); font-style: italic; font-family: Georgia, serif">I</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteUnder}}" aria-label="Underline" title="Underline (⌘U)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); text-decoration: underline">U</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteBullets}}" aria-label="Bulleted list" title="Bulleted list" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"></path><circle cx="4.5" cy="6" r="1"></circle><circle cx="4.5" cy="12" r="1"></circle><circle cx="4.5" cy="18" r="1"></circle></svg></button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteNumbers}}" aria-label="Numbered list" title="Numbered list" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10M4 4.5h1.5V9M3.5 9h3M3.5 14.5c.5-1 3-1 3 .5S3.5 17 3.5 19.5h3"></path></svg></button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteHilite}}" aria-label="Highlight" title="Highlight" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><span style="padding: 0 4px; border-radius: 3px; background: #FCE9A6; font-weight: 700; font-size: calc(11.5px * {{fsK}})">ab</span></button>
+<span style="flex: 1"></span>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteClear}}" aria-label="Clear formatting" title="Clear formatting" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); width: auto; padding: 0 6px; font-size: calc(11px * {{fsK}}); color: #8A8174">Clear</button>
+</div>
+<div id="j-daytab" data-rte="{{jRte}}" contentEditable="true" role="textbox" aria-multiline="true" data-ph="A few words is plenty. Tap the mic on your keyboard to talk instead." onInput="{{rteIn}}" onBlur="{{rteOut}}" onPaste="{{rtePaste}}" class="rte" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid {{TK.tEBC3CD}}; border-radius: 10px; padding: 10px 12px; font: inherit; font-size: calc(15px * {{fsK}}); line-height: 1.5; color: #2B2722; background: #FFFFFF; min-height: 198px; max-height: 70vh; overflow-y: auto; white-space: pre-wrap; word-break: break-word; -webkit-user-select: text; user-select: text; resize: vertical"></div>
+</div>
 <div style="display: flex; align-items: center; gap: 8px">
 <span style="flex: 1; min-width: 0; font-size: calc(12px * {{fsK}}); color: #8A7A7E">{{jFactsLine}}</span>
 </div>
@@ -1124,7 +1136,19 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 <sc-if value="{{jOpen}}" hint-placeholder-val="{{ false }}">
 <label for="j-inline" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{jPrompt}}</label>
-<textarea id="j-inline" value="{{jText}}" onChange="{{jOnText}}" rows="3" placeholder="A few words is plenty. Tap the mic on your keyboard to talk instead." style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid {{TK.tEBC3CD}}; border-radius: 8px; padding: 8px 10px; font: inherit; font-size: calc(14px * {{fsK}}); line-height: 1.45; color: #2B2722; background: #FFFFFF; resize: vertical"></textarea>
+<div class="rtew" style="display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto">
+<div class="rtebar" role="toolbar" aria-label="Text formatting" style="align-items: center; gap: 2px; padding: 0 0 3px">
+<button onPointerDown="{{rteKeep}}" onClick="{{rteBold}}" aria-label="Bold" title="Bold (⌘B)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); font-weight: 800">B</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteItalic}}" aria-label="Italic" title="Italic (⌘I)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); font-style: italic; font-family: Georgia, serif">I</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteUnder}}" aria-label="Underline" title="Underline (⌘U)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); text-decoration: underline">U</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteBullets}}" aria-label="Bulleted list" title="Bulleted list" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"></path><circle cx="4.5" cy="6" r="1"></circle><circle cx="4.5" cy="12" r="1"></circle><circle cx="4.5" cy="18" r="1"></circle></svg></button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteNumbers}}" aria-label="Numbered list" title="Numbered list" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10M4 4.5h1.5V9M3.5 9h3M3.5 14.5c.5-1 3-1 3 .5S3.5 17 3.5 19.5h3"></path></svg></button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteHilite}}" aria-label="Highlight" title="Highlight" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><span style="padding: 0 4px; border-radius: 3px; background: #FCE9A6; font-weight: 700; font-size: calc(11.5px * {{fsK}})">ab</span></button>
+<span style="flex: 1"></span>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteClear}}" aria-label="Clear formatting" title="Clear formatting" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); width: auto; padding: 0 6px; font-size: calc(11px * {{fsK}}); color: #8A8174">Clear</button>
+</div>
+<div id="j-inline" data-rte="{{jRte}}" contentEditable="true" role="textbox" aria-multiline="true" data-ph="A few words is plenty. Tap the mic on your keyboard to talk instead." onInput="{{rteIn}}" onBlur="{{rteOut}}" onPaste="{{rtePaste}}" class="rte" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid {{TK.tEBC3CD}}; border-radius: 8px; padding: 8px 10px; font: inherit; font-size: calc(14px * {{fsK}}); line-height: 1.45; color: #2B2722; background: #FFFFFF; min-height: 66px; max-height: 70vh; overflow-y: auto; white-space: pre-wrap; word-break: break-word; -webkit-user-select: text; user-select: text; resize: vertical"></div>
+</div>
 <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 2px">
 <span style="flex: 1; min-width: 0; font-size: calc(11.5px * {{fsK}}); color: #8A7A7E; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{jFactsLine}}</span>
 <button onClick="{{jToggle}}" style="flex: none; height: 28px; padding: 0 12px; border: 0; border-radius: 8px; background: {{TK.t6E2F43}}; color: #FFFFFF; font-size: calc(12px * {{fsK}}); font-weight: 700">Done</button>
@@ -1175,7 +1199,19 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <span style="position: relative; display: inline-flex; align-items: center; height: 26px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; border: 1px solid #E2D8C4; border-radius: 13px; font-size: calc(12px * {{fsK}}); font-weight: 600; white-space: nowrap; background: {{addFlagBg}}; color: {{addFlagFg}}"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg><span>{{addFlagLabel}}</span><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#8A8174" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6 9l6 6 6-6"></path></svg><label for="add-flag" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Flag</label><select id="add-flag" value="{{addFlag}}" onChange="{{onAddFlag}}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; margin: 0; cursor: pointer; font-size: 16px"><option value="">No flag</option><option value="important">Important</option><option value="urgent">Urgent</option></select></span>
 </div>
 <label for="add-note" style="font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722; margin: 10px 0 4px">Notes</label>
-<textarea id="add-note" rows="2" value="{{addNote}}" onInput="{{onAddNote}}" onChange="{{onAddNote}}" placeholder="Details, links, addresses, confirmation numbers…" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid #E8DFCC; border-radius: 8px; padding: 6px 9px; font: inherit; font-size: calc(13px * {{fsK}}); line-height: 1.4; color: #2B2722; background: #FFFDF7; resize: vertical"></textarea>
+<div class="rtew" style="display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto">
+<div class="rtebar" role="toolbar" aria-label="Text formatting" style="align-items: center; gap: 2px; padding: 0 0 3px">
+<button onPointerDown="{{rteKeep}}" onClick="{{rteBold}}" aria-label="Bold" title="Bold (⌘B)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); font-weight: 800">B</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteItalic}}" aria-label="Italic" title="Italic (⌘I)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); font-style: italic; font-family: Georgia, serif">I</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteUnder}}" aria-label="Underline" title="Underline (⌘U)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); text-decoration: underline">U</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteBullets}}" aria-label="Bulleted list" title="Bulleted list" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"></path><circle cx="4.5" cy="6" r="1"></circle><circle cx="4.5" cy="12" r="1"></circle><circle cx="4.5" cy="18" r="1"></circle></svg></button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteNumbers}}" aria-label="Numbered list" title="Numbered list" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10M4 4.5h1.5V9M3.5 9h3M3.5 14.5c.5-1 3-1 3 .5S3.5 17 3.5 19.5h3"></path></svg></button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteHilite}}" aria-label="Highlight" title="Highlight" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><span style="padding: 0 4px; border-radius: 3px; background: #FCE9A6; font-weight: 700; font-size: calc(11.5px * {{fsK}})">ab</span></button>
+<span style="flex: 1"></span>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteClear}}" aria-label="Clear formatting" title="Clear formatting" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); width: auto; padding: 0 6px; font-size: calc(11px * {{fsK}}); color: #8A8174">Clear</button>
+</div>
+<div id="add-note" data-rte="{{addRte}}" contentEditable="true" role="textbox" aria-multiline="true" data-ph="Details, links, addresses, confirmation numbers…" onInput="{{rteIn}}" onBlur="{{rteOut}}" onPaste="{{rtePaste}}" class="rte" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid #E8DFCC; border-radius: 8px; padding: 6px 9px; font: inherit; font-size: calc(13px * {{fsK}}); line-height: 1.4; color: #2B2722; background: #FFFDF7; min-height: 44px; max-height: 70vh; overflow-y: auto; white-space: pre-wrap; word-break: break-word; -webkit-user-select: text; user-select: text; resize: vertical"></div>
+</div>
 </div>
 <div style="display: flex; justify-content: flex-end; gap: 8px">
 <button onClick="{{closeAdd}}" style="height: 40px; padding: 0 14px; border-radius: 10px; border: 1.5px solid {{TK.tE2B9C4}}; background: transparent; font-size: calc(14px * {{fsK}}); font-weight: 700; color: #2B2722">Cancel</button>
@@ -2497,7 +2533,19 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 <div style="padding: 12px 14px 4px; display: flex; flex-direction: column; gap: 6px">
 <label for="gwhy" style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">My why</label>
-<textarea id="gwhy" value="{{gWhy}}" onChange="{{gOnWhy}}" rows="3" placeholder="When this gets hard, what do you want to remember?" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; width: 100%; border: 1px solid #E6DCC8; border-radius: 10px; padding: 10px 12px; font-family: {{TK.fBody}}; font-style: italic; font-size: calc(18px * {{fsK}}); line-height: 1.4; color: #2B2722; background: #FFFFFF; resize: vertical"></textarea>
+<div class="rtew" style="display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto">
+<div class="rtebar" role="toolbar" aria-label="Text formatting" style="align-items: center; gap: 2px; padding: 0 0 3px">
+<button onPointerDown="{{rteKeep}}" onClick="{{rteBold}}" aria-label="Bold" title="Bold (⌘B)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); font-weight: 800">B</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteItalic}}" aria-label="Italic" title="Italic (⌘I)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); font-style: italic; font-family: Georgia, serif">I</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteUnder}}" aria-label="Underline" title="Underline (⌘U)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); text-decoration: underline">U</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteBullets}}" aria-label="Bulleted list" title="Bulleted list" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"></path><circle cx="4.5" cy="6" r="1"></circle><circle cx="4.5" cy="12" r="1"></circle><circle cx="4.5" cy="18" r="1"></circle></svg></button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteNumbers}}" aria-label="Numbered list" title="Numbered list" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10M4 4.5h1.5V9M3.5 9h3M3.5 14.5c.5-1 3-1 3 .5S3.5 17 3.5 19.5h3"></path></svg></button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteHilite}}" aria-label="Highlight" title="Highlight" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><span style="padding: 0 4px; border-radius: 3px; background: #FCE9A6; font-weight: 700; font-size: calc(11.5px * {{fsK}})">ab</span></button>
+<span style="flex: 1"></span>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteClear}}" aria-label="Clear formatting" title="Clear formatting" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); width: auto; padding: 0 6px; font-size: calc(11px * {{fsK}}); color: #8A8174">Clear</button>
+</div>
+<div id="gwhy" data-rte="{{gWhyRte}}" contentEditable="true" role="textbox" aria-multiline="true" data-ph="When this gets hard, what do you want to remember?" onInput="{{rteIn}}" onBlur="{{rteOut}}" onPaste="{{rtePaste}}" class="rte" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; width: 100%; border: 1px solid #E6DCC8; border-radius: 10px; padding: 10px 12px; font-family: {{TK.fBody}}; font-style: italic; font-size: calc(18px * {{fsK}}); line-height: 1.4; color: #2B2722; background: #FFFFFF; min-height: 66px; max-height: 70vh; overflow-y: auto; white-space: pre-wrap; word-break: break-word; -webkit-user-select: text; user-select: text; resize: vertical"></div>
+</div>
 </div>
 <sc-if value="{{iHasExtrasRow}}" hint-placeholder-val="{{ true }}">
 <div style="padding: 8px 10px; display: flex; flex-direction: column; gap: 6px">
@@ -2957,7 +3005,19 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <sc-if value="{{iNotesShow}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 4px">
 <label for="gnotes" style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Notes</label>
-<textarea id="gnotes" value="{{gDesc}}" onChange="{{gOnDesc}}" onInput="{{gOnDesc}}" rows="4" placeholder="Describe it in your own words: what it looks like, what is included, ideas, anything you want to remember." style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; width: 100%; resize: vertical; border: 1px solid #E6DCC8; border-radius: 10px; padding: 10px 12px; font: inherit; font-size: calc(14px * {{fsK}}); line-height: 1.45; color: #2B2722; background: #FFFDF7"></textarea>
+<div class="rtew" style="display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto">
+<div class="rtebar" role="toolbar" aria-label="Text formatting" style="align-items: center; gap: 2px; padding: 0 0 3px">
+<button onPointerDown="{{rteKeep}}" onClick="{{rteBold}}" aria-label="Bold" title="Bold (⌘B)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); font-weight: 800">B</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteItalic}}" aria-label="Italic" title="Italic (⌘I)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); font-style: italic; font-family: Georgia, serif">I</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteUnder}}" aria-label="Underline" title="Underline (⌘U)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); text-decoration: underline">U</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteBullets}}" aria-label="Bulleted list" title="Bulleted list" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"></path><circle cx="4.5" cy="6" r="1"></circle><circle cx="4.5" cy="12" r="1"></circle><circle cx="4.5" cy="18" r="1"></circle></svg></button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteNumbers}}" aria-label="Numbered list" title="Numbered list" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10M4 4.5h1.5V9M3.5 9h3M3.5 14.5c.5-1 3-1 3 .5S3.5 17 3.5 19.5h3"></path></svg></button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteHilite}}" aria-label="Highlight" title="Highlight" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><span style="padding: 0 4px; border-radius: 3px; background: #FCE9A6; font-weight: 700; font-size: calc(11.5px * {{fsK}})">ab</span></button>
+<span style="flex: 1"></span>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteClear}}" aria-label="Clear formatting" title="Clear formatting" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); width: auto; padding: 0 6px; font-size: calc(11px * {{fsK}}); color: #8A8174">Clear</button>
+</div>
+<div id="gnotes" data-rte="{{gDescRte}}" contentEditable="true" role="textbox" aria-multiline="true" data-ph="Describe it in your own words: what it looks like, what is included, ideas, anything you want to remember." onInput="{{rteIn}}" onBlur="{{rteOut}}" onPaste="{{rtePaste}}" class="rte" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; width: 100%;  border: 1px solid #E6DCC8; border-radius: 10px; padding: 10px 12px; font: inherit; font-size: calc(14px * {{fsK}}); line-height: 1.45; color: #2B2722; background: #FFFDF7; min-height: 88px; max-height: 70vh; overflow-y: auto; white-space: pre-wrap; word-break: break-word; -webkit-user-select: text; user-select: text; resize: vertical"></div>
+</div>
 </div>
 </sc-if>
 <div style="display: flex; align-items: center; gap: 10px">
@@ -3171,14 +3231,26 @@ Lesson 2: Trees 6h" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box
 </div>
 </sc-if>
 <div style="display: flex; flex-direction: column; gap: 4px"><label for="sc-desc" style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Notes about this course</label>
-<textarea id="sc-desc" value="{{scDesc}}" onChange="{{scOnDesc}}" rows="4" placeholder="What it covers, how it is graded, your instructor, anything worth remembering" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 8px 10px; font: inherit; font-size: calc(13.5px * {{fsK}}); line-height: 1.45; color: #2B2722; resize: vertical"></textarea></div>
+<div class="rtew" style="display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto">
+<div class="rtebar" role="toolbar" aria-label="Text formatting" style="align-items: center; gap: 2px; padding: 0 0 3px">
+<button onPointerDown="{{rteKeep}}" onClick="{{rteBold}}" aria-label="Bold" title="Bold (⌘B)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); font-weight: 800">B</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteItalic}}" aria-label="Italic" title="Italic (⌘I)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); font-style: italic; font-family: Georgia, serif">I</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteUnder}}" aria-label="Underline" title="Underline (⌘U)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); text-decoration: underline">U</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteBullets}}" aria-label="Bulleted list" title="Bulleted list" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"></path><circle cx="4.5" cy="6" r="1"></circle><circle cx="4.5" cy="12" r="1"></circle><circle cx="4.5" cy="18" r="1"></circle></svg></button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteNumbers}}" aria-label="Numbered list" title="Numbered list" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10M4 4.5h1.5V9M3.5 9h3M3.5 14.5c.5-1 3-1 3 .5S3.5 17 3.5 19.5h3"></path></svg></button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteHilite}}" aria-label="Highlight" title="Highlight" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><span style="padding: 0 4px; border-radius: 3px; background: #FCE9A6; font-weight: 700; font-size: calc(11.5px * {{fsK}})">ab</span></button>
+<span style="flex: 1"></span>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteClear}}" aria-label="Clear formatting" title="Clear formatting" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); width: auto; padding: 0 6px; font-size: calc(11px * {{fsK}}); color: #8A8174">Clear</button>
+</div>
+<div id="sc-desc" data-rte="{{scDescRte}}" contentEditable="true" role="textbox" aria-multiline="true" data-ph="What it covers, how it is graded, your instructor, anything worth remembering" onInput="{{rteIn}}" onBlur="{{rteOut}}" onPaste="{{rtePaste}}" class="rte" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 8px 10px; font: inherit; font-size: calc(13.5px * {{fsK}}); line-height: 1.45; color: #2B2722; min-height: 88px; max-height: 70vh; overflow-y: auto; white-space: pre-wrap; word-break: break-word; -webkit-user-select: text; user-select: text; resize: vertical"></div>
+</div></div>
 <span style="font-size: calc(12px * {{fsK}}); color: #8A8174">Finish by is your goal: it follows the end date unless you pick an earlier one, and study time is spread out to reach it. Study time is never planned before the start date.</span>
 </div>
 </sc-if>
 <sc-if value="{{scHasNotes}}" hint-placeholder-val="{{ false }}">
 <section aria-label="Notes about this course" style="flex: none; display: flex; flex-direction: column; gap: 4px; background: #FFFFFF; border: 1px solid #EDE5D4; border-radius: 12px; padding: 10px 14px">
 <div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: calc(16px * {{fsK}}); font-weight: 700; color: #2B2722">Notes</span><span style="flex: 1"></span><button onClick="{{scDetToggle}}" style="height: 24px; flex: none; border: 0; background: transparent; padding: 0; font-size: calc(12.5px * {{fsK}}); font-weight: 700; color: {{TK.t6E2F43}}">Edit</button></div>
-<p style="margin: 0; font-size: calc(13.5px * {{fsK}}); line-height: 1.5; color: #2B2722; white-space: pre-wrap">{{scNotesText}}</p>
+<div data-rtv="{{scDescRte}}" class="rte" style="font-size: calc(13.5px * {{fsK}}); line-height: 1.5; color: #2B2722; white-space: pre-wrap; word-break: break-word"></div>
 </section>
 </sc-if>
 <section aria-label="Classes coming up" style="flex: none; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border: 1px solid #EDE5D4; border-radius: 12px; padding: 10px 14px 8px">
@@ -3391,7 +3463,19 @@ Lesson 2: Trees 6h" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box
 </div>
 <sc-if value="{{rs.rShowNotes}}" hint-placeholder-val="{{ false }}">
 <label for="{{rs.rNotesId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Notes</label>
-<textarea id="{{rs.rNotesId}}" value="{{rs.rNotes}}" onChange="{{rs.rOnNotes}}" rows="2" placeholder="Author, edition, ISBN, which chapters, the citation…" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; padding: 6px 9px; font: inherit; font-size: calc(13px * {{fsK}}); line-height: 1.4; color: #2B2722; background: #FFFFFF; resize: vertical"></textarea>
+<div class="rtew" style="display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto">
+<div class="rtebar" role="toolbar" aria-label="Text formatting" style="align-items: center; gap: 2px; padding: 0 0 3px">
+<button onPointerDown="{{rteKeep}}" onClick="{{rteBold}}" aria-label="Bold" title="Bold (⌘B)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); font-weight: 800">B</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteItalic}}" aria-label="Italic" title="Italic (⌘I)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); font-style: italic; font-family: Georgia, serif">I</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteUnder}}" aria-label="Underline" title="Underline (⌘U)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); text-decoration: underline">U</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteBullets}}" aria-label="Bulleted list" title="Bulleted list" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"></path><circle cx="4.5" cy="6" r="1"></circle><circle cx="4.5" cy="12" r="1"></circle><circle cx="4.5" cy="18" r="1"></circle></svg></button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteNumbers}}" aria-label="Numbered list" title="Numbered list" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10M4 4.5h1.5V9M3.5 9h3M3.5 14.5c.5-1 3-1 3 .5S3.5 17 3.5 19.5h3"></path></svg></button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteHilite}}" aria-label="Highlight" title="Highlight" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><span style="padding: 0 4px; border-radius: 3px; background: #FCE9A6; font-weight: 700; font-size: calc(11.5px * {{fsK}})">ab</span></button>
+<span style="flex: 1"></span>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteClear}}" aria-label="Clear formatting" title="Clear formatting" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); width: auto; padding: 0 6px; font-size: calc(11px * {{fsK}}); color: #8A8174">Clear</button>
+</div>
+<div id="{{rs.rNotesId}}" data-rte="{{rs.rRte}}" contentEditable="true" role="textbox" aria-multiline="true" data-ph="Author, edition, ISBN, which chapters, the citation…" onInput="{{rteIn}}" onBlur="{{rteOut}}" onPaste="{{rtePaste}}" class="rte" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; padding: 6px 9px; font: inherit; font-size: calc(13px * {{fsK}}); line-height: 1.4; color: #2B2722; background: #FFFFFF; min-height: 44px; max-height: 70vh; overflow-y: auto; white-space: pre-wrap; word-break: break-word; -webkit-user-select: text; user-select: text; resize: vertical"></div>
+</div>
 </sc-if>
 </div>
 </sc-if>
@@ -3591,7 +3675,19 @@ Lesson 2: Trees 6h" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box
 </sc-if>
 </div>
 <div style="display: flex; flex-direction: column; gap: 4px"><label for="{{a.nId}}" style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Notes</label>
-<textarea id="{{a.nId}}" value="{{a.notes}}" onChange="{{a.onNotes}}" rows="2" placeholder="Topic, word count, requirements" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; padding: 6px 9px; font: inherit; font-size: calc(13.5px * {{fsK}}); line-height: 1.45; color: #2B2722; background: #FFFFFF; resize: vertical"></textarea></div>
+<div class="rtew" style="display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto">
+<div class="rtebar" role="toolbar" aria-label="Text formatting" style="align-items: center; gap: 2px; padding: 0 0 3px">
+<button onPointerDown="{{rteKeep}}" onClick="{{rteBold}}" aria-label="Bold" title="Bold (⌘B)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); font-weight: 800">B</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteItalic}}" aria-label="Italic" title="Italic (⌘I)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); font-style: italic; font-family: Georgia, serif">I</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteUnder}}" aria-label="Underline" title="Underline (⌘U)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); text-decoration: underline">U</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteBullets}}" aria-label="Bulleted list" title="Bulleted list" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"></path><circle cx="4.5" cy="6" r="1"></circle><circle cx="4.5" cy="12" r="1"></circle><circle cx="4.5" cy="18" r="1"></circle></svg></button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteNumbers}}" aria-label="Numbered list" title="Numbered list" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10M4 4.5h1.5V9M3.5 9h3M3.5 14.5c.5-1 3-1 3 .5S3.5 17 3.5 19.5h3"></path></svg></button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteHilite}}" aria-label="Highlight" title="Highlight" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><span style="padding: 0 4px; border-radius: 3px; background: #FCE9A6; font-weight: 700; font-size: calc(11.5px * {{fsK}})">ab</span></button>
+<span style="flex: 1"></span>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteClear}}" aria-label="Clear formatting" title="Clear formatting" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); width: auto; padding: 0 6px; font-size: calc(11px * {{fsK}}); color: #8A8174">Clear</button>
+</div>
+<div id="{{a.nId}}" data-rte="{{a.nRte}}" contentEditable="true" role="textbox" aria-multiline="true" data-ph="Topic, word count, requirements" onInput="{{rteIn}}" onBlur="{{rteOut}}" onPaste="{{rtePaste}}" class="rte" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; padding: 6px 9px; font: inherit; font-size: calc(13.5px * {{fsK}}); line-height: 1.45; color: #2B2722; background: #FFFFFF; min-height: 44px; max-height: 70vh; overflow-y: auto; white-space: pre-wrap; word-break: break-word; -webkit-user-select: text; user-select: text; resize: vertical"></div>
+</div></div>
 <div style="display: flex; justify-content: flex-end"><button onClick="{{a.remove}}" style="height: 28px; border: 0; background: transparent; padding: 0 6px; color: #9A4A3A; font-size: calc(12px * {{fsK}}); font-weight: 600">Remove assignment</button></div>
 </div>
 </sc-if>
@@ -3673,7 +3769,19 @@ Lesson 2: Trees 6h" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box
 </div>
 </sc-if>
 <label for="j-full" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Journal entry</label>
-<textarea id="j-full" value="{{jSelText}}" onChange="{{jSelOnText}}" placeholder="How did it go? What helped, what got in the way? Tap the mic on your keyboard to talk instead." style="outline-color: {{TK.tA0526A}}; flex: 1; min-height: 160px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 12px; padding: 14px 16px; font-family: {{TK.fBody}}; font-size: calc(18px * {{fsK}}); line-height: 1.55; color: #2B2722; background: #FFFFFF; resize: none"></textarea>
+<div class="rtew" style="display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto">
+<div class="rtebar" role="toolbar" aria-label="Text formatting" style="align-items: center; gap: 2px; padding: 0 0 3px">
+<button onPointerDown="{{rteKeep}}" onClick="{{rteBold}}" aria-label="Bold" title="Bold (⌘B)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); font-weight: 800">B</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteItalic}}" aria-label="Italic" title="Italic (⌘I)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); font-style: italic; font-family: Georgia, serif">I</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteUnder}}" aria-label="Underline" title="Underline (⌘U)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); text-decoration: underline">U</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteBullets}}" aria-label="Bulleted list" title="Bulleted list" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"></path><circle cx="4.5" cy="6" r="1"></circle><circle cx="4.5" cy="12" r="1"></circle><circle cx="4.5" cy="18" r="1"></circle></svg></button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteNumbers}}" aria-label="Numbered list" title="Numbered list" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10M4 4.5h1.5V9M3.5 9h3M3.5 14.5c.5-1 3-1 3 .5S3.5 17 3.5 19.5h3"></path></svg></button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteHilite}}" aria-label="Highlight" title="Highlight" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}})"><span style="padding: 0 4px; border-radius: 3px; background: #FCE9A6; font-weight: 700; font-size: calc(11.5px * {{fsK}})">ab</span></button>
+<span style="flex: 1"></span>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteClear}}" aria-label="Clear formatting" title="Clear formatting" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); width: auto; padding: 0 6px; font-size: calc(11px * {{fsK}}); color: #8A8174">Clear</button>
+</div>
+<div id="j-full" data-rte="{{jSelRte}}" contentEditable="true" role="textbox" aria-multiline="true" data-ph="How did it go? What helped, what got in the way? Tap the mic on your keyboard to talk instead." onInput="{{rteIn}}" onBlur="{{rteOut}}" onPaste="{{rtePaste}}" class="rte" style="outline-color: {{TK.tA0526A}}; flex: 1;  box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 12px; padding: 14px 16px; font-family: {{TK.fBody}}; font-size: calc(18px * {{fsK}}); line-height: 1.55; color: #2B2722; background: #FFFFFF; min-height: 132px; max-height: 70vh; overflow-y: auto; white-space: pre-wrap; word-break: break-word; -webkit-user-select: text; user-select: text; resize: vertical"></div>
+</div>
 <div style="display: flex; align-items: center; gap: 10px">
 <button onClick="{{jSelOpenDay}}" style="height: 32px; border: 0; background: transparent; padding: 0; color: {{TK.tA0526A}}; font-size: calc(13px * {{fsK}}); font-weight: 600">{{jSelOpenLabel}}</button>
 <span style="flex: 1"></span>
@@ -3962,7 +4070,7 @@ Salsa" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px
 <span style="flex: 1"></span>
 <button onPointerDown="{{rteKeep}}" onClick="{{rteClear}}" aria-label="Clear formatting" title="Clear formatting" style="width: 32px; height: 30px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(14px * {{fsK}}); width: auto; padding: 0 6px; font-size: calc(11.5px * {{fsK}}); color: #8A8174">Clear</button>
 </div>
-<div id="{{t.noteId}}" data-rte="{{t.id}}" contentEditable="true" role="textbox" aria-multiline="true" aria-label="Notes" data-ph="Details, links, addresses, confirmation numbers…" onInput="{{t.rteInput}}" onBlur="{{t.rteBlur}}" onPaste="{{rtePaste}}" class="rte" style="flex: 1 1 auto; min-height: 200px; overflow-y: auto; outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid #E8DFCC; border-radius: 8px; padding: 8px 10px; font-size: calc({{tAreaFs}}px * {{fsK}}); line-height: 1.5; color: #2B2722; background: #FFFDF8; white-space: pre-wrap; word-break: break-word; -webkit-user-select: text; user-select: text"></div>
+<div id="{{t.noteId}}" data-rte="{{t.rteKey}}" contentEditable="true" role="textbox" aria-multiline="true" aria-label="Notes" data-ph="Details, links, addresses, confirmation numbers…" onInput="{{rteIn}}" onBlur="{{rteOut}}" onPaste="{{rtePaste}}" class="rte" style="flex: 1 1 auto; min-height: 200px; overflow-y: auto; outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid #E8DFCC; border-radius: 8px; padding: 8px 10px; font-size: calc({{tAreaFs}}px * {{fsK}}); line-height: 1.5; color: #2B2722; background: #FFFDF8; white-space: pre-wrap; word-break: break-word; -webkit-user-select: text; user-select: text"></div>
 </div>
 </sc-if>
 <sc-if value="{{t.tabCl}}" hint-placeholder-val="{{ false }}">
@@ -4737,7 +4845,7 @@ Salsa" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px
 <label for="ev-when" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">When</label>
 <select id="ev-when" value="{{eyWhenVal}}" onChange="{{eyOnWhen}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722"><sc-for list="{{eyWhenOpts}}" as="wo" hint-placeholder-count="5"><option value="{{wo.v}}">{{wo.l}}</option></sc-for></select>
 <label for="ev-sort" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Sort</label>
-<select id="ev-sort" value="{{eySortVal}}" onChange="{{eyOnSort}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722"><option value="recent">Recently changed</option><option value="date">By date</option></select>
+<select id="ev-sort" value="{{eySortVal}}" onChange="{{eyOnSort}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722"><option value="date">By date</option><option value="recent">Recently changed</option></select>
 <label for="ev-q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search</label>
 <input id="ev-q" type="search" value="{{eyQ}}" onInput="{{eyOnQ}}" placeholder="Search names" style="outline-color: {{TK.tA0526A}}; flex: 1 1 140px; min-width: 120px; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722">
 </div>
@@ -4748,8 +4856,16 @@ Salsa" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px
 <sc-if value="{{eyHasSel}}" hint-placeholder-val="{{ false }}">
 <span style="font-size: calc(12.5px * {{fsK}}); font-weight: 700; color: #2B2722">{{eySelTxt}}</span>
 <button onClick="{{eyClearSel}}" style="height: 30px; flex: none; border: 0; background: transparent; padding: 0 4px; font-size: calc(12.5px * {{fsK}}); font-weight: 600; color: #6B6358">Clear</button>
+<sc-if value="{{eyCanEdit}}" hint-placeholder-val="{{ true }}">
+<label for="ey-cat" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Set category</label><select id="ey-cat" value="" onChange="{{eySetCat}}" style="height: 30px; flex: none; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0 6px; font: inherit; font-size: calc(12.5px * {{fsK}}); font-weight: 700; max-width: 150px"><option value="">Category…</option><sc-for list="{{eyCatOpts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.l}}</option></sc-for></select>
+<label for="ey-flag" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Set flag</label><select id="ey-flag" value="" onChange="{{eySetFlag}}" style="height: 30px; flex: none; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0 6px; font: inherit; font-size: calc(12.5px * {{fsK}}); font-weight: 700; max-width: 150px"><option value="">Flag…</option><option value="none">No flag</option><option value="important">Important</option><option value="urgent">Urgent</option></select>
+<label for="ey-pri" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Set list</label><select id="ey-pri" value="" onChange="{{eySetPri}}" style="height: 30px; flex: none; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0 6px; font: inherit; font-size: calc(12.5px * {{fsK}}); font-weight: 700; max-width: 150px"><option value="">List…</option><option value="A">Must</option><option value="B">Should</option><option value="C">Could</option></select>
+<label for="ey-len" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Set length</label><select id="ey-len" value="" onChange="{{eySetLen}}" style="height: 30px; flex: none; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0 6px; font: inherit; font-size: calc(12.5px * {{fsK}}); font-weight: 700; max-width: 150px"><option value="">Length…</option><sc-for list="{{eyLenOpts}}" as="o" hint-placeholder-count="8"><option value="{{o.v}}">{{o.l}}</option></sc-for></select>
+<label for="ey-move" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Move to</label><select id="ey-move" value="" onChange="{{eyMove}}" style="height: 30px; flex: none; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0 6px; font: inherit; font-size: calc(12.5px * {{fsK}}); font-weight: 700; max-width: 150px"><option value="">Move to…</option><sc-for list="{{eyMoveOpts}}" as="o" hint-placeholder-count="8"><option value="{{o.v}}">{{o.l}}</option></sc-for></select>
+<span style="position: relative; display: inline-flex; align-items: center; height: 30px; flex: none; padding: 0 10px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; color: {{TK.t6E2F43}}; font-size: calc(12.5px * {{fsK}}); font-weight: 700">Pick a day<label for="ey-day" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Move to a day</label><input id="ey-day" type="date" value="" onChange="{{eyMoveDay}}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; border: 0; cursor: pointer; font-size: 16px"></span>
+</sc-if>
 <sc-if value="{{eyCanDone}}" hint-placeholder-val="{{ true }}"><button onClick="{{eyDone}}" style="height: 30px; flex: none; padding: 0 10px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; color: {{TK.t6E2F43}}; font-size: calc(12.5px * {{fsK}}); font-weight: 700">Mark done</button></sc-if>
-<sc-if value="{{eyCanDesk}}" hint-placeholder-val="{{ true }}"><button onClick="{{eyDesk}}" style="height: 30px; flex: none; padding: 0 10px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; color: {{TK.t6E2F43}}; font-size: calc(12.5px * {{fsK}}); font-weight: 700">Move to the Desk</button></sc-if>
+<sc-if value="{{eyCanUndone}}" hint-placeholder-val="{{ false }}"><button onClick="{{eyUndone}}" style="height: 30px; flex: none; padding: 0 10px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; color: {{TK.t6E2F43}}; font-size: calc(12.5px * {{fsK}}); font-weight: 700">Mark not done</button></sc-if>
 <button onClick="{{eyRemove}}" style="height: 30px; flex: none; padding: 0 10px; border: 1px solid #E3C2BA; border-radius: 8px; background: {{eyRemoveBg}}; color: {{eyRemoveFg}}; font-size: calc(12.5px * {{fsK}}); font-weight: 700">{{eyRemoveLbl}}</button>
 </sc-if>
 </div>
@@ -5368,14 +5484,15 @@ class Component extends DCLogic {
     out = out.replace(/(<div><\/div>)+$/g, '').replace(/^(<br>)+|(<br>)+$/g, '');
     return out;
   }
+  rte(key, val, save) { this._rteReg = this._rteReg || {}; this._rteReg[key] = { val: String(val || ''), save: save }; return key; }
+  rteCommit(el, k) { const r = (this._rteReg || {})[k]; if (!r || !el) return; const v = this.cleanHtml(el.innerHTML); const out = this.noteText(v).trim() ? v : ''; el._rteVal = out; el._rteFor = k; if (out !== r.val) { r.val = out; r.save(out); } }
   rteSync() {
-    try { document.querySelectorAll('[data-rte]').forEach(el => {
-      const id = el.getAttribute('data-rte'); const t = (this.state.tasks || []).find(x => x.id === id); if (!t) return;
-      const d = this.state.editDraft && this.state.editDraft.id === id && this.state.editDraft.note !== undefined ? this.state.editDraft.note : (t.note || '');
-      if (el._rteFor === id && el._rteVal === d) return;
-      if (document.activeElement === el && el._rteFor === id) return;
-      el.innerHTML = this.noteHtml(d); el._rteFor = id; el._rteVal = d;
-    }); } catch (e) {}
+    try { const reg = this._rteReg || {};
+      document.querySelectorAll('[data-rte]').forEach(el => { const k = el.getAttribute('data-rte'); const r = reg[k]; if (!r) return;
+        if (el._rteFor === k && el._rteVal === r.val) return; if (document.activeElement === el && el._rteFor === k) return;
+        el.innerHTML = this.noteHtml(r.val); el._rteFor = k; el._rteVal = r.val; });
+      document.querySelectorAll('[data-rtv]').forEach(el => { const k = el.getAttribute('data-rtv'); const r = reg[k]; if (!r) return; if (el._rtvVal === r.val) return; el.innerHTML = this.noteHtml(r.val); el._rtvVal = r.val; });
+    } catch (e) {}
   }
   everyItems(s) {
     s = s || this.state;
@@ -5416,7 +5533,8 @@ class Component extends DCLogic {
     }));
     return out;
   }
-  everyApply(keys, act) {
+  everyApply(keys, act, opt) {
+    opt = opt || {};
     const s = this.state, set = {}; keys.forEach(k => { set[k] = true; });
     const backup = { tasks: s.tasks, allDay: s.allDay, series: s.series, placedByDay: s.placedByDay };
     const tday = (id) => set['t:' + id];
@@ -5429,13 +5547,23 @@ class Component extends DCLogic {
       tasks = tasks.filter(t => !tday(t.id)); allDay = allDay.filter(a => !set['a:' + a.id]); series = series.filter(x => !set['s:' + x.id]); pb = m;
     } else if (act === 'done') {
       tasks = tasks.map(t => { if (!tday(t.id) || t.done) return t; n++; return Object.assign({}, t, { done: true, doneDay: 0, doneAt: Date.now() }); });
+    } else if (act === 'set') {
+      tasks = tasks.map(t => { if (!tday(t.id)) return t; n++; return Object.assign({}, t, opt.patch); });
+    } else if (act === 'undone') {
+      tasks = tasks.map(t => { if (!tday(t.id) || !t.done) return t; n++; const c = Object.assign({}, t, { done: false }); delete c.doneDay; delete c.doneAt; return c; });
+    } else if (act === 'move') {
+      const mv = opt.to; const ws0 = this.weekStartOff(0);
+      tasks = tasks.map(t => { if (!tday(t.id) || t.done) return t; n++;
+        if (mv.kind === 'week') return Object.assign({}, t, { bucket: 'week', weekOf: mv.ws, dayAssign: null });
+        return Object.assign({}, t, { bucket: 'week', dayAssign: mv.day, weekOf: Math.max(this.weekStartOff(mv.day), ws0) }); });
+      const m = {}; Object.keys(pb).forEach(k => { m[k] = (pb[k] || []).filter(b => !(b.taskId && tday(b.taskId) && !(s.tasks.find(t => t.id === b.taskId) || {}).done)); }); pb = m;
     } else if (act === 'desk') {
       tasks = tasks.map(t => { if (!tday(t.id) || t.done) return t; n++; return Object.assign({}, t, { bucket: 'desk', dayAssign: null }); });
       const m = {}; Object.keys(pb).forEach(k => { m[k] = (pb[k] || []).filter(b => !(b.taskId && tday(b.taskId) && !(s.tasks.find(t => t.id === b.taskId) || {}).done)); }); pb = m;
     }
     if (!n) return;
-    this.setState({ tasks: tasks, allDay: allDay, series: series, placedByDay: pb, everySel: {}, everyAsk: null, everyUndo: { data: backup, label: (act === 'remove' ? 'Removed ' : act === 'done' ? 'Marked done: ' : 'Moved to the Desk: ') + n + (n === 1 ? ' item' : ' items') } });
-    this._oldToast((act === 'remove' ? 'Removed ' : act === 'done' ? 'Marked ' : 'Moved ') + n + (n === 1 ? ' item' : ' items') + (act === 'done' ? ' done.' : act === 'desk' ? ' to the Desk.' : '.'), 'Undo', () => this.everyUndo());
+    this.setState({ tasks: tasks, allDay: allDay, series: series, placedByDay: pb, everySel: {}, everyAsk: null, everyUndo: { data: backup, label: (opt.label ? opt.label + ': ' : (act === 'remove' ? 'Removed ' : act === 'done' ? 'Marked done: ' : act === 'undone' ? 'Marked not done: ' : 'Moved to the Desk: ')) + n + (n === 1 ? ' item' : ' items') } });
+    this._oldToast(opt.label ? opt.label + ': ' + n + (n === 1 ? ' item.' : ' items.') : (act === 'remove' ? 'Removed ' : act === 'done' ? 'Marked ' : act === 'undone' ? 'Marked ' : 'Moved ') + n + (n === 1 ? ' item' : ' items') + (act === 'done' ? ' done.' : act === 'undone' ? ' not done.' : act === 'desk' ? ' to the Desk.' : '.'), 'Undo', () => this.everyUndo());
   }
   everyUndo() {
     const u = this.state.everyUndo; if (!u) return;
@@ -6300,7 +6428,7 @@ class Component extends DCLogic {
     const i = list.findIndex(j => j.kind === kind && j.key === key);
     let e = i >= 0 ? Object.assign({}, list[i], patch) : Object.assign({ id: 'j' + s.nextId, kind: kind, key: key, text: '', mood: null }, patch);
     e.updated = Date.now();
-    const empty = !(e.text || '').trim() && !e.mood;
+    const empty = !this.noteText(e.text).trim() && !e.mood;
     if (i >= 0) { if (empty) list.splice(i, 1); else list[i] = e; }
     else if (!empty) list.push(e);
     this.setState(Object.assign({ journal: list }, i < 0 && !empty ? { nextId: s.nextId + 1 } : {}));
@@ -8633,8 +8761,7 @@ class Component extends DCLogic {
       toEvent: () => this.taskToEvent(t.id),
       noteId: 'tn-' + t.id, noteVal: dv.note !== undefined ? dv.note : (t.note || ''),
       onNote: (e) => patchDraft({ note: e.target.value }),
-      rteInput: (e) => { const el = e.currentTarget || e.target; clearTimeout(this._rteT); this._rteT = setTimeout(() => { const v = this.cleanHtml(el.innerHTML); el._rteVal = v; el._rteFor = t.id; patchDraft({ note: this.noteText(v).trim() ? v : '' }); }, 350); },
-      rteBlur: (e) => { const el = e.currentTarget || e.target; clearTimeout(this._rteT); const v = this.cleanHtml(el.innerHTML); el._rteVal = v; el._rteFor = t.id; patchDraft({ note: this.noteText(v).trim() ? v : '' }); },
+      rteKey: this.rte('task:' + t.id, dv.note !== undefined ? dv.note : (t.note || ''), v => patchDraft({ note: v })),
       hasNote: !!this.noteText(t.note).trim(), noteTip: this.noteText(t.note).trim().slice(0, 120),
       hasCl: (t.checklist || []).length > 0,
       ...(() => { const hasN = !!this.noteText(dv.note !== undefined ? dv.note : t.note).trim(), hasC = (t.checklist || []).length > 0;
@@ -10207,7 +10334,7 @@ class Component extends DCLogic {
       gVals = {
         gHas: true, gNone: false,
         gColor: (this.COLORS[selG.color] || this.COLORS.gray).swatch,
-        gTitle: selG.title, gWhy: selG.why || '',
+        gTitle: selG.title, gWhy: selG.why || '', gWhyRte: this.rte('gwhy:' + selG.id, selG.why || '', v => updG(selG.id, { why: v })), gDescRte: this.rte('gdesc:' + selG.id, selG.desc || '', v => updG(selG.id, { desc: v })),
         gOnTitle: (e) => { const v = e.target.value; const hb0 = selG.habitId ? (this.state.habits || []).find(h => h.id === selG.habitId) : null; updG(selG.id, { title: v }); if (hb0 && String(v || '').trim() && (hb0.title === 'New habit' || hb0.title === 'Habit' || hb0.title === selG.title)) this.setState({ habits: this.state.habits.map(h => h.id === hb0.id ? Object.assign({}, h, { title: v }) : h) }); },
         gOnWhy: (e) => { const v = e.target.value; updG(selG.id, { why: v }); },
         gDesc: selG.desc || '',
@@ -11074,7 +11201,7 @@ class Component extends DCLogic {
         groups.sort((a, b) => order.indexOf(a.title) - order.indexOf(b.title));
         groups.forEach(gr => { const ui = gr.fields.findIndex(f => f.id === 'if-unit'); if (ui > 0) gr.fields.unshift(gr.fields.splice(ui, 1)[0]); });
         iVals.iFieldGroups = groups;
-        const hasNotes = !!String(g.desc || '').trim();
+        const hasNotes = !!this.noteText(g.desc).trim();
         iVals.iOnDayTipOpen = s.iTipOpen === 'onday'; iVals.iOnDayTipToggle = () => this.setState({ iTipOpen: this.state.iTipOpen === 'onday' ? null : 'onday' });
         iVals.iOnDayBox = iVals.iOnDayA === 'true' ? this.TK.t6E2F43 : '#FFFFFF';
         iVals.iNotesShow = hasNotes || s.iNotesFor === g.id; iVals.iNotesAdd = !iVals.iNotesShow;
@@ -11439,7 +11566,7 @@ class Component extends DCLogic {
           addCatLabel: cs ? cs.name : 'No category', addCatFg: cs ? cs.color : '#6B6358',
           addFlagLabel: fi ? fi.label : 'No flag', addFlagBg: fi ? fi.bg : '#FFFFFF', addFlagFg: fi ? fi.fg : '#6B6358',
           addPriSeg: ['A', 'B', 'C'].map(k => { const o2 = (af.pri || 'B') === k; return { label: this.PRI[k].name.replace(' do', ''), checked: o2 ? 'true' : 'false', bg: o2 ? '#FFFFFF' : 'transparent', sh: o2 ? '0 1px 2px rgba(0,0,0,0.12)' : 'none', fg: o2 ? this.THEME.sec[k].ink : '#6B6358', set: () => patchAdd({ pri: k }) }; }),
-          addNote: af.note || '', onAddNote: (e) => patchAdd({ note: e.target.value })
+          addNote: af.note || '', onAddNote: (e) => patchAdd({ note: e.target.value }), addRte: this.rte('add', af.note || '', v => patchAdd({ note: v }))
         }; })(),
       addWhereBtns: whereOpts.map(o => {
         const on = !!(af && af.where === o[0]);
@@ -12084,7 +12211,7 @@ class Component extends DCLogic {
             scLinksSum: (sel.links || []).length ? (sel.links || []).length + ((sel.links || []).length === 1 ? ' link' : ' links') : 'None yet',
             scNotesOpen: !!(s.scNotesOpen || {})[sel.id], scNotesOpenA: (s.scNotesOpen || {})[sel.id] ? 'true' : 'false', scNotesChev: (s.scNotesOpen || {})[sel.id] ? 'rotate(90deg)' : 'none',
             scNotesToggle: () => this.setState({ scNotesOpen: Object.assign({}, this.state.scNotesOpen || {}, { [sel.id]: !(this.state.scNotesOpen || {})[sel.id] }) }),
-            scNotesSum: (sel.desc || '').trim() ? (sel.desc || '').trim().split('\n')[0].slice(0, 60) : 'Instructor, grading, anything worth remembering',
+            scNotesSum: this.noteText(sel.desc).trim() ? this.noteText(sel.desc).trim().split('\n')[0].slice(0, 60) : 'Instructor, grading, anything worth remembering',
             ...(() => {
               const sm0 = this.schedMap();
               const rmBlocks = (st, tid) => { const m = {}; Object.keys(st.placedByDay).forEach(k => { m[k] = (st.placedByDay[k] || []).filter(b => b.taskId !== tid); }); return m; };
@@ -12214,7 +12341,7 @@ class Component extends DCLogic {
             scLinksNone: !(sel.links || []).length, scLinksMany: (sel.links || []).length > 1,
             scLinksAZ: () => updC(sel.id, c => ({ links: (c.links || []).slice().sort((a, b) => String(a.label || a.url || '').toLowerCase().localeCompare(String(b.label || b.url || '').toLowerCase())) })),
             scAddLink: () => { const lid = 'lk' + Date.now().toString(36); updC(sel.id, c => ({ links: (c.links || []).concat([{ id: lid, label: '', url: '' }]) })); setTimeout(() => { try { const el = document.getElementById('lkn-c' + sel.id + '-' + lid); if (el) el.focus(); } catch (e) {} }, 60); },
-            scDesc: sel.desc || '', scOnDesc: (e) => { const v = e.target.value; updC(sel.id, () => ({ desc: v })); },
+            scDesc: sel.desc || '', scDescRte: this.rte('cdesc:' + sel.id, sel.desc || '', v => updC(sel.id, () => ({ desc: v }))), scOnDesc: (e) => { const v = e.target.value; updC(sel.id, () => ({ desc: v })); },
             ...(() => {
               const fd = (d) => { const dt = this.dateFor(d); return this.MONTHS[dt.getMonth()] + ' ' + dt.getDate() + ', ' + dt.getFullYear(); };
               const hasS = typeof sel.startDay === 'number', hasE = typeof sel.endDay === 'number';
@@ -12222,7 +12349,7 @@ class Component extends DCLogic {
               const olds = [(sel.title || '').trim()].concat(sel.prevShorts || []).filter(x => x && x !== pre);
               const ren = s.tasks.filter(t => t.courseId === sel.id && olds.some(o => (t.title || '').indexOf(o + ': ') === 0));
               const open = s.scDetOpen === sel.id;
-              const notes = (sel.desc || '').trim();
+              const notes = this.noteText(sel.desc).trim();
               return {
                 scDetDates: hasS && hasE ? fd(sel.startDay) + ' – ' + fd(sel.endDay) : hasS ? 'Starts ' + fd(sel.startDay) : hasE ? 'Ends ' + fd(sel.endDay) : 'No dates yet',
                 scDetDatesFg: hasS || hasE ? '#2B2722' : '#8A8174', scDetDatesFw: hasS || hasE ? 700 : 400,
@@ -12285,7 +12412,7 @@ class Component extends DCLogic {
                 links: linkVals('al' + a.id, this.linksOf(a), (fn) => updA(a.id, x => ({ links: fn(this.linksOf(x)), link: '' }))).map(l2 => Object.assign({}, l2, { editing: s.alEdit === l2.nameId || !String(l2.url || '').trim(), toggleEdit: () => this.setState({ alEdit: this.state.alEdit === l2.nameId ? null : l2.nameId }) })),
                 addLink: () => { const lid = 'lk' + Date.now().toString(36); updA(a.id, x => ({ links: this.linksOf(x).concat([{ id: lid, label: '', url: '' }]), link: '' })); setTimeout(() => { try { const el = document.getElementById('lku-al' + a.id + '-' + lid); if (el) el.focus(); } catch (e) {} }, 60); },
                 hasUrl: !!firstUrl(this.linksOf(a)), urlHref: firstUrl(this.linksOf(a)),
-                notes: a.notes || '', onNotes: (e) => { const v = e.target.value; updA(a.id, () => ({ notes: v })); },
+                notes: a.notes || '', nRte: this.rte('asg:' + a.id, a.notes || '', v => updA(a.id, () => ({ notes: v }))), onNotes: (e) => { const v = e.target.value; updA(a.id, () => ({ notes: v })); },
                 cl: cl.map((it, ii) => ({ text: it.text, inputId: 'acs-' + a.id + '-' + it.id,
                   minsId: 'acm-' + a.id + '-' + it.id, minsVal: it.mins ? String(it.mins) : '',
                   minsOpts: [['', '—'], [15, '15m'], [30, '30m'], [45, '45m'], [60, '1h'], [90, '1h 30m'], [120, '2h'], [180, '3h'], [240, '4h']].concat(it.mins && [15, 30, 45, 60, 90, 120, 180, 240].indexOf(it.mins) < 0 ? [[it.mins, this.fmtDur(it.mins)]] : []).map(o => ({ v: String(o[0]), l: o[1] })),
@@ -12561,7 +12688,7 @@ class Component extends DCLogic {
             onUrl: (e) => { const v = e.target.value; updR(() => ({ url: v })); },
             ...(() => { const legacy = [(r.author || '').trim() ? 'Author: ' + r.author.trim() : '', (r.isbn || '').trim() ? 'ISBN: ' + r.isbn.trim() : ''].filter(Boolean).join('\n');
               const nv = typeof r.notes === 'string' ? r.notes : legacy; const showN = !!nv.trim() || s.resNoteOpen === r.id;
-              return { rNotes: nv, rNotesId: 'srn-' + r.id, rShowNotes: showN, rAddNote: !showN,
+              return { rNotes: nv, rRte: this.rte('mat:' + r.id, nv, v => updR(() => ({ notes: v, author: '', isbn: '' }))), rNotesId: 'srn-' + r.id, rShowNotes: showN, rAddNote: !showN,
                 rOnNotes: (e) => { const v = e.target.value; updR(() => ({ notes: v, author: '', isbn: '' })); },
                 rAddNoteGo: () => { this.setState({ resNoteOpen: r.id }); setTimeout(() => { try { const el = document.getElementById('srn-' + r.id); if (el) el.focus(); } catch (er) {} }, 60); },
                 hasUrlR: !!String(r.url || '').trim(), urlHref: /^https?:\/\//i.test(String(r.url || '').trim()) ? String(r.url).trim() : 'https://' + String(r.url || '').trim() }; })(),
@@ -12767,14 +12894,16 @@ class Component extends DCLogic {
       tiOnPaste: (e) => this.setState({ taskPaste: { text: e.target.value } }),
       tiPasteGo: () => { const tx = this.state.taskPaste ? this.state.taskPaste.text : ''; this.setState({ taskImport: this.parseTaskImport(tx), taskPaste: null }); },
       tiPasteClose: () => this.setState({ taskPaste: null }),
-      rteKeep: (e) => { try { if (e && e.preventDefault) e.preventDefault(); } catch (er) {} },
-      ...(() => { const cmd = (c, v) => () => { try { const a = document.activeElement; if (!a || !a.hasAttribute || !a.hasAttribute('data-rte')) { const el = Array.from(document.querySelectorAll('[data-rte]')).find(x => x.offsetParent !== null); if (el) el.focus(); } document.execCommand(c, false, v); const a2 = document.activeElement; if (a2 && a2.dispatchEvent) a2.dispatchEvent(new Event('input', { bubbles: true })); } catch (er) {} };
+      rteKeep: (e) => { try { if (e && e.preventDefault) e.preventDefault(); const sl = window.getSelection(); if (sl && sl.rangeCount) { const r0 = sl.getRangeAt(0); let n = r0.startContainer; while (n && !(n.getAttribute && n.getAttribute('data-rte'))) n = n.parentNode; if (n) this._rteSel = { el: n, range: r0.cloneRange() }; } } catch (er) {} },
+      rteIn: (e) => { const el = e.currentTarget || e.target; const k = el.getAttribute('data-rte'); clearTimeout(this._rteT); this._rteT = setTimeout(() => this.rteCommit(el, k), 400); },
+      rteOut: (e) => { const el = e.currentTarget || e.target; clearTimeout(this._rteT); this.rteCommit(el, el.getAttribute('data-rte')); },
+      ...(() => { const cmd = (c, v) => () => { try { const a = document.activeElement; const sv = this._rteSel; if (!a || !a.hasAttribute || !a.hasAttribute('data-rte')) { if (sv && sv.el && sv.el.isConnected) { sv.el.focus(); const sl0 = window.getSelection(); sl0.removeAllRanges(); sl0.addRange(sv.range); } else { const el = Array.from(document.querySelectorAll('[data-rte]')).find(x => x.offsetParent !== null); if (el) el.focus(); } } let sn = null, so = 0, atEnd = false; try { const sl = window.getSelection(); if (sl && sl.rangeCount && sl.isCollapsed) { sn = sl.anchorNode; so = sl.anchorOffset; atEnd = sn.nodeType === 3 ? so >= sn.length : so >= sn.childNodes.length; } } catch (er2) {} document.execCommand(c, false, v); try { if (sn && /List$/.test(c)) { const sl2 = window.getSelection(); const rg = document.createRange(); if (sn.isConnected) { rg.setStart(sn, Math.min(so, sn.nodeType === 3 ? sn.length : sn.childNodes.length)); } else { let n = sl2.anchorNode; while (n && n.nodeName !== 'LI' && !(n.getAttribute && n.getAttribute('data-rte'))) n = n.parentNode; if (n) { rg.selectNodeContents(n); rg.collapse(!atEnd); if (atEnd) rg.collapse(false); } } rg.collapse(!atEnd ? true : false); sl2.removeAllRanges(); sl2.addRange(rg); } } catch (er3) {} const a2 = document.activeElement; if (a2 && a2.dispatchEvent) a2.dispatchEvent(new Event('input', { bubbles: true })); } catch (er) {} };
         return { rteBold: cmd('bold'), rteItalic: cmd('italic'), rteUnder: cmd('underline'), rteBullets: cmd('insertUnorderedList'), rteNumbers: cmd('insertOrderedList'), rteHilite: cmd('hiliteColor', '#FCE9A6'), rteClear: () => { cmd('removeFormat')(); },
           rtePaste: (e) => { try { const cd = e.clipboardData; if (!cd) return; const html = cd.getData('text/html'), txt = cd.getData('text/plain'); e.preventDefault(); const clean = html ? this.cleanHtml(html) : this.noteHtml(txt); document.execCommand('insertHTML', false, clean); } catch (er) {} } }; })(),
       showEveryBtn: s.view === 'day' || s.view === 'week',
       ...(() => {
-        if (!s.everyOn) return { eyOn: false, eyOpen: () => this.setState({ everyOn: true, everySel: {}, everyAsk: null, everyF: this.state.everyF || { type: 'all', status: 'all', when: 'all', q: '' } }),
-          eyOpenRecent: () => this.setState({ everyOn: true, everySel: {}, everyAsk: null, bellOpen: false, everyF: { type: 'task', status: 'all', when: 'all', q: '', sort: 'recent' } }) };
+        if (!s.everyOn) return { eyOn: false, eyOpen: () => this.setState({ everyOn: true, everySel: {}, everyAsk: null, everyF: Object.assign({ type: 'all', status: 'all', when: 'all', q: '' }, this.state.everyF || {}, { sort: 'date' }) }),
+          eyOpenRecent: () => this.setState({ everyOn: true, everySel: {}, everyAsk: null, bellOpen: false, everyF: { type: 'task', status: 'all', when: 'all', q: '', sort: 'date' } }) };
         const F = s.everyF || { type: 'all', status: 'all', when: 'all', q: '' };
         const setF = (p) => this.setState({ everyF: Object.assign({}, this.state.everyF || F, p), everyAsk: null });
         const all = this.everyItems(s);
@@ -12827,6 +12956,20 @@ class Component extends DCLogic {
           eyClearSel: () => this.setState({ everySel: {}, everyAsk: null }),
           eyCanDone: selOpenTasks.length > 0, eyCanDesk: selOpenTasks.length > 0,
           eyDone: () => this.everyApply(selOpenTasks, 'done'),
+          eyCanEdit: selTasks.length > 0, eyCanUndone: selTasks.some(k => { const t = s.tasks.find(x => 't:' + x.id === k); return t && t.done; }),
+          eyUndone: () => this.everyApply(selTasks, 'undone'),
+          eyCatOpts: this.CAT_ORDER.map(k => ({ v: k, l: this.CATS[k].name })).concat([{ v: 'none', l: 'No category' }]),
+          eySetCat: (e) => { const v = e.target.value; if (!v) return; this.everyApply(selTasks, 'set', { patch: { cat: v === 'none' ? null : v }, label: 'Category set to ' + (v === 'none' ? 'none' : this.CATS[v].name) }); },
+          eySetFlag: (e) => { const v = e.target.value; if (!v) return; this.everyApply(selTasks, 'set', { patch: { flag: v === 'none' ? null : v }, label: v === 'none' ? 'Flag cleared' : 'Flagged ' + v }); },
+          eySetPri: (e) => { const v = e.target.value; if (!v) return; this.everyApply(selTasks, 'set', { patch: { pri: v }, label: 'Set to ' + this.PRI[v].name }); },
+          eyLenOpts: [15, 30, 45, 60, 90, 120, 180, 240].map(m => ({ v: String(m), l: this.fmtDur(m) })),
+          eySetLen: (e) => { const v = parseInt(e.target.value, 10); if (!v) return; this.everyApply(selTasks, 'set', { patch: { mins: v }, label: 'Length set to ' + this.fmtDur(v) }); },
+          eyMoveOpts: [{ v: 'desk', l: 'My Desk' }, { v: 'week', l: 'This week' }, { v: 'd0', l: 'Today' }, { v: 'd1', l: 'Tomorrow' }].concat([1, 2, 3, 4, 5, 6, 7, 8].map(k => { const ws = this.weekStartOff(0) + 7 * k, dt = this.dateFor(ws); return { v: 'w' + ws, l: (k === 1 ? 'Next week' : 'Week of ' + this.MONTHS[dt.getMonth()].slice(0, 3) + ' ' + dt.getDate()) }; })),
+          eyMove: (e) => { const v = e.target.value; if (!v) return; if (v === 'desk') { this.everyApply(selOpenTasks, 'desk'); return; }
+            if (v === 'week') { this.everyApply(selOpenTasks, 'move', { to: { kind: 'week', ws: this.weekStartOff(0) }, label: 'Moved to this week' }); return; }
+            if (v.charAt(0) === 'd') { const d = parseInt(v.slice(1), 10); this.everyApply(selOpenTasks, 'move', { to: { kind: 'day', day: d }, label: d === 0 ? 'Moved to today' : 'Moved to tomorrow' }); return; }
+            const ws = parseInt(v.slice(1), 10); const dt = this.dateFor(ws); this.everyApply(selOpenTasks, 'move', { to: { kind: 'week', ws: ws }, label: 'Moved to the week of ' + this.MONTHS[dt.getMonth()] + ' ' + dt.getDate() }); },
+          eyMoveDay: (e) => { const v = e.target.value; if (!v) return; const d = Math.max(0, this.offFromISO(v)); const dt = this.dateFor(d); this.everyApply(selOpenTasks, 'move', { to: { kind: 'day', day: d }, label: 'Moved to ' + this.DSHORT[dt.getDay()] + ', ' + this.MONTHS[dt.getMonth()] + ' ' + dt.getDate() }); },
           eyDesk: () => this.everyApply(selOpenTasks, 'desk'),
           eyRemoveLbl: ask ? 'Tap again to remove ' + selKeys.length : 'Remove', eyRemoveBg: ask ? '#9A4A3A' : 'transparent', eyRemoveFg: ask ? '#FFFFFF' : '#9A4A3A',
           eyRemove: () => { if (this.state.everyAsk !== 'remove') { this.setState({ everyAsk: 'remove' }); clearTimeout(this.everyT); this.everyT = setTimeout(() => this.setState({ everyAsk: null }), 5000); return; } clearTimeout(this.everyT); this.everyApply(selKeys, 'remove'); },
@@ -13128,10 +13271,10 @@ class Component extends DCLogic {
         jMoods: moodBtns(kind, key, e ? e.mood : null),
         jOpen: inlineOpen, jOpenA: inlineOpen ? 'true' : 'false', jChev: inlineOpen ? 'rotate(180deg)' : 'none',
         jToggle: () => this.setState({ jInline: this.state.jInline === openKey ? null : openKey }),
-        jText: e ? e.text : '',
+        jText: e ? e.text : '', jRte: this.rte('j:' + kind + ':' + key, e ? e.text : '', v => this.jSet(kind, key, { text: v })),
         jOnText: (ev) => this.jSet(kind, key, { text: ev.target.value }),
-        jPreview: !inlineOpen && e && (e.text || '').trim() ? e.text.trim().split('\n')[0] : '',
-        jHasPreview: !inlineOpen && !!(e && (e.text || '').trim()),
+        jPreview: !inlineOpen && e && this.noteText(e.text).trim() ? this.noteText(e.text).trim().split('\n')[0] : '',
+        jHasPreview: !inlineOpen && !!(e && this.noteText(e.text).trim()),
         jFactsLine: facts.join(' · '),
         jGoTab: () => this.setState({ view: 'journal', jSel: { kind: kind, key: key } })
       });
@@ -13140,7 +13283,7 @@ class Component extends DCLogic {
       const q = (s.jSearch || '').trim().toLowerCase();
       const mf = s.jMoodF || null;
       const all = (s.journal || []).slice().sort((a, b) => (b.key + (b.kind === 'week' ? 6.5 : 0)) - (a.key + (a.kind === 'week' ? 6.5 : 0)));
-      const shown = all.filter(j => (!mf || j.mood === mf) && (!q || (j.text || '').toLowerCase().indexOf(q) >= 0));
+      const shown = all.filter(j => (!mf || j.mood === mf) && (!q || this.noteText(j.text).toLowerCase().indexOf(q) >= 0));
       const groups = [];
       shown.forEach(j => {
         const ws = j.kind === 'week' ? j.key : this.weekStartOff(j.key);
@@ -13150,7 +13293,7 @@ class Component extends DCLogic {
         const selNow = s.jSel && s.jSel.kind === j.kind && s.jSel.key === j.key;
         g.rows.push({
           title: j.kind === 'week' ? 'Week in review' : this.jDateLabel('day', j.key),
-          preview: (j.text || '').trim().split('\n')[0] || (m ? m.name : ''),
+          preview: this.noteText(j.text).trim().split('\n')[0] || (m ? m.name : ''),
           hasMood: !!m, moodD: m ? m.d : '', moodFg: m ? m.fg : '#8A8174', moodBg: m ? m.bg : '#F3EEE3',
           facts: this.jFacts(j.kind, j.key).join(' · '),
           rowBg: selNow ? this.TK.tFBEDEE : 'transparent', rowBorder: selNow ? this.TK.tE2B9C4 : 'transparent', current: selNow ? 'true' : 'false',
@@ -13161,7 +13304,7 @@ class Component extends DCLogic {
       const lastYear = (() => { const t = new Date(this.Y0 - 1, this.M0, this.D0); return Math.round((Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) - Date.UTC(this.Y0, this.M0, this.D0)) / 86400000); })();
       const otd = [[lastMonth, 'A month ago'], [lastYear, 'A year ago']].map(x => ({ x: x, e: this.jFind('day', x[0]) })).filter(o => o.e).map(o => {
         const m = MO.find(y => y.v === o.e.mood);
-        return { label: o.x[1] + ' · ' + this.jDateLabel('day', o.x[0]), text: (o.e.text || '').trim() || (m ? m.name : ''), hasMood: !!m, moodD: m ? m.d : '', moodFg: m ? m.fg : '#8A8174', open: () => this.setState({ jSel: { kind: 'day', key: o.x[0] } }) };
+        return { label: o.x[1] + ' · ' + this.jDateLabel('day', o.x[0]), text: this.noteText(o.e.text).trim() || (m ? m.name : ''), hasMood: !!m, moodD: m ? m.d : '', moodFg: m ? m.fg : '#8A8174', open: () => this.setState({ jSel: { kind: 'day', key: o.x[0] } }) };
       });
       const sel = s.jSel || null;
       const se = sel ? this.jFind(sel.kind, sel.key) : null;
@@ -13177,7 +13320,7 @@ class Component extends DCLogic {
         jSelEyebrow: sel ? (sel.kind === 'week' ? 'Week in review' : 'Day') : '',
         jSelTitle: sel ? this.jDateLabel(sel.kind, sel.key) : '',
         jSelMoods: sel ? moodBtns(sel.kind, sel.key, se ? se.mood : null) : [],
-        jSelText: se ? se.text : '',
+        jSelText: se ? se.text : '', jSelRte: sel ? this.rte('j:' + sel.kind + ':' + sel.key, se ? se.text : '', v => this.jSet(sel.kind, sel.key, { text: v })) : 'j:none',
         jSelOnText: (ev) => { if (sel) this.jSet(sel.kind, sel.key, { text: ev.target.value }); },
         jSelFacts: sel ? this.jFacts(sel.kind, sel.key).map(f => ({ t: f })) : [],
         jSelHasFacts: sel ? this.jFacts(sel.kind, sel.key).length > 0 : false,
