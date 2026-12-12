@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 12, 1:11 PM';</script>
+<script>window.__plannerBuild = 'Dec 12, 2:01 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -8381,7 +8381,7 @@ class Component extends DCLogic {
     const setWhen = (d, noNote) => {
       const prevD = sc ? sc.day : dv.day;
       if (!noNote) { if (typeof d === 'number' && d > 14 && d !== prevD) this.setState({ farMove: { id: t.id, prev: typeof prevD === 'number' ? prevD : null, to: d } }); else if (this.state.farMove) this.setState({ farMove: null }); }
-      if (d === null || !sc) { patchDraft({ day: d }); return; }
+      if (d === null || !sc) { patchDraft({ day: d, bucket: bKey }); return; }
         commitDraft();
         const st0 = this.state, map = this.removeTaskBlocks(st0.placedByDay, t.id);
         map[String(d)] = (map[String(d)] || []).concat([{ id: 'p' + st0.nextId, taskId: t.id, mins: t.mins || 30, start: sc.start }]);
@@ -8406,15 +8406,15 @@ class Component extends DCLogic {
         return { label: k ? cs.name : 'None', d: this.ICONS[k ? cs.icon : 'none'], color: k ? cs.color : '#8A8174', checked: on ? 'true' : 'false', bg: on ? (k ? cs.tint : '#F3EDE0') : 'transparent', set: () => { patchDraft({ cat: k }); this.setState({ catMenu: null }); } };
       }),
       showList: false,
-      showPlaceCell: !onDayPage && s.view === 'desk',
-      placeCellLabel: s.view === 'desk' ? 'Plan for' : 'Day',
+      showPlaceCell: !onDayPage && (s.view === 'desk' || s.view === 'week'),
+      placeCellLabel: (s.view === 'desk' || s.view === 'week') ? 'Plan for' : 'Day',
       whereOpen: s.whereMenu === t.id, whereOpenA: s.whereMenu === t.id ? 'true' : 'false',
       whereToggle: () => this.setState({ whereMenu: this.state.whereMenu === t.id ? null : t.id, catMenu: null }),
-      whereName: s.view === 'desk'
+      whereName: (s.view === 'desk' || s.view === 'week')
         ? (/^w-?\d+$/.test(dv.bucket || '') ? 'Week of ' + this.MONTHS[this.dateFor(parseInt(dv.bucket.slice(1), 10)).getMonth()] + ' ' + this.dateFor(parseInt(dv.bucket.slice(1), 10)).getDate() : ({ desk: 'Not planned yet', week: 'This week', next: 'Next week', month: 'This month' })[dv.bucket] || 'Not planned yet')
         : (dv.day === null || dv.day === undefined ? 'Not planned yet' : this.DSHORT[this.dowFor(dv.day)] + ' ' + this.dateFor(dv.day).getDate()),
-      whereBtns: s.view === 'desk'
-        ? [['desk', 'Not planned yet'], ['week', 'This week'], ['next', 'Next week']].concat([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(k => { const ws = this.weekStartOff(0) + 7 * k, dt = this.dateFor(ws); return ['w' + ws, 'Week of ' + this.MONTHS[dt.getMonth()] + ' ' + dt.getDate()]; })).map(o => ({ label: o[1], checked: dv.bucket === o[0] ? 'true' : 'false', bg: dv.bucket === o[0] ? '#F3EDE0' : 'transparent', set: () => { patchDraft({ bucket: o[0] }); this.setState({ whereMenu: null }); } }))
+      whereBtns: (s.view === 'desk' || s.view === 'week')
+        ? [['desk', 'Not planned yet'], ['week', 'This week'], ['next', 'Next week']].concat([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(k => { const ws = this.weekStartOff(0) + 7 * k, dt = this.dateFor(ws); return ['w' + ws, 'Week of ' + this.MONTHS[dt.getMonth()] + ' ' + dt.getDate()]; })).map(o => ({ label: o[1], checked: dv.bucket === o[0] ? 'true' : 'false', bg: dv.bucket === o[0] ? '#F3EDE0' : 'transparent', set: () => { const dd = this.state.editDraft && this.state.editDraft.id === t.id ? this.state.editDraft.day : (hasDay ? t.dayAssign : null); const keepDay = o[0] === 'week' && typeof dd === 'number' && this.weekStartOff(dd) === this.weekStartOff(0); patchDraft(keepDay || o[0] === bKey ? { bucket: o[0] } : { bucket: o[0], day: null }); this.setState({ whereMenu: null }); } }))
         : [null].concat([0, 1, 2, 3, 4, 5, 6].map(i => this.weekStartOff(s.weekAnchor || 0) + i)).map(o => ({
             label: o === null ? 'Not planned yet' : this.DAYS[this.dowFor(o)] + ' ' + this.dateFor(o).getDate(),
             checked: dv.day === o ? 'true' : 'false', bg: dv.day === o ? '#F3EDE0' : 'transparent',
