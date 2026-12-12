@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 6, 3:15 PM';</script>
+<script>window.__plannerBuild = 'Dec 12, 12:35 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -285,7 +285,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </sc-if>
 <sc-if value="{{showIntentRow}}" hint-placeholder-val="{{ true }}">
 <div style="position: relative; display: flex; align-items: center; gap: 6px; margin-top: 4px; padding: 5px 6px; background: {{TK.tFBF1F0}}; border-radius: 12px">
-<div style="flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px">
+<div style="flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 4px">
 <sc-for list="{{intentRings}}" as="ir" hint-placeholder-count="3">
 <button draggable="{{ir.draggable}}" onDragStart="{{ir.dragStart}}" onDragEnd="{{dragEnd}}" onClick="{{ir.tap}}" aria-label="{{ir.aria}}" aria-expanded="{{ir.openA}}" title="{{ir.tip}}" style="min-width: 0; display: flex; align-items: center; gap: 6px; border: 0; border-radius: 10px; background: {{ir.bg}}; padding: 3px 4px; text-align: left; color: #2B2722">
 <span style="position: relative; width: 34px; height: 34px; flex: none">
@@ -10388,7 +10388,7 @@ class Component extends DCLogic {
         pop: isOpen ? Object.assign(base, { name: g.title, title: g.title, line: sub + (over ? ' · over your limit, and that is okay' : ''), isBuild: false, isBreak: true, quick: [], chunk: '', today: String(b.today), minus: () => setT(b.today - 1), plus: () => setT(b.today + 1) }) : null
       };
     };
-    const ringList = s.view === 'day' && s.day === 0 ? goals.filter(g => g.onDay && g.status === 'active' && (kindOf(g) === 'build' || kindOf(g) === 'break')).slice(0, 4).map(ringFor) : [];
+    const ringList = s.view === 'day' && s.day === 0 ? goals.filter(g => g.onDay && g.status === 'active' && (kindOf(g) === 'build' || kindOf(g) === 'break')).map(ringFor) : [];
     const intentRings = ringList.map(r => r.ring);
     const ringPopRaw = ringList.find(r => r.pop);
     const ringPop = ringPopRaw ? ringPopRaw.pop : null;
@@ -10537,10 +10537,9 @@ class Component extends DCLogic {
         iTabWhy: tabNow === 'why', iGoWhy: () => this.setState({ iTab: 'why' }),
         iTabProgress: tabNow === 'progress', iTabDetails: tabNow === 'details', iTabHelping: tabNow === 'helping',
         iCanOnDay: k === 'build' || k === 'break', iOnDayA: g.onDay ? 'true' : 'false', iOnDayTrack: g.onDay ? '#2F5A3E' : '#B9AF9C', iOnDayKnob: g.onDay ? 23 : 3,
-        iOnDayHelp: (() => { const n = goals.filter(x => x.onDay && x.status === 'active' && (x.kind === 'build' || x.kind === 'break')).length; return 'Up to 4 can sit under your day list. ' + n + ' of 4 are showing.'; })(),
+        iOnDayHelp: (() => { const n = goals.filter(x => x.onDay && x.status === 'active' && (x.kind === 'build' || x.kind === 'break')).length; return n + (n === 1 ? ' is' : ' are') + ' showing on your day page.'; })(),
         iToggleOnDay: () => {
           const n = this.state.goals.filter(x => x.onDay && x.status === 'active' && (x.kind === 'build' || x.kind === 'break') && x.id !== g.id).length;
-          if (!g.onDay && n >= 4) { this.setError('Four are already on your day page. Turn one off first.'); return; }
           upd({ onDay: !g.onDay });
         },
         iTabs: (k === 'reach' ? (g.measure === 'number' ? [['progress', 'How it\'s going'], ['helping', 'What\'s helping'], ['log', 'Log'], ['details', 'Details'], ['why', 'My why']] : [['progress', 'How it\'s going'], ['helping', 'What\'s helping'], ['details', 'Details'], ['why', 'My why']]) : [['progress', 'How it\'s going'], ['log', 'Log'], ['details', 'Details'], ['why', 'My why']]).map(o => {
