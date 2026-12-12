@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 12, 2:01 PM';</script>
+<script>window.__plannerBuild = 'Dec 12, 2:04 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2165,7 +2165,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; padding-left: 16px">
 <div style="min-width: 0">
 <div style="font-size: calc(12px * {{fsK}}); letter-spacing: 0.14em; text-transform: uppercase; color: #6B6358; font-weight: 700; margin-bottom: 6px">Plan ahead · {{deskRange}}</div>
-<h2 style="margin: 0; font-family: {{TK.fHead}}; font-weight: 600; font-size: calc(32px * {{fsK}}); line-height: 1.1; color: {{TK.t6E2F43}}; white-space: nowrap">{{deskWeekName}}</h2>
+<h2 style="margin: 0; font-family: {{TK.fHead}}; font-weight: 600; font-size: calc(32px * {{fsK}}); line-height: 1.1; color: {{TK.t6E2F43}}; white-space: nowrap"><button onClick="{{jumpDeskWeek}}" aria-label="{{deskWeekName}}. Jump to another week" title="Jump to a week" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; display: inline-flex; align-items: center; gap: 6px; cursor: pointer">{{deskWeekName}}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.6"><path d="M6 9l6 6 6-6"></path></svg></button></h2>
 </div>
 <div style="display: flex; align-items: center; gap: 6px">
 <sc-if value="{{deskNotCurrent}}" hint-placeholder-val="{{ false }}">
@@ -2179,7 +2179,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </button>
 </div>
 </header>
-<p style="margin: 0; padding-left: 16px; font-size: calc(13px * {{fsK}}); color: #6B6358">Drag tasks from your list into a week. Use the arrows to plan weeks ahead.</p>
+<p style="margin: 0; padding-left: 16px; font-size: calc(13px * {{fsK}}); color: #6B6358">Drag tasks from your list into a week. Use the arrows, or tap the week name to jump ahead.</p>
 <div style="flex: none; background: {{b3Bg}}; border: 1px solid {{b3Line}}; border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px">
 <div style="display: flex; align-items: baseline; gap: 8px">
 <span style="font-size: calc(12px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{b3Ink}}">Week Makers</span>
@@ -13344,21 +13344,24 @@ class Component extends DCLogic {
           let dt;
           if (v === 'month') dt = new Date(this.Y0, this.M0 + (s.monthOff || 0), 1);
           else if (v === 'week') dt = this.dateFor(this.weekStartOff(s.weekAnchor || 0));
+          else if (v === 'desk') dt = this.dateFor(typeof s.deskWs === 'number' ? s.deskWs : this.weekStartOff(0));
           else dt = this.dateFor(s.day);
           this.setState({ jump: { v: v, y: dt.getFullYear(), m: dt.getMonth(), step: v === 'month' ? 'month' : 'day' } });
         };
-        const base = { jumpMonth: () => open('month'), jumpWeek: () => open('week'), jumpDay: () => open('day'), jumpOpen: !!J };
+        const base = { jumpMonth: () => open('month'), jumpWeek: () => open('week'), jumpDeskWeek: () => open('desk'), jumpDay: () => open('day'), jumpOpen: !!J };
         if (!J) return Object.assign(base, { jumpIsMonths: false, jumpIsDays: false, jumpMonths: [], jumpDays: [], jumpDow: [] });
         const setJ = (p) => this.setState({ jump: Object.assign({}, this.state.jump, p) });
         const close = () => this.setState({ jump: null });
         const go = (off) => {
           if (J.v === 'day') this.setState({ jump: null, day: off, sel: null, menuFor: null, missFor: null, evEdit: null });
+          else if (J.v === 'desk') this.setState({ jump: null, deskWs: Math.max(this.weekStartOff(0), this.weekStartOff(off)) });
           else this.setState({ jump: null, weekAnchor: off, sel: null });
         };
         const isMonths = J.step === 'month', ink = this.TK.t6E2F43;
         // what's showing now, to mark it
         let curY, curM, curOff = null;
         if (J.v === 'month') { const d0 = new Date(this.Y0, this.M0 + (s.monthOff || 0), 1); curY = d0.getFullYear(); curM = d0.getMonth(); }
+        else if (J.v === 'desk') { curOff = typeof s.deskWs === 'number' ? s.deskWs : this.weekStartOff(0); const d0 = this.dateFor(curOff); curY = d0.getFullYear(); curM = d0.getMonth(); }
         else if (J.v === 'week') { curOff = this.weekStartOff(s.weekAnchor || 0); const d0 = this.dateFor(curOff); curY = d0.getFullYear(); curM = d0.getMonth(); }
         else { curOff = s.day; const d0 = this.dateFor(curOff); curY = d0.getFullYear(); curM = d0.getMonth(); }
         const months = MN.map((nm, i) => {
@@ -13371,17 +13374,17 @@ class Component extends DCLogic {
         const days = [];
         if (!isMonths) {
           const first = new Date(J.y, J.m, 1), lead = (first.getDay() - ws + 7) % 7, n = new Date(J.y, J.m + 1, 0).getDate();
-          const wkS = J.v === 'week' ? curOff : null;
+          const wkV = J.v === 'week' || J.v === 'desk'; const wkS = wkV ? curOff : null;
           for (let i = 0; i < lead; i++) days.push({ t: '', blank: true, vis: 'hidden', pick: () => {}, aria: '', cur: 'false', bg: 'transparent', fg: '#2B2722', bd: 'transparent', fw: 400, rad: '8px' });
           for (let d = 1; d <= n; d++) {
             const off = offOf(J.y, J.m, d), isToday = off === 0;
-            const cur = J.v === 'week' ? (off >= wkS && off <= wkS + 6) : off === curOff;
+            const cur = wkV ? (off >= wkS && off <= wkS + 6) : off === curOff;
             days.push({ t: String(d), blank: false, vis: 'visible', aria: MN[J.m] + ' ' + d + ', ' + J.y + (isToday ? ' (today)' : ''), cur: cur ? 'true' : 'false',
               bg: cur ? ink : '#FFFFFF', fg: cur ? '#FFFFFF' : '#2B2722', bd: cur ? ink : (isToday ? this.TK.tA0526A : 'transparent'), fw: cur || isToday ? 700 : 500, rad: '8px',
-              pick: () => go(J.v === 'week' ? this.weekStartOff(off) : off) });
+              pick: () => go(wkV ? this.weekStartOff(off) : off) });
           }
         }
-        const todayLbl = J.v === 'month' ? 'This month' : (J.v === 'week' ? 'This week' : 'Today');
+        const todayLbl = J.v === 'month' ? 'This month' : (J.v === 'week' || J.v === 'desk' ? 'This week' : 'Today');
         return Object.assign(base, {
           jumpClose: close, jumpStop: (e) => { if (e && e.stopPropagation) e.stopPropagation(); },
           jumpIsMonths: isMonths, jumpIsDays: !isMonths,
@@ -13391,7 +13394,7 @@ class Component extends DCLogic {
           jumpNext: () => isMonths ? setJ({ y: J.y + 1 }) : setJ(J.m === 11 ? { m: 0, y: J.y + 1 } : { m: J.m + 1 }),
           jumpPrevLbl: isMonths ? 'Previous year' : 'Previous month', jumpNextLbl: isMonths ? 'Next year' : 'Next month',
           jumpMonths: months, jumpDow: dow, jumpDays: days,
-          jumpHint: isMonths ? (J.v === 'month' ? 'Pick a month' : 'Pick a month, then a day') : (J.v === 'week' ? 'Pick any day in the week' : 'Tap the month name for other years'),
+          jumpHint: isMonths ? (J.v === 'month' ? 'Pick a month' : 'Pick a month, then a day') : (J.v === 'week' || J.v === 'desk' ? 'Pick any day in the week' : 'Tap the month name for other years'),
           jumpTodayLbl: todayLbl,
           jumpToday: () => { if (J.v === 'month') this.setState({ jump: null, monthOff: 0 }); else go(J.v === 'week' ? 0 : 0); }
         });
