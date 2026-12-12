@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 12, 2:04 PM';</script>
+<script>window.__plannerBuild = 'Dec 12, 2:21 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -4254,96 +4254,81 @@ Salsa" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px
 </sc-for>
 </div>
 </sc-if>
-<div style="flex: none; display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1px solid #EDE5D4; border-radius: 10px; padding: 8px 12px; min-height: 48px; box-sizing: border-box">
-<span aria-hidden="true" style="width: 28px; height: 28px; flex: none; border-radius: 14px; background: {{TK.tF3E6EA}}; color: {{TK.t6E2F43}}; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"></path></svg></span>
-<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
-<span style="font-size: calc(14.5px * {{fsK}}); font-weight: 600; color: #2B2722">US holidays</span>
+<div role="group" aria-label="Add a special day" style="flex: none; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid #E6DCC8; padding: 0 2px 6px">
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A8174" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+<label for="sd-qa" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Name of the special day</label>
+<input id="sd-qa" value="{{sdQaName}}" onInput="{{sdQaOnName}}" onKeyDown="{{sdQaKey}}" placeholder="Add a special day, like Mom's birthday" style="outline-color: {{TK.tA0526A}}; flex: 1; min-width: 0; height: 32px; box-sizing: border-box; border: 0; background: transparent; padding: 0 4px; font: inherit; font-size: calc(14px * {{fsK}}); color: #2B2722">
+<label for="sd-qa-m" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Month</label>
+<select id="sd-qa-m" value="{{sdQaM}}" onChange="{{sdQaOnM}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722; background: #FFFFFF; min-width: 0; flex: none"><sc-for list="{{sdMonthOpts}}" as="mo" hint-placeholder-count="12"><option value="{{mo.v}}">{{mo.s}}</option></sc-for></select>
+<label for="sd-qa-d" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Day</label>
+<select id="sd-qa-d" value="{{sdQaD}}" onChange="{{sdQaOnD}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722; background: #FFFFFF; min-width: 0; flex: none"><sc-for list="{{sdQaDayOpts}}" as="dy" hint-placeholder-count="31"><option value="{{dy.v}}">{{dy.l}}</option></sc-for></select>
+<button onClick="{{sdQaGo}}" style="height: 30px; flex: none; border: 0; border-radius: 8px; background: {{TK.t6E2F43}}; color: #FFFFFF; padding: 0 12px; font-size: calc(12.5px * {{fsK}}); font-weight: 700">Add</button>
+</div>
+<div style="flex: none; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #EFE7D6; padding: 4px 4px 6px; min-height: 38px; box-sizing: border-box">
+<span aria-hidden="true" style="width: 26px; height: 26px; flex: none; border-radius: 13px; background: {{TK.tF3E6EA}}; color: {{TK.t6E2F43}}; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px">
+<span style="font-size: calc(14px * {{fsK}}); font-weight: 600; color: #2B2722; flex: none">US holidays</span>
 <span style="font-size: calc(12px * {{fsK}}); color: #7A7064; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sdUsLine}}</span>
 </span>
 <button role="switch" aria-checked="{{sdUsOn}}" aria-label="Show US holidays" onClick="{{sdToggleUs}}" style="position: relative; width: 44px; height: 26px; flex: none; border: 0; border-radius: 13px; background: {{sdUsTrack}}; padding: 0">
 <span style="position: absolute; top: 3px; left: {{sdUsKnob}}px; width: 20px; height: 20px; border-radius: 10px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,0,0,0.3)"></span>
 </button>
 </div>
-<div class="scrollbox" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px">
+<div id="sd-area" style="flex: 1; min-height: 0; display: flex; gap: 14px; position: relative">
+<div class="scrollbox" style="flex: 1.3 1 0; min-width: 0; overflow-y: auto; display: flex; flex-direction: column; padding-right: 4px">
 <sc-if value="{{sdEmpty}}" hint-placeholder-val="{{ false }}">
 <div style="padding: 14px 4px; font-size: calc(13px * {{fsK}}); color: #6B6358">Nothing added yet. Start with a birthday you never want to miss.</div>
 </sc-if>
-<sc-for list="{{sdRows}}" as="r" hint-placeholder-count="3">
-<div style="flex: none; background: #FFFFFF; border: 1px solid {{r.cardBorder}}; border-radius: 10px; display: flex; flex-direction: column">
-<div style="display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 6px 6px 10px">
-<button onClick="{{r.toggleOpen}}" aria-label="Sticker: {{r.stickerName}}. Tap for more options" title="{{r.stickerName}}" style="width: 34px; height: 34px; flex: none; border: 0; border-radius: 17px; background: {{r.ibg}}; color: {{r.ifg}}; display: flex; align-items: center; justify-content: center; padding: 0">
-<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{r.icon}}"></path></svg>
+<sc-for list="{{sdGroups}}" as="g" hint-placeholder-count="3">
+<div style="flex: none; font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C; margin: 10px 4px 2px; color: {{g.headFg}}">{{g.head}}</div>
+<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="2">
+<button onClick="{{r.toggleOpen}}" aria-expanded="{{r.openA}}" aria-label="{{r.aria}}" style="flex: none; display: flex; align-items: center; gap: 10px; min-height: 38px; box-sizing: border-box; border: 0; border-bottom: 1px solid #EFE7D6; border-radius: 6px; background: {{r.rowBg}}; padding: 4px 6px; text-align: left; width: 100%">
+<span aria-hidden="true" style="width: 26px; height: 26px; flex: none; border-radius: 13px; background: {{r.ibg}}; color: {{r.ifg}}; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{r.icon}}"></path></svg></span>
+<span style="flex: 1; min-width: 0; font-size: calc(14px * {{fsK}}); font-weight: 600; color: #2B2722; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.name}}</span>
+<span style="flex: none; width: 52px; font-size: calc(12.5px * {{fsK}}); color: #6B6358">{{r.dateTxt}}</span>
+<span style="flex: none; min-width: 0; max-width: 40%; font-size: calc(12px * {{fsK}}); font-weight: {{r.exW}}; color: {{r.exFg}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right">{{r.extra}}</span>
+<span aria-hidden="true" style="flex: none; width: 14px; display: flex; color: #9A8F7C; visibility: {{r.bellVis}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg></span>
 </button>
-<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
-<label for="{{r.inputId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Name</label>
-<input id="{{r.inputId}}" value="{{r.title}}" onChange="{{r.onTitle}}" onKeyDown="{{r.titleKey}}" placeholder="Name it, like Mom's birthday" style="outline-color: {{TK.tA0526A}}; height: 24px; box-sizing: border-box; border: 0; border-bottom: 1px dashed transparent; padding: 0 8px; font: inherit; font-size: calc(14.5px * {{fsK}}); font-weight: 600; color: #2B2722; background: transparent; min-width: 0; width: 100%; outline-offset: 2px; border-radius: 6px">
-<span style="font-size: calc(12px * {{fsK}}); color: #7A7064; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.line}}</span>
+</sc-for>
+</sc-for>
 </div>
-<button onClick="{{r.toggleOpen}}" aria-expanded="{{r.openA}}" aria-label="More options for {{r.name}}" style="width: 32px; height: 32px; flex: none; border: 0; border-radius: 16px; background: transparent; display: flex; align-items: center; justify-content: center; padding: 0">
-<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A8174" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform: {{r.chev}}"><path d="M6 9l6 6 6-6"></path></svg>
-</button>
+<sc-if value="{{sdHasEd}}" hint-placeholder-val="{{ false }}">
+<div onClick="{{sdBackdrop}}" style="{{sdPanelWrap}}">
+<div role="dialog" aria-label="Edit {{sdEd.name}}" class="scrollbox" style="{{sdPanelBox}}; box-sizing: border-box; background: #FFFFFF; border: 1px solid #EDE5D4; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto">
+<div style="display: flex; align-items: center; gap: 8px">
+<span aria-hidden="true" style="width: 30px; height: 30px; flex: none; border-radius: 15px; background: {{sdEd.ibg}}; color: {{sdEd.ifg}}; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{sdEd.icon}}"></path></svg></span>
+<label for="{{sdEd.inputId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Name</label>
+<input id="{{sdEd.inputId}}" value="{{sdEd.title}}" onChange="{{sdEd.onTitle}}" onKeyDown="{{sdEd.titleKey}}" placeholder="Name it, like Mom's birthday" style="outline-color: {{TK.tA0526A}}; flex: 1; min-width: 0; height: 32px; box-sizing: border-box; border: 0; border-bottom: 1px solid #E6DCC8; padding: 0 4px; font: inherit; font-size: calc(15px * {{fsK}}); font-weight: 600; color: #2B2722; background: transparent">
+<button onClick="{{sdClose}}" aria-label="Close" style="width: 30px; height: 30px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 15px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 </div>
-<sc-if value="{{r.open}}" hint-placeholder-val="{{ false }}">
-<div style="padding: 8px 12px 10px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #F1EBDD">
-<sc-if value="{{r.isYearly}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Date</span>
 <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
-<span style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C; width: 60px; flex: none">Date</span>
-<label for="{{r.monthId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Month</label>
-<select id="{{r.monthId}}" value="{{r.monthVal}}" onChange="{{r.onMonth}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; padding: 0 8px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722; background: #FFFFFF; min-width: 0">
-<sc-for list="{{r.monthOpts}}" as="mo" hint-placeholder-count="12">
-<option value="{{mo.v}}">{{mo.l}}</option>
-</sc-for>
-</select>
-<label for="{{r.dayId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Day</label>
-<select id="{{r.dayId}}" value="{{r.dayVal}}" onChange="{{r.onDay}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; padding: 0 8px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722; background: #FFFFFF; min-width: 0">
-<sc-for list="{{r.dayOpts}}" as="dy" hint-placeholder-count="31">
-<option value="{{dy.v}}">{{dy.l}}</option>
-</sc-for>
-</select>
-<label for="{{r.yearId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Year, optional</label>
-<input id="{{r.yearId}}" type="number" onFocus="{{selAll}}" inputmode="numeric" value="{{r.yearVal}}" onChange="{{r.onYear}}" placeholder="Year (optional)" style="outline-color: {{TK.tA0526A}}; height: 32px; width: 120px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; padding: 0 8px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722; background: #FFFFFF">
+<label for="{{sdEd.monthId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Month</label>
+<select id="{{sdEd.monthId}}" value="{{sdEd.monthVal}}" onChange="{{sdEd.onMonth}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722; background: #FFFFFF; min-width: 0"><sc-for list="{{sdEd.monthOpts}}" as="mo" hint-placeholder-count="12"><option value="{{mo.v}}">{{mo.l}}</option></sc-for></select>
+<label for="{{sdEd.dayId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Day</label>
+<select id="{{sdEd.dayId}}" value="{{sdEd.dayVal}}" onChange="{{sdEd.onDay}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722; background: #FFFFFF; min-width: 0"><sc-for list="{{sdEd.dayOpts}}" as="dy" hint-placeholder-count="31"><option value="{{dy.v}}">{{dy.l}}</option></sc-for></select>
+<label for="{{sdEd.yearId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Year, optional</label>
+<input id="{{sdEd.yearId}}" type="number" onFocus="{{selAll}}" inputmode="numeric" value="{{sdEd.yearVal}}" onChange="{{sdEd.onYear}}" placeholder="Year (optional)" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722; background: #FFFFFF; min-width: 0; width: 120px; font-weight: 500">
 </div>
-<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
-<span style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C; width: 60px; flex: none">Heads-up</span>
-<div role="radiogroup" aria-label="Heads-up before" style="display: flex; gap: 2px; background: #EFE7D6; border-radius: 8px; padding: 2px">
-<sc-for list="{{r.remindBtns}}" as="o" hint-placeholder-count="4">
-<button role="radio" aria-checked="{{o.checked}}" onClick="{{o.set}}" style="height: 26px; padding: 0 9px; border: 0; border-radius: 6px; background: {{o.bg}}; color: {{o.fg}}; box-shadow: {{o.shadow}}; font-size: calc(11px * {{fsK}}); font-weight: 700">{{o.label}}</button>
-</sc-for>
+<span style="font-size: calc(11.5px * {{fsK}}); color: #7A7064">{{sdEd.line}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Heads-up</span>
+<div role="radiogroup" aria-label="Heads-up before" style="align-self: flex-start; display: flex; gap: 2px; background: #EFE7D6; border-radius: 8px; padding: 2px">
+<sc-for list="{{sdEd.remindBtns}}" as="o" hint-placeholder-count="4"><button role="radio" aria-checked="{{o.checked}}" onClick="{{o.set}}" style="height: 26px; padding: 0 9px; border: 0; border-radius: 6px; background: {{o.bg}}; color: {{o.fg}}; box-shadow: {{o.shadow}}; font-size: calc(11px * {{fsK}}); font-weight: 700">{{o.label}}</button></sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Sticker</span>
+<div role="radiogroup" aria-label="Sticker" style="display: flex; flex-wrap: wrap; gap: 4px">
+<sc-for list="{{sdEd.stickerBtns}}" as="k" hint-placeholder-count="16"><button role="radio" aria-checked="{{k.checked}}" aria-label="{{k.name}}" title="{{k.name}}" onClick="{{k.pick}}" style="width: 28px; height: 28px; border: 0; border-radius: 14px; background: {{k.bg}}; color: {{k.fg}}; box-shadow: {{k.ring}}; display: flex; align-items: center; justify-content: center; padding: 0"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{k.icon}}"></path></svg></button></sc-for>
+</div>
+</div>
+<div style="display: flex; justify-content: flex-end; margin-top: 2px">
+<button onClick="{{sdEd.remove}}" aria-label="{{sdEd.removeLbl}}" style="height: 30px; border: 0; border-radius: 8px; background: {{sdEd.removeBg}}; padding: 0 10px; display: flex; align-items: center; gap: 5px; font-size: calc(12px * {{fsK}}); font-weight: 700; color: {{sdEd.removeFg}}">
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg>{{sdEd.removeLbl}}</button>
+</div>
 </div>
 </div>
 </sc-if>
-<sc-if value="{{r.isOnce}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
-<span style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C; width: 60px; flex: none">Dates</span>
-<label for="{{r.fromId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">From</label>
-<input id="{{r.fromId}}" type="date" required value="{{r.fromVal}}" onChange="{{r.onFrom}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; padding: 0 8px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722; background: #FFFFFF; min-width: 0">
-<span style="font-size: calc(12px * {{fsK}}); color: #7A7064">to</span>
-<label for="{{r.toId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">To</label>
-<input id="{{r.toId}}" type="date" required value="{{r.toVal}}" onChange="{{r.onTo}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; padding: 0 8px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722; background: #FFFFFF; min-width: 0">
-</div>
-</sc-if>
-<div style="display: flex; align-items: flex-start; gap: 6px">
-<span style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C; width: 60px; flex: none">Sticker</span>
-<div role="radiogroup" aria-label="Sticker" style="flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 4px">
-<sc-for list="{{r.stickerBtns}}" as="k" hint-placeholder-count="16">
-<button role="radio" aria-checked="{{k.checked}}" aria-label="{{k.name}}" title="{{k.name}}" onClick="{{k.pick}}" style="width: 32px; height: 32px; border: 0; border-radius: 16px; background: {{k.bg}}; color: {{k.fg}}; box-shadow: {{k.ring}}; display: flex; align-items: center; justify-content: center; padding: 0">
-<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{k.icon}}"></path></svg>
-</button>
-</sc-for>
-</div>
-</div>
-<div style="display: flex; justify-content: flex-end">
-<button onClick="{{r.remove}}" aria-label="Remove {{r.name}}" style="height: 30px; border: 0; background: transparent; padding: 0 6px; display: flex; align-items: center; gap: 5px; font-size: calc(12px * {{fsK}}); font-weight: 600; color: #9A4A3A">
-<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg>Remove</button>
-</div>
-</div>
-</sc-if>
-</div>
-</sc-for>
-<div style="flex: none; display: flex; gap: 14px; margin-top: 4px">
-<button onClick="{{sdAdd}}" style="height: 34px; border: 0; background: transparent; padding: 0 4px; display: flex; align-items: center; gap: 6px; font-size: calc(13px * {{fsK}}); font-weight: 700; color: {{TK.t6E2F43}}">
-<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Add a special day</button>
-</div>
 </div>
 </div>
 </sc-if>
@@ -11479,7 +11464,7 @@ class Component extends DCLogic {
       const nextAge = (x) => { if (!x.year) return null; const passed = x.m < this.M0 || (x.m === this.M0 && x.d < this.D0); return (passed ? y0 + 1 : y0) - x.year; };
       const remindTxt = { 1: 'heads-up 1 day before', 3: 'heads-up 3 days before', 7: 'heads-up a week before' };
       const fmtD = (o) => this.DSHORT[this.dowFor(o)] + ', ' + this.MONTHS[this.dateFor(o).getMonth()] + ' ' + this.dateFor(o).getDate();
-      const card = (id) => { const open = s.sdOpen === id; return { open: open, openA: open ? 'true' : 'false', chev: open ? 'rotate(180deg)' : 'none', cardBorder: open ? this.TK.tE2B9C4 : '#EDE5D4', toggleOpen: () => this.setState({ sdOpen: this.state.sdOpen === id ? null : id }) }; };
+      const card = (id) => { const open = s.sdOpen === id; return { open: open, openA: open ? 'true' : 'false', chev: open ? 'rotate(180deg)' : 'none', cardBorder: open ? this.TK.tE2B9C4 : '#EDE5D4', toggleOpen: () => { let w = 0; try { const el = document.getElementById('sd-area'); w = el ? el.offsetWidth : 0; } catch (er) {} this.setState({ sdOpen: this.state.sdOpen === id ? null : id, sdAskDel: null, sdWide: w >= 700 }); } }; };
       const offOf = (yy, m, d) => Math.round((Date.UTC(yy, m, d) - Date.UTC(this.Y0, this.M0, this.D0)) / 86400000);
       const nextOff = (x) => { const o = offOf(y0, x.m, x.d); return o >= 0 ? o : offOf(y0 + 1, x.m, x.d); };
       const soon = (o) => o === 0 ? 'today' : (o === 1 ? 'tomorrow' : (o < 7 ? 'in ' + o + ' days' : ''));
@@ -11494,7 +11479,14 @@ class Component extends DCLogic {
           line: [this.MONTHS[x.m] + ' ' + x.d + (soon(no) ? ', ' + soon(no) : ''), x.year ? (isCake ? 'turns ' + (ny - x.year) : (ny - x.year) + ' years') : '', remindTxt[x.remind || 0] || ''].filter(Boolean).join(' · '),
           inputId: 'spn-' + x.id, title: x.title, titleKey: blurKey,
           onTitle: (e) => { const v = e.target.value; updSp(x.id, () => ({ title: v })); },
-          remove: () => this.setState({ specials: this.state.specials.filter(y => y.id !== x.id), sdOpen: null }),
+          remove: () => { if (this.state.sdAskDel !== x.id) { this.setState({ sdAskDel: x.id }); clearTimeout(this._sdDelT); this._sdDelT = setTimeout(() => this.setState({ sdAskDel: null }), 5000); return; } clearTimeout(this._sdDelT); this.setState({ specials: this.state.specials.filter(y => y.id !== x.id), sdOpen: null, sdAskDel: null }); },
+          removeLbl: s.sdAskDel === x.id ? 'Tap again to remove' : 'Remove', removeBg: s.sdAskDel === x.id ? '#9A4A3A' : 'transparent', removeFg: s.sdAskDel === x.id ? '#FFFFFF' : '#9A4A3A',
+          nextOffV: no, monthIdx: x.m, dayIdx: x.d,
+          dateTxt: this.MONTHS[x.m].slice(0, 3) + ' ' + x.d,
+          extra: [no <= 30 ? (no === 0 ? 'today' : no === 1 ? 'tomorrow' : 'in ' + no + ' days') : '', x.year ? (isCake ? 'turns ' + (ny - x.year) : (ny - x.year) + ' years') : ''].filter(Boolean).join(' · '),
+          exFg: no <= 7 ? this.TK.t6E2F43 : '#7A7064', exW: no <= 7 ? 700 : 500, bellVis: x.remind ? 'visible' : 'hidden',
+          rowBg: s.sdOpen === x.id ? '#F3EDE0' : 'transparent',
+          aria: (x.title || 'Untitled') + ', ' + this.MONTHS[x.m] + ' ' + x.d + '. Tap to edit',
           stickerBtns: stickerBtns(st, v => updSp(x.id, () => ({ sticker: v }))),
           monthId: 'spm-' + x.id, dayId: 'spd-' + x.id, yearId: 'spy-' + x.id,
           monthVal: String(x.m), dayVal: String(x.d),
@@ -11538,6 +11530,27 @@ class Component extends DCLogic {
         alwaysSwitchOn: isSettings && ({ fixed: 'always', special: 'always' }[s.setSec] || s.setSec) === 'always',
         alwaysBtns: [['fixed', 'Fixed schedule'], ['special', 'Special days']].map(o => { const on = (s.setSec === 'special' ? 'special' : (s.setSec === 'fixed' ? 'fixed' : (s.alwaysTab || 'fixed'))) === o[0]; return { label: o[1], checked: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? this.TK.t6E2F43 : '#6B6358', shadow: on ? '0 1px 2px rgba(0,0,0,0.12)' : 'none', set: () => this.setState({ setSec: 'always', alwaysTab: o[0] }) }; }),
         sdRows: sdRows, sdEmpty: !sdRows.length,
+        ...(() => {
+          const soonRows = sdRows.filter(r => r.nextOffV <= 30).sort((a, b) => a.nextOffV - b.nextOffV);
+          const groups = soonRows.length ? [{ head: 'Coming up', headFg: this.TK.t6E2F43, rows: soonRows }] : [];
+          this.MONTHS.forEach((mn, i) => { const rows = sdRows.filter(r => r.nextOffV > 30 && r.monthIdx === i).sort((a, b) => a.dayIdx - b.dayIdx); if (rows.length) groups.push({ head: mn, headFg: '#9A8F7C', rows: rows }); });
+          const ed = sdRows.find(r => r.open) || null;
+          const wide = !!s.sdWide;
+          const qm = typeof s.sdQaM === 'number' ? s.sdQaM : this.M0, qdMax = new Date(2024, qm + 1, 0).getDate(), qd = Math.min(typeof s.sdQaD === 'number' ? s.sdQaD : this.D0, qdMax);
+          const qaGo = () => { const nm = String(this.state.sdQaName || '').trim(); if (!nm) { try { document.getElementById('sd-qa').focus(); } catch (er) {} return; } const n = this.state.nextId;
+            this.setState({ specials: (this.state.specials || []).concat([{ id: 'sp' + n, title: nm, sticker: 'cake', m: qm, d: qd, year: null, remind: 0 }]), nextId: n + 1, sdQaName: '', sdOpen: 'sp' + n, sdWide: (() => { try { const el = document.getElementById('sd-area'); return !!el && el.offsetWidth >= 700; } catch (er) { return false; } })() }); };
+          return { sdGroups: groups, sdHasEd: !!ed, sdEd: ed || {},
+            sdClose: () => this.setState({ sdOpen: null, sdAskDel: null }),
+            sdBackdrop: (e) => { if (!wide && e && e.target === e.currentTarget) this.setState({ sdOpen: null, sdAskDel: null }); },
+            sdPanelWrap: wide ? 'flex: 1 1 0; min-width: 0; display: flex' : 'position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 5; background: rgba(40,28,26,0.25); border-radius: 10px; display: flex; align-items: flex-start; justify-content: center; padding: 8px',
+            sdPanelBox: wide ? 'flex: 1; align-self: flex-start; max-height: 100%' : 'width: min(440px, 100%); max-height: 100%; box-shadow: 0 12px 30px rgba(0,0,0,0.2)',
+            sdQaName: s.sdQaName || '', sdQaOnName: (e) => this.setState({ sdQaName: e.target.value }),
+            sdQaKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); qaGo(); } },
+            sdQaM: String(qm), sdQaD: String(qd), sdQaOnM: (e) => this.setState({ sdQaM: +e.target.value }), sdQaOnD: (e) => this.setState({ sdQaD: +e.target.value }),
+            sdMonthOpts: this.MONTHS.map((mn, i) => ({ v: String(i), l: mn, s: mn.slice(0, 3) })),
+            sdQaDayOpts: Array.from({ length: qdMax }, (_, i) => ({ v: String(i + 1), l: String(i + 1) })),
+            sdQaGo: qaGo };
+        })(),
         sdUsOn: usOn ? 'true' : 'false', sdUsTrack: usOn ? this.TK.t6E2F43 : '#B9AF9C', sdUsKnob: usOn ? 21 : 3,
         sdUsLine: usOn ? (nextH ? 'Next: ' + nextH.name + ', ' + fmtD(nextH.o) : 'On') : 'Off',
         sdToggleUs: () => this.setState({ settings: Object.assign({}, this.state.settings, { usHolidays: this.state.settings.usHolidays === false }) }),
