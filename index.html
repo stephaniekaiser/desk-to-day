@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 12, 2:21 PM';</script>
+<script>window.__plannerBuild = 'Dec 12, 2:28 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -3131,15 +3131,23 @@ Lesson 2: Trees 6h" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box
 <sc-if value="{{scTabOv}}" hint-placeholder-val="{{ true }}">
 <div style="flex: none; display: flex; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; padding: 0 2px">
 <span style="font-size: calc(13.5px * {{fsK}}); font-weight: {{scDetDatesFw}}; color: {{scDetDatesFg}}">{{scDetDates}}</span>
+<sc-if value="{{scFinDiff}}" hint-placeholder-val="{{ false }}"><span style="font-size: calc(12.5px * {{fsK}}); color: #6B6358">Finish studying by <b style="color: #2B2722">{{scFinTxt}}</b></span></sc-if>
 <span style="font-size: calc(12.5px * {{fsK}}); color: #6B6358">Tasks start with <b style="color: #2B2722">{{scDetPre}}</b></span>
 <span style="flex: 1"></span>
-<button onClick="{{scDetToggle}}" aria-expanded="{{scDetOpenA}}" style="height: 26px; flex: none; border: 0; background: transparent; padding: 0; font-size: calc(12.5px * {{fsK}}); font-weight: 700; color: {{TK.t6E2F43}}">{{scDetBtn}}</button>
+<button onClick="{{scDetToggle}}" aria-expanded="{{scDetOpenA}}" style="height: 26px; flex: none; border: 0; background: transparent; padding: 0; display: inline-flex; align-items: center; gap: 5px; font-size: calc(12.5px * {{fsK}}); font-weight: 700; color: {{TK.t6E2F43}}">{{scDetBtn}}<sc-if value="{{scDetClosed}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></sc-if></button>
 </div>
+<sc-if value="{{scLate}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="flex: none; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: #FDF3F1; border: 1px solid #E3A79E; border-radius: 10px; padding: 7px 10px 7px 12px">
+<span style="flex: 1 1 220px; font-size: calc(13px * {{fsK}}); color: #8A2E22">{{scLateLine}}</span>
+<button onClick="{{scLatePick}}" style="height: 30px; flex: none; border: 0; border-radius: 8px; background: {{TK.t6E2F43}}; color: #FFFFFF; padding: 0 12px; font-size: calc(12.5px * {{fsK}}); font-weight: 700">Pick a new date</button>
+</div>
+</sc-if>
 <sc-if value="{{scDetOpen}}" hint-placeholder-val="{{ false }}">
 <div style="flex: none; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; border: 1px solid {{TK.tE2B9C4}}; border-radius: 12px; padding: 12px 14px">
 <div style="display: flex; gap: 10px; flex-wrap: wrap">
 <div style="display: flex; flex-direction: column; gap: 4px"><label for="sc-start" style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Starts</label><input id="sc-start" type="date" data-clear="1" value="{{scStartVal}}" onChange="{{scOnStart}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722"></div>
 <div style="display: flex; flex-direction: column; gap: 4px"><label for="sc-end" style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Ends</label><input id="sc-end" type="date" data-clear="1" min="{{scEndMin}}" value="{{scEndVal}}" onChange="{{scOnEnd}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="sc-finish2" style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Finish studying by</label><input id="sc-finish2" type="date" data-clear="1" max="{{scFinishMax}}" value="{{scFinishVal}}" onChange="{{scOnFinish}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722; border-color: {{scFinBd}}"></div>
 <div style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 4px"><label for="sc-short" style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Short name for tasks</label><input id="sc-short" value="{{scShortVal}}" onChange="{{scOnShort}}" placeholder="{{scShortPh}}" maxlength="100" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722; font-weight: 600"></div>
 </div>
 <sc-if value="{{scHasRename}}" hint-placeholder-val="{{ false }}">
@@ -3150,7 +3158,7 @@ Lesson 2: Trees 6h" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box
 </sc-if>
 <div style="display: flex; flex-direction: column; gap: 4px"><label for="sc-desc" style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Notes about this course</label>
 <textarea id="sc-desc" value="{{scDesc}}" onChange="{{scOnDesc}}" rows="4" placeholder="What it covers, how it is graded, your instructor, anything worth remembering" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 8px 10px; font: inherit; font-size: calc(13.5px * {{fsK}}); line-height: 1.45; color: #2B2722; resize: vertical"></textarea></div>
-<span style="font-size: calc(12px * {{fsK}}); color: #8A8174">Make study time can finish earlier than the end date, never later. Study time is never planned before the start date.</span>
+<span style="font-size: calc(12px * {{fsK}}); color: #8A8174">Finish studying by follows the end date unless you pick an earlier one. Study time is never planned before the start date.</span>
 </div>
 </sc-if>
 <sc-if value="{{scHasNotes}}" hint-placeholder-val="{{ false }}">
@@ -5659,7 +5667,7 @@ class Component extends DCLogic {
     else if (typeof c.finish === 'number') {
       const weeksLeft = Math.max(1, Math.round((this.weekStartOff(c.finish) - ws0) / 7) + 1);
       perWeek = left / weeksLeft;
-      if (c.finish < 0) { status = 'Past your finish date'; tone = 'bad'; }
+      if (c.finish < 0) { if (left) { status = 'Study plan overdue'; tone = 'bad'; } }
       else if (typeof c.planStart === 'number' && c.finish > c.planStart) {
         const frac = Math.max(0, Math.min(1, (0 - c.planStart) / (c.finish - c.planStart)));
         const diff = done - total * frac;
@@ -11920,7 +11928,10 @@ class Component extends DCLogic {
         scIcon: this.ICONS[cs.icon] || this.ICONS.school, scFg: cs.color, scBg: cs.tint,
         scStatus: st.status, scStatusFg: (typeof sel.finish === 'number' && sel.finish < 0 && st.left) ? '#B03A2E' : (st.tone === 'bad' ? '#2B2722' : toneFg[st.tone]),
         scLate: typeof sel.finish === 'number' && sel.finish < 0 && !!st.left,
-        scLateLine: typeof sel.finish === 'number' ? 'Your finish date was ' + this.DAYS[this.dateFor(sel.finish).getDay()] + ', ' + this.MONTHS[this.dateFor(sel.finish).getMonth()] + ' ' + this.dateFor(sel.finish).getDate() + '. Pick a new date below, or mark the course finished.' : '',
+        scLateLine: typeof sel.finish === 'number' ? 'Your study plan aimed to finish ' + this.DSHORT[this.dateFor(sel.finish).getDay()] + ', ' + this.MONTHS[this.dateFor(sel.finish).getMonth()] + ' ' + this.dateFor(sel.finish).getDate() + ', with ' + this.fmtDur(st.left) + ' still left.' : '',
+        scLatePick: () => { this.setState({ scDetOpen: sel.id }); setTimeout(() => { try { const el = document.getElementById('sc-finish2'); if (el) { el.focus(); if (el.showPicker) el.showPicker(); } } catch (er) {} }, 80); },
+        scFinBd: typeof sel.finish === 'number' && sel.finish < 0 && st.left ? '#B03A2E' : this.TK.tE2B9C4,
+        scFinDiff: typeof sel.finish === 'number' && sel.finish !== sel.endDay, scFinTxt: typeof sel.finish === 'number' ? this.DSHORT[this.dateFor(sel.finish).getDay()] + ', ' + this.MONTHS[this.dateFor(sel.finish).getMonth()] + ' ' + this.dateFor(sel.finish).getDate() : '',
         scCardBg: (typeof sel.finish === 'number' && sel.finish < 0 && st.left) ? '#FDF3F1' : '#FFFFFF', scCardBd: (typeof sel.finish === 'number' && sel.finish < 0 && st.left) ? '1.5px solid #E3A79E' : '1px solid #EDE5D4',
         scPctW: st.pct, scProgress: this.fmtDur(st.done) ? this.fmtDur(st.done) + ' of ' + this.fmtDur(st.total) + ' done' : (st.total ? '0 of ' + this.fmtDur(st.total) + ' done' : 'Add some lessons'),
         scLeftLine: st.left ? this.fmtDur(st.left) + ' left' + (typeof sel.finish === 'number' && sel.finish >= 0 ? ' · about ' + this.fmtDur(Math.round(st.perWeek / 15) * 15) + ' a week' : '') : '',
@@ -12114,12 +12125,12 @@ class Component extends DCLogic {
                 scDetDates: hasS && hasE ? fd(sel.startDay) + ' – ' + fd(sel.endDay) : hasS ? 'Starts ' + fd(sel.startDay) : hasE ? 'Ends ' + fd(sel.endDay) : 'No dates yet',
                 scDetDatesFg: hasS || hasE ? '#2B2722' : '#8A8174', scDetDatesFw: hasS || hasE ? 700 : 400,
                 scDetPre: pre,
-                scDetOpen: open, scDetOpenA: open ? 'true' : 'false', scDetBtn: open ? 'Done' : 'Edit',
+                scDetOpen: open, scDetOpenA: open ? 'true' : 'false', scDetBtn: open ? 'Done' : 'Dates and details', scDetClosed: !open,
                 scDetToggle: () => this.setState({ scDetOpen: this.state.scDetOpen === sel.id ? null : sel.id }),
                 scStartVal: hasS ? this.isoFor(sel.startDay) : '', scEndVal: hasE ? this.isoFor(sel.endDay) : '',
                 scEndMin: hasS ? this.isoFor(sel.startDay) : '',
                 scOnStart: (e) => { const v = e.target.value; updC(sel.id, c => ({ startDay: v ? this.offFromISO(v) : null })); },
-                scOnEnd: (e) => { const v = e.target.value; updC(sel.id, c => { const en = v ? this.offFromISO(v) : null; const p2 = { endDay: en }; if (en !== null && (typeof c.finish !== 'number' || c.finish > en || c.finish === c.endDay)) p2.finish = en; return p2; }); },
+                scOnEnd: (e) => { const v = e.target.value; const en = v ? this.offFromISO(v) : null; const oldF = sel.finish; const pastF = typeof oldF === 'number' && oldF < 0 && en !== null && en > oldF && oldF !== sel.endDay; updC(sel.id, c => { const p2 = { endDay: en }; if (en !== null && (typeof c.finish !== 'number' || c.finish > en || c.finish === c.endDay || pastF)) p2.finish = en; return p2; }); if (pastF) this._oldToast('Your study plan now aims for the end date too.', 'Undo', () => { this.setState(st2 => ({ toast: null, courses: st2.courses.map(c => c.id === sel.id ? Object.assign({}, c, { finish: oldF }) : c) })); }); },
                 scShortVal: typeof sel.short === 'string' ? sel.short : pre, scShortPh: this.courseShortGuess(sel.title),
                 scOnShort: (e) => { const v = e.target.value; updC(sel.id, c => { const old = this.coursePrefix(c); const ps = (c.prevShorts || []).filter(x => x !== v.trim()); if (old && old !== v.trim() && ps.indexOf(old) < 0) ps.push(old); return { short: v, prevShorts: ps.slice(-5) }; }); },
                 scHasRename: ren.length > 0,
