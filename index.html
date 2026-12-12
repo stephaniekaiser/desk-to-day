@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 12, 2:34 PM';</script>
+<script>window.__plannerBuild = 'Dec 12, 3:06 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -513,7 +513,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 </sc-if>
 <sc-if value="{{t.editInline}}" hint-placeholder-val="{{ false }}">
-<div data-taskedit="1" style="margin: 2px 0 10px 32px; padding: 10px 12px 6px; background: #FFFFFF; border: 1px solid {{TK.tEBC3CD}}; border-top: 4px solid {{TK.tE2B9C4}}; border-radius: 12px; box-shadow: 0 6px 18px rgba(60,40,20,0.10); display: flex; flex-direction: column; gap: 10px">
+<div data-taskedit="1" style="position: fixed; z-index: 80; top: 12px; left: 12px; right: 12px; bottom: 12px; overflow-y: auto; box-sizing: border-box; padding: 14px 16px 10px; background: #FFFFFF; border: 1px solid {{TK.tEBC3CD}}; border-top: 4px solid {{TK.tE2B9C4}}; border-radius: 14px; box-shadow: 0 12px 40px rgba(40,28,20,0.28); display: flex; flex-direction: column; gap: 12px">
 <sc-if value="{{t.inGroup}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; align-items: center; gap: 6px; margin-bottom: -4px">
 <span style="height: 22px; display: inline-flex; align-items: center; gap: 5px; padding: 0 8px; border-radius: 11px; background: {{TK.t6E2F43}}; color: #FFFFFF; font-size: calc(10.5px * {{fsK}}); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M11 4a8 8 0 1 0 9 9h-9z"></path><path d="M14 2.5v7.5h7.5A7.5 7.5 0 0 0 14 2.5z" fill="currentColor"></path></svg>Slice</span>
@@ -526,7 +526,11 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <button onClick="{{t.goFrom}}" style="flex: none; height: 28px; border: 0; background: transparent; padding: 0 2px; display: flex; align-items: center; gap: 5px; font-size: calc(13px * {{fsK}}); font-weight: 700; color: {{TK.t6E2F43}}">Open in School<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></button>
 </div></sc-if>
 <label for="{{t.editId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Task name</label>
-<input id="{{t.editId}}" value="{{t.dTitle}}" onChange="{{t.onTitle}}" onKeyDown="{{t.editKey}}" style="height: {{tIn}}px; box-sizing: border-box; border: 0; border-bottom: 1.5px solid {{TK.tE2B9C4}}; padding: 0 8px; font-family: {{TK.fBody}}; font-size: calc(19px * {{fsK}}); font-weight: 600; color: {{TK.t6E2F43}}; background: transparent; outline-color: {{TK.tA0526A}}; outline-offset: 2px; border-radius: 6px">
+<div style="display: flex; align-items: center; gap: 8px">
+<input id="{{t.editId}}" value="{{t.dTitle}}" onChange="{{t.onTitle}}" onKeyDown="{{t.editKey}}" style="flex: 1; min-width: 0; height: {{tIn}}px; box-sizing: border-box; border: 0; border-bottom: 1.5px solid {{TK.tE2B9C4}}; padding: 0 8px; font-family: {{TK.fBody}}; font-size: calc(19px * {{fsK}}); font-weight: 600; color: {{TK.t6E2F43}}; background: transparent; outline-color: {{TK.tA0526A}}; outline-offset: 2px; border-radius: 6px">
+<sc-if value="{{t.hasCl}}" hint-placeholder-val="{{ false }}"><button onClick="{{t.clJump}}" title="Jump to the checklist" style="height: 26px; flex: none; white-space: nowrap; border: 1px solid {{TK.tE2B9C4}}; border-radius: 13px; background: #FFFFFF; padding: 0 9px; display: inline-flex; align-items: center; gap: 4px; font-size: calc(11.5px * {{fsK}}); font-weight: 700; color: {{TK.t6E2F43}}">Checklist {{t.clCount}}<svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></button></sc-if>
+<button onClick="{{t.save}}" aria-label="Close" title="Close (your changes are kept)" style="width: 32px; height: 32px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 16px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
 <sc-if value="{{t.inGroup}}" hint-placeholder-val="{{ false }}">
 <div style="border: 1px solid {{TK.tEBC3CD}}; background: {{TK.tF6EDEF}}; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px">
 <div style="display: flex; align-items: center; gap: 8px">
@@ -557,21 +561,21 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 </div>
 </sc-if>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 14px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; align-items: start">
 <sc-if value="{{t.showDayPri}}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="order: 3; display: flex; flex-direction: column; gap: 4px; min-width: 0">
 <span style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">On today's list</span>
-<div role="radiogroup" aria-label="Section on this day's list" style="display: flex; gap: 12px">
+<div role="radiogroup" aria-label="Section on this day's list" style="align-self: flex-start; display: inline-flex; gap: 2px; background: #EFE7D6; border-radius: 8px; padding: 2px">
 <sc-for list="{{t.priBtns}}" as="pr" hint-placeholder-count="3">
-<button role="radio" aria-checked="{{pr.checked}}" onClick="{{pr.set}}" style="height: 26px; padding: 0 1px; border: 0; border-bottom: 2px solid {{pr.line}}; background: transparent; color: {{pr.fg}}; font-size: calc(13px * {{fsK}}); font-weight: 600">{{pr.label}}</button>
+<button role="radio" aria-checked="{{pr.checked}}" onClick="{{pr.set}}" style="height: 26px; padding: 0 11px; border: 0; border-radius: 6px; background: {{pr.segBg}}; box-shadow: {{pr.segSh}}; color: {{pr.fg}}; font-size: calc(13px * {{fsK}}); font-weight: 600">{{pr.label}}</button>
 </sc-for>
 </div>
 </div>
 </sc-if>
 <sc-if value="{{t.showPlaceCell}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; position: relative">
+<div style="order: 3; display: flex; flex-direction: column; gap: 4px; min-width: 0; position: relative">
 <span style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">{{t.placeCellLabel}}</span>
-<button onClick="{{t.whereToggle}}" aria-haspopup="listbox" aria-expanded="{{t.whereOpenA}}" style="align-self: flex-start; max-width: 100%; height: 28px; display: flex; align-items: center; gap: 6px; padding: 0 8px; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722">
+<button onClick="{{t.whereToggle}}" aria-haspopup="listbox" aria-expanded="{{t.whereOpenA}}" style="align-self: stretch; width: 100%; height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 8px; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722">
 <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.whereName}}</span>
 <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8A8174" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6 9l6 6 6-6"></path></svg>
 </button>
@@ -584,13 +588,13 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </sc-if>
 </div>
 </sc-if>
-<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="order: 5; display: flex; flex-direction: column; gap: 4px; min-width: 0">
 <label for="{{t.flagId}}" style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Flag</label>
-<select id="{{t.flagId}}" value="{{t.flagVal}}" onChange="{{t.onFlag}}" style="outline-color: {{TK.tA0526A}}; align-self: flex-start; max-width: 100%; height: 28px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: {{t.flagColor}}"><option value="">No flag</option><option value="important">Important</option><option value="urgent">Urgent</option></select>
+<select id="{{t.flagId}}" value="{{t.flagVal}}" onChange="{{t.onFlag}}" style="outline-color: {{TK.tA0526A}}; align-self: stretch; width: 100%; height: 30px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: {{t.flagColor}}"><option value="">No flag</option><option value="important">Important</option><option value="urgent">Urgent</option></select>
 </div>
-<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; position: relative">
+<div style="order: 4; display: flex; flex-direction: column; gap: 4px; min-width: 0; position: relative">
 <span style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Category</span>
-<button onClick="{{t.catToggle}}" aria-haspopup="listbox" aria-expanded="{{t.catOpenA}}" style="align-self: flex-start; max-width: 100%; height: 28px; display: flex; align-items: center; gap: 6px; padding: 0 8px; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722">
+<button onClick="{{t.catToggle}}" aria-haspopup="listbox" aria-expanded="{{t.catOpenA}}" style="align-self: stretch; width: 100%; height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 8px; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722">
 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex: none; stroke: {{t.dCatColor}}"><path d="{{t.dCatD}}"></path></svg>
 <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.dCatName}}</span>
 <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8A8174" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6 9l6 6 6-6"></path></svg>
@@ -609,19 +613,23 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 </sc-if>
 </div>
-<div style="grid-column: span 2; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="order: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0">
 <span style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">When</span>
-<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 6px; min-width: 0">
 <label for="{{t.whenDayId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Day</label>
-<input id="{{t.whenDayId}}" type="date" data-clear="1" value="{{t.whenDayISO}}" onChange="{{t.onWhenDate}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13.5px * {{fsK}}); font-weight: 600; color: #2B2722"><sc-if value="{{t.whenHasDay}}" hint-placeholder-val="{{ true }}"><button onClick="{{t.whenClear}}" aria-label="No day yet" title="No day yet" style="width: 26px; height: 26px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 13px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-if><button onClick="{{t.whenToday}}" aria-pressed="{{t.whenIsToday}}" style="height: 30px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: {{t.whenTodayBg}}; color: {{t.whenTodayFg}}; padding: 0 9px; font-size: calc(12.5px * {{fsK}}); font-weight: 700">Today</button><button onClick="{{t.whenTomorrow}}" aria-pressed="{{t.whenIsTmrw}}" style="height: 30px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: {{t.whenTmrwBg}}; color: {{t.whenTmrwFg}}; padding: 0 9px; font-size: calc(12.5px * {{fsK}}); font-weight: 700">Tomorrow</button>
+<input id="{{t.whenDayId}}" type="date" data-clear="1" value="{{t.whenDayISO}}" onChange="{{t.onWhenDate}}" style="outline-color: {{TK.tA0526A}}; flex: 1 1 auto; min-width: 0; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13.5px * {{fsK}}); font-weight: 600; color: #2B2722">
 <label for="{{t.whenTimeId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Time</label>
 <select id="{{t.whenTimeId}}" value="{{t.whenTime}}" onChange="{{t.onWhenTime}}" title="A time puts it on the calendar" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13.5px * {{fsK}}); font-weight: 600; color: #2B2722"><sc-for list="{{t.whenTimeOpts}}" as="wo" hint-placeholder-count="3"><option value="{{wo.v}}">{{wo.l}}</option></sc-for></select>
-<sc-if value="{{t.hasTime}}" hint-placeholder-val="{{ false }}"><button onClick="{{t.clearTime}}" title="Take it off the calendar" aria-label="Take it off the calendar" style="height: 30px; border: 0; background: transparent; padding: 0 4px; font-size: calc(12px * {{fsK}}); font-weight: 600; color: #9A4A3A">Clear time</button></sc-if>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: calc(12px * {{fsK}}); font-weight: 700">
+<button onClick="{{t.whenToday}}" aria-pressed="{{t.whenIsToday}}" style="height: 22px; border: 0; background: transparent; padding: 0; color: {{t.whenLinkToday}}; font: inherit">Today</button>
+<button onClick="{{t.whenTomorrow}}" aria-pressed="{{t.whenIsTmrw}}" style="height: 22px; border: 0; background: transparent; padding: 0; color: {{t.whenLinkTmrw}}; font: inherit">Tomorrow</button>
+<sc-if value="{{t.whenHasDay}}" hint-placeholder-val="{{ true }}"><button onClick="{{t.whenClear}}" style="height: 22px; border: 0; background: transparent; padding: 0; color: #8A8174; font: inherit">No day</button></sc-if>
 </div>
 <sc-if value="{{t.hasWeekNote}}" hint-placeholder-val="{{ false }}"><span style="font-size: calc(12px * {{fsK}}); color: #6B6358">{{t.whenWeekNote}}</span></sc-if><sc-if value="{{t.hasFarNote}}" hint-placeholder-val="{{ false }}"><span role="status" style="display: inline-flex; align-items: center; gap: 6px; font-size: calc(12px * {{fsK}}); font-weight: 700; color: {{TK.t6E2F43}}">{{t.farNote}}<button onClick="{{t.farUndo}}" style="height: 24px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 6px; background: #FFFFFF; padding: 0 8px; color: {{TK.t6E2F43}}; font-size: calc(12px * {{fsK}}); font-weight: 700">Undo</button></span></sc-if>
 </div>
-<sc-if value="{{t.isDoneEd}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><label for="{{t.doneOnId}}" style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Done on</label><input id="{{t.doneOnId}}" type="date" required max="{{t.doneOnMax}}" value="{{t.doneOnISO}}" onChange="{{t.onDoneOn}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13.5px * {{fsK}}); font-weight: 600; color: #2B2722; min-width: 0"></div></sc-if>
-<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<sc-if value="{{t.isDoneEd}}" hint-placeholder-val="{{ false }}"><div style="order: 6; display: flex; flex-direction: column; gap: 4px; min-width: 0"><label for="{{t.doneOnId}}" style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Done on</label><input id="{{t.doneOnId}}" type="date" required max="{{t.doneOnMax}}" value="{{t.doneOnISO}}" onChange="{{t.onDoneOn}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13.5px * {{fsK}}); font-weight: 600; color: #2B2722; min-width: 0"></div></sc-if>
+<div style="order: 2; display: flex; flex-direction: column; gap: 4px; min-width: 0">
 <span style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Length</span>
 <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
 <div style="display: flex; align-items: center; gap: 4px">
@@ -641,7 +649,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <textarea id="{{t.noteId}}" value="{{t.noteVal}}" onChange="{{t.onNote}}" rows="2" placeholder="Details, links, addresses, confirmation numbers…" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid #E8DFCC; border-radius: 8px; padding: 6px 9px; font: inherit; font-size: calc({{tAreaFs}}px * {{fsK}}); line-height: 1.45; color: #2B2722; background: #FFFDF8; resize: vertical; min-height: 40px"></textarea>
 </div>
 <div style="display: flex; flex-direction: column; gap: 2px">
-<div style="display: flex; align-items: baseline; gap: 8px">
+<div id="{{t.clAnchor}}" style="display: flex; align-items: baseline; gap: 8px; scroll-margin-top: 12px">
 <span style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Checklist</span>
 <sc-if value="{{t.hasCl}}" hint-placeholder-val="{{ false }}"><span style="font-size: calc(11.5px * {{fsK}}); color: #7A7064">{{t.clCount}} done</span></sc-if>
 <span style="flex: 1"></span>
@@ -696,7 +704,6 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg>
 </button>
 <span style="flex: 1"></span>
-<button onClick="{{t.save}}" aria-label="Close" title="Close (your changes are kept)" style="width: 32px; height: 32px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 16px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 
 </div>
 </div>
@@ -3829,6 +3836,7 @@ Salsa" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px
 <div style="display: flex; align-items: center; gap: 8px">
 <button role="checkbox" aria-checked="{{t.doneA}}" onClick="{{t.markDone}}" aria-label="{{t.doneTip}}" title="{{t.doneTip}}" style="width: 28px; height: 28px; flex: none; border: 2px solid #3F7A5A; border-radius: 14px; background: {{t.doneBg}}; color: #FFFFFF; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button>
 <input id="{{t.editId}}-r" value="{{t.dTitle}}" onChange="{{t.onTitle}}" onKeyDown="{{t.editKey}}" style="flex: 1; min-width: 0; height: {{tIn}}px; box-sizing: border-box; border: 0; border-bottom: 1.5px solid {{TK.tE2B9C4}}; padding: 0 8px; font-family: {{TK.fBody}}; font-size: calc(19px * {{fsK}}); font-weight: 600; color: {{TK.t6E2F43}}; background: transparent; outline-color: {{TK.tA0526A}}; outline-offset: 2px; border-radius: 6px">
+<sc-if value="{{t.hasCl}}" hint-placeholder-val="{{ false }}"><button onClick="{{t.clJump}}" title="Jump to the checklist" style="height: 26px; flex: none; white-space: nowrap; border: 1px solid {{TK.tE2B9C4}}; border-radius: 13px; background: #FFFFFF; padding: 0 9px; display: inline-flex; align-items: center; gap: 4px; font-size: calc(11.5px * {{fsK}}); font-weight: 700; color: {{TK.t6E2F43}}">Checklist {{t.clCount}}<svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></button></sc-if>
 </div>
 <sc-if value="{{t.inGroup}}" hint-placeholder-val="{{ false }}">
 <div style="border: 1px solid {{TK.tEBC3CD}}; background: {{TK.tF6EDEF}}; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px">
@@ -3860,21 +3868,21 @@ Salsa" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px
 </div>
 </div>
 </sc-if>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; align-items: start">
 <sc-if value="{{t.showDayPri}}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="order: 3; display: flex; flex-direction: column; gap: 4px; min-width: 0">
 <span style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">On today's list</span>
-<div role="radiogroup" aria-label="Section on this day's list" style="display: flex; gap: 12px">
+<div role="radiogroup" aria-label="Section on this day's list" style="align-self: flex-start; display: inline-flex; gap: 2px; background: #EFE7D6; border-radius: 8px; padding: 2px">
 <sc-for list="{{t.priBtns}}" as="pr" hint-placeholder-count="3">
-<button role="radio" aria-checked="{{pr.checked}}" onClick="{{pr.set}}" style="height: 26px; padding: 0 1px; border: 0; border-bottom: 2px solid {{pr.line}}; background: transparent; color: {{pr.fg}}; font-size: calc(13px * {{fsK}}); font-weight: 600">{{pr.label}}</button>
+<button role="radio" aria-checked="{{pr.checked}}" onClick="{{pr.set}}" style="height: 26px; padding: 0 11px; border: 0; border-radius: 6px; background: {{pr.segBg}}; box-shadow: {{pr.segSh}}; color: {{pr.fg}}; font-size: calc(13px * {{fsK}}); font-weight: 600">{{pr.label}}</button>
 </sc-for>
 </div>
 </div>
 </sc-if>
 <sc-if value="{{t.showPlaceCell}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; position: relative">
+<div style="order: 3; display: flex; flex-direction: column; gap: 4px; min-width: 0; position: relative">
 <span style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">{{t.placeCellLabel}}</span>
-<button onClick="{{t.whereToggle}}" aria-haspopup="listbox" aria-expanded="{{t.whereOpenA}}" style="align-self: flex-start; max-width: 100%; height: 28px; display: flex; align-items: center; gap: 6px; padding: 0 8px; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722">
+<button onClick="{{t.whereToggle}}" aria-haspopup="listbox" aria-expanded="{{t.whereOpenA}}" style="align-self: stretch; width: 100%; height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 8px; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722">
 <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.whereName}}</span>
 <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8A8174" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6 9l6 6 6-6"></path></svg>
 </button>
@@ -3887,13 +3895,13 @@ Salsa" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px
 </sc-if>
 </div>
 </sc-if>
-<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="order: 5; display: flex; flex-direction: column; gap: 4px; min-width: 0">
 <label for="{{t.flagId}}" style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Flag</label>
-<select id="{{t.flagId}}" value="{{t.flagVal}}" onChange="{{t.onFlag}}" style="outline-color: {{TK.tA0526A}}; align-self: flex-start; max-width: 100%; height: 28px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: {{t.flagColor}}"><option value="">No flag</option><option value="important">Important</option><option value="urgent">Urgent</option></select>
+<select id="{{t.flagId}}" value="{{t.flagVal}}" onChange="{{t.onFlag}}" style="outline-color: {{TK.tA0526A}}; align-self: stretch; width: 100%; height: 30px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: {{t.flagColor}}"><option value="">No flag</option><option value="important">Important</option><option value="urgent">Urgent</option></select>
 </div>
-<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0; position: relative">
+<div style="order: 4; display: flex; flex-direction: column; gap: 4px; min-width: 0; position: relative">
 <span style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Category</span>
-<button onClick="{{t.catToggle}}" aria-haspopup="listbox" aria-expanded="{{t.catOpenA}}" style="align-self: flex-start; max-width: 100%; height: 28px; display: flex; align-items: center; gap: 6px; padding: 0 8px; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722">
+<button onClick="{{t.catToggle}}" aria-haspopup="listbox" aria-expanded="{{t.catOpenA}}" style="align-self: stretch; width: 100%; height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 8px; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722">
 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex: none; stroke: {{t.dCatColor}}"><path d="{{t.dCatD}}"></path></svg>
 <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.dCatName}}</span>
 <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8A8174" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6 9l6 6 6-6"></path></svg>
@@ -3912,19 +3920,23 @@ Salsa" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px
 </div>
 </sc-if>
 </div>
-<div style="grid-column: span 2; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<div style="order: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0">
 <span style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">When</span>
-<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 6px; min-width: 0">
 <label for="{{t.whenDayId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Day</label>
-<input id="{{t.whenDayId}}" type="date" data-clear="1" value="{{t.whenDayISO}}" onChange="{{t.onWhenDate}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13.5px * {{fsK}}); font-weight: 600; color: #2B2722"><sc-if value="{{t.whenHasDay}}" hint-placeholder-val="{{ true }}"><button onClick="{{t.whenClear}}" aria-label="No day yet" title="No day yet" style="width: 26px; height: 26px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 13px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-if><button onClick="{{t.whenToday}}" aria-pressed="{{t.whenIsToday}}" style="height: 30px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: {{t.whenTodayBg}}; color: {{t.whenTodayFg}}; padding: 0 9px; font-size: calc(12.5px * {{fsK}}); font-weight: 700">Today</button><button onClick="{{t.whenTomorrow}}" aria-pressed="{{t.whenIsTmrw}}" style="height: 30px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: {{t.whenTmrwBg}}; color: {{t.whenTmrwFg}}; padding: 0 9px; font-size: calc(12.5px * {{fsK}}); font-weight: 700">Tomorrow</button>
+<input id="{{t.whenDayId}}" type="date" data-clear="1" value="{{t.whenDayISO}}" onChange="{{t.onWhenDate}}" style="outline-color: {{TK.tA0526A}}; flex: 1 1 auto; min-width: 0; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13.5px * {{fsK}}); font-weight: 600; color: #2B2722">
 <label for="{{t.whenTimeId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Time</label>
 <select id="{{t.whenTimeId}}" value="{{t.whenTime}}" onChange="{{t.onWhenTime}}" title="A time puts it on the calendar" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13.5px * {{fsK}}); font-weight: 600; color: #2B2722"><sc-for list="{{t.whenTimeOpts}}" as="wo" hint-placeholder-count="3"><option value="{{wo.v}}">{{wo.l}}</option></sc-for></select>
-<sc-if value="{{t.hasTime}}" hint-placeholder-val="{{ false }}"><button onClick="{{t.clearTime}}" title="Take it off the calendar" aria-label="Take it off the calendar" style="height: 30px; border: 0; background: transparent; padding: 0 4px; font-size: calc(12px * {{fsK}}); font-weight: 600; color: #9A4A3A">Clear time</button></sc-if>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: calc(12px * {{fsK}}); font-weight: 700">
+<button onClick="{{t.whenToday}}" aria-pressed="{{t.whenIsToday}}" style="height: 22px; border: 0; background: transparent; padding: 0; color: {{t.whenLinkToday}}; font: inherit">Today</button>
+<button onClick="{{t.whenTomorrow}}" aria-pressed="{{t.whenIsTmrw}}" style="height: 22px; border: 0; background: transparent; padding: 0; color: {{t.whenLinkTmrw}}; font: inherit">Tomorrow</button>
+<sc-if value="{{t.whenHasDay}}" hint-placeholder-val="{{ true }}"><button onClick="{{t.whenClear}}" style="height: 22px; border: 0; background: transparent; padding: 0; color: #8A8174; font: inherit">No day</button></sc-if>
 </div>
 <sc-if value="{{t.hasWeekNote}}" hint-placeholder-val="{{ false }}"><span style="font-size: calc(12px * {{fsK}}); color: #6B6358">{{t.whenWeekNote}}</span></sc-if><sc-if value="{{t.hasFarNote}}" hint-placeholder-val="{{ false }}"><span role="status" style="display: inline-flex; align-items: center; gap: 6px; font-size: calc(12px * {{fsK}}); font-weight: 700; color: {{TK.t6E2F43}}">{{t.farNote}}<button onClick="{{t.farUndo}}" style="height: 24px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 6px; background: #FFFFFF; padding: 0 8px; color: {{TK.t6E2F43}}; font-size: calc(12px * {{fsK}}); font-weight: 700">Undo</button></span></sc-if>
 </div>
-<sc-if value="{{t.isDoneEd}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><label for="{{t.doneOnId}}" style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Done on</label><input id="{{t.doneOnId}}" type="date" required max="{{t.doneOnMax}}" value="{{t.doneOnISO}}" onChange="{{t.onDoneOn}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13.5px * {{fsK}}); font-weight: 600; color: #2B2722; min-width: 0"></div></sc-if>
-<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<sc-if value="{{t.isDoneEd}}" hint-placeholder-val="{{ false }}"><div style="order: 6; display: flex; flex-direction: column; gap: 4px; min-width: 0"><label for="{{t.doneOnId}}" style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Done on</label><input id="{{t.doneOnId}}" type="date" required max="{{t.doneOnMax}}" value="{{t.doneOnISO}}" onChange="{{t.onDoneOn}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13.5px * {{fsK}}); font-weight: 600; color: #2B2722; min-width: 0"></div></sc-if>
+<div style="order: 2; display: flex; flex-direction: column; gap: 4px; min-width: 0">
 <span style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Length</span>
 <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
 <div style="display: flex; align-items: center; gap: 4px">
@@ -3944,7 +3956,7 @@ Salsa" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px
 <textarea id="{{t.noteId}}" value="{{t.noteVal}}" onChange="{{t.onNote}}" onInput="{{t.onNote}}" rows="2" placeholder="Details, links, addresses, confirmation numbers…" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid #E8DFCC; border-radius: 8px; padding: 6px 9px; font: inherit; font-size: calc({{tAreaFs}}px * {{fsK}}); line-height: 1.45; color: #2B2722; background: #FFFDF8; resize: vertical; min-height: 40px"></textarea>
 </div>
 <div style="display: flex; flex-direction: column; gap: 2px">
-<div style="display: flex; align-items: baseline; gap: 8px">
+<div id="{{t.clAnchor}}" style="display: flex; align-items: baseline; gap: 8px; scroll-margin-top: 12px">
 <span style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Checklist</span>
 <sc-if value="{{t.hasCl}}" hint-placeholder-val="{{ false }}"><span style="font-size: calc(11.5px * {{fsK}}); color: #7A7064">{{t.clCount}} done</span></sc-if>
 <span style="flex: 1"></span>
@@ -8462,7 +8474,7 @@ class Component extends DCLogic {
         const on = dv.pri === k;
         const pk = this.PRI[k];
         return {
-          label: pk.name.replace(' do', ''), checked: on ? 'true' : 'false', bg: on ? this.THEME.sec[k].bg : 'transparent', fg: on ? this.THEME.sec[k].ink : '#6B6358', shadow: 'none', line: on ? this.THEME.sec[k].line : 'transparent',
+          label: pk.name.replace(' do', ''), checked: on ? 'true' : 'false', segBg: on ? '#FFFFFF' : 'transparent', segSh: on ? '0 1px 2px rgba(0,0,0,0.12)' : 'none', bg: on ? this.THEME.sec[k].bg : 'transparent', fg: on ? this.THEME.sec[k].ink : '#6B6358', shadow: 'none', line: on ? this.THEME.sec[k].line : 'transparent',
           set: () => patchDraft({ pri: k })
         };
       }),
@@ -8504,6 +8516,7 @@ class Component extends DCLogic {
       whenNote: sc ? 'On the calendar ' + this.fmtTime(sc.start, false) + '–' + this.fmtTime(sc.start + (t.mins || 30), false) : 'Pick a time to put it on the calendar',
       whenDayISO: typeof (sc ? sc.day : dv.day) === 'number' ? this.isoFor(sc ? sc.day : dv.day) : '',
       whenHasDay: typeof (sc ? sc.day : dv.day) === 'number',
+      whenLinkToday: (sc ? sc.day : dv.day) === 0 ? '#2B2722' : this.TK.t6E2F43, whenLinkTmrw: (sc ? sc.day : dv.day) === 1 ? '#2B2722' : this.TK.t6E2F43,
       whenIsToday: (sc ? sc.day : dv.day) === 0 ? 'true' : 'false', whenIsTmrw: (sc ? sc.day : dv.day) === 1 ? 'true' : 'false',
       whenTodayBg: (sc ? sc.day : dv.day) === 0 ? this.TK.t6E2F43 : '#FFFFFF', whenTodayFg: (sc ? sc.day : dv.day) === 0 ? '#FFFFFF' : this.TK.t6E2F43,
       whenTmrwBg: (sc ? sc.day : dv.day) === 1 ? this.TK.t6E2F43 : '#FFFFFF', whenTmrwFg: (sc ? sc.day : dv.day) === 1 ? '#FFFFFF' : this.TK.t6E2F43,
@@ -8569,6 +8582,7 @@ class Component extends DCLogic {
       onNote: (e) => patchDraft({ note: e.target.value }),
       hasNote: !!(t.note || '').trim(), noteTip: (t.note || '').trim().slice(0, 120),
       hasCl: (t.checklist || []).length > 0,
+      clAnchor: 'clh-' + t.id, clJump: () => { try { const els = document.querySelectorAll('[id="clh-' + t.id + '"]'); const el = Array.from(els).find(x => x.offsetParent !== null) || els[0]; if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (er) {} },
       clCount: (() => { const L = t.checklist || []; return L.filter(it => this.clItemDone(it)).length + '/' + L.length; })(),
       clAllDone: (t.checklist || []).length > 0 && (t.checklist || []).every(it => this.clItemDone(it)),
       clChipBg: (t.checklist || []).length && (t.checklist || []).every(it => this.clItemDone(it)) ? '#E2F1E7' : this.TK.tFBEDEE,
