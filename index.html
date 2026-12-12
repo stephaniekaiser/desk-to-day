@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 12, 3:40 PM';</script>
+<script>window.__plannerBuild = 'Dec 12, 3:44 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -61,7 +61,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 .pile-pop{opacity:0;animation:pilePop .7s cubic-bezier(.3,.7,.4,1) 1.2s forwards}
 @keyframes pilePop{0%{opacity:0;transform:translateY(-70px) rotate(-90deg) scale(.8)}20%{opacity:1}75%{transform:translateY(6px) rotate(0) scale(1)}100%{opacity:0;transform:translateY(14px) scale(.9)}}
 @media (prefers-reduced-motion: reduce){.scene-drop{display:none}.pile-pop{display:none}.scene-ly,.scene-ly span{animation:none!important}.scene-visit,.scene-visit-drop{display:none}}
-</style>
+.rte:empty:before{content:attr(data-ph);color:#A39882}.rte ul,.rte ol{margin:2px 0;padding-left:22px}.rte p{margin:0}.rte a{color:#6E2F43}.rte mark{background:#FCE9A6;color:inherit;border-radius:2px}</style>
 </helmet>
 <div style="width: 100%; height: 100vh; height: 100dvh; min-height: 560px; box-sizing: border-box; padding: {{rootPad}}; padding-top: calc({{rootPadTop}} + env(safe-area-inset-top, 0px)); padding-bottom: calc({{rootPadTop}} + env(safe-area-inset-bottom, 0px)); background: {{bdDesk}}; font-family: {{TK.fBody}}; color: #2B2722; display: flex; flex-direction: column; gap: 10px">
 <sc-if value="{{showPageToggle}}" hint-placeholder-val="{{ false }}">
@@ -637,7 +637,18 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <sc-if value="{{t.tabNotes}}" hint-placeholder-val="{{ true }}">
 <div style="flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0">
 <label for="{{t.noteId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Notes</label>
-<textarea id="{{t.noteId}}" value="{{t.noteVal}}" onChange="{{t.onNote}}" onBlur="{{t.onNote}}" rows="9" placeholder="Details, links, addresses, confirmation numbers…" style="flex: 1 1 auto; min-height: 200px; outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid #E8DFCC; border-radius: 8px; padding: 6px 9px; font: inherit; font-size: calc({{tAreaFs}}px * {{fsK}}); line-height: 1.45; color: #2B2722; background: #FFFDF8; resize: vertical; min-height: 40px"></textarea>
+<div role="toolbar" aria-label="Text formatting" style="display: flex; align-items: center; gap: 2px; padding: 2px 0 4px">
+<button onPointerDown="{{rteKeep}}" onClick="{{rteBold}}" aria-label="Bold" title="Bold (⌘B)" style="width: 32px; height: 30px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(14px * {{fsK}}); font-weight: 800">B</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteItalic}}" aria-label="Italic" title="Italic (⌘I)" style="width: 32px; height: 30px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(14px * {{fsK}}); font-style: italic; font-family: Georgia, serif">I</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteUnder}}" aria-label="Underline" title="Underline (⌘U)" style="width: 32px; height: 30px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(14px * {{fsK}}); text-decoration: underline">U</button>
+<span aria-hidden="true" style="width: 1px; height: 18px; background: #E8DFCC; margin: 0 4px"></span>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteBullets}}" aria-label="Bulleted list" title="Bulleted list" style="width: 32px; height: 30px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(14px * {{fsK}})"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"></path><circle cx="4.5" cy="6" r="1"></circle><circle cx="4.5" cy="12" r="1"></circle><circle cx="4.5" cy="18" r="1"></circle></svg></button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteNumbers}}" aria-label="Numbered list" title="Numbered list" style="width: 32px; height: 30px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(14px * {{fsK}})"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10M4 4.5h1.5V9M3.5 9h3M3.5 14.5c.5-1 3-1 3 .5S3.5 17 3.5 19.5h3"></path></svg></button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteHilite}}" aria-label="Highlight" title="Highlight" style="width: 32px; height: 30px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(14px * {{fsK}})"><span style="padding: 0 4px; border-radius: 3px; background: #FCE9A6; font-weight: 700; font-size: calc(12px * {{fsK}})">ab</span></button>
+<span style="flex: 1"></span>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteClear}}" aria-label="Clear formatting" title="Clear formatting" style="width: 32px; height: 30px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(14px * {{fsK}}); width: auto; padding: 0 6px; font-size: calc(11.5px * {{fsK}}); color: #8A8174">Clear</button>
+</div>
+<div id="{{t.noteId}}" data-rte="{{t.id}}" contentEditable="true" role="textbox" aria-multiline="true" aria-label="Notes" data-ph="Details, links, addresses, confirmation numbers…" onInput="{{t.rteInput}}" onBlur="{{t.rteBlur}}" onPaste="{{rtePaste}}" class="rte" style="flex: 1 1 auto; min-height: 200px; overflow-y: auto; outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid #E8DFCC; border-radius: 8px; padding: 8px 10px; font-size: calc({{tAreaFs}}px * {{fsK}}); line-height: 1.5; color: #2B2722; background: #FFFDF8; white-space: pre-wrap; word-break: break-word; -webkit-user-select: text; user-select: text"></div>
 </div>
 </sc-if>
 <sc-if value="{{t.tabCl}}" hint-placeholder-val="{{ false }}">
@@ -3940,7 +3951,18 @@ Salsa" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px
 <sc-if value="{{t.tabNotes}}" hint-placeholder-val="{{ true }}">
 <div style="flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0">
 <label for="{{t.noteId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Notes</label>
-<textarea id="{{t.noteId}}" value="{{t.noteVal}}" onChange="{{t.onNote}}" onInput="{{t.onNote}}" rows="9" placeholder="Details, links, addresses, confirmation numbers…" style="flex: 1 1 auto; min-height: 200px; outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid #E8DFCC; border-radius: 8px; padding: 6px 9px; font: inherit; font-size: calc({{tAreaFs}}px * {{fsK}}); line-height: 1.45; color: #2B2722; background: #FFFDF8; resize: vertical; min-height: 40px"></textarea>
+<div role="toolbar" aria-label="Text formatting" style="display: flex; align-items: center; gap: 2px; padding: 2px 0 4px">
+<button onPointerDown="{{rteKeep}}" onClick="{{rteBold}}" aria-label="Bold" title="Bold (⌘B)" style="width: 32px; height: 30px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(14px * {{fsK}}); font-weight: 800">B</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteItalic}}" aria-label="Italic" title="Italic (⌘I)" style="width: 32px; height: 30px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(14px * {{fsK}}); font-style: italic; font-family: Georgia, serif">I</button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteUnder}}" aria-label="Underline" title="Underline (⌘U)" style="width: 32px; height: 30px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(14px * {{fsK}}); text-decoration: underline">U</button>
+<span aria-hidden="true" style="width: 1px; height: 18px; background: #E8DFCC; margin: 0 4px"></span>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteBullets}}" aria-label="Bulleted list" title="Bulleted list" style="width: 32px; height: 30px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(14px * {{fsK}})"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"></path><circle cx="4.5" cy="6" r="1"></circle><circle cx="4.5" cy="12" r="1"></circle><circle cx="4.5" cy="18" r="1"></circle></svg></button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteNumbers}}" aria-label="Numbered list" title="Numbered list" style="width: 32px; height: 30px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(14px * {{fsK}})"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10M4 4.5h1.5V9M3.5 9h3M3.5 14.5c.5-1 3-1 3 .5S3.5 17 3.5 19.5h3"></path></svg></button>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteHilite}}" aria-label="Highlight" title="Highlight" style="width: 32px; height: 30px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(14px * {{fsK}})"><span style="padding: 0 4px; border-radius: 3px; background: #FCE9A6; font-weight: 700; font-size: calc(12px * {{fsK}})">ab</span></button>
+<span style="flex: 1"></span>
+<button onPointerDown="{{rteKeep}}" onClick="{{rteClear}}" aria-label="Clear formatting" title="Clear formatting" style="width: 32px; height: 30px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(14px * {{fsK}}); width: auto; padding: 0 6px; font-size: calc(11.5px * {{fsK}}); color: #8A8174">Clear</button>
+</div>
+<div id="{{t.noteId}}" data-rte="{{t.id}}" contentEditable="true" role="textbox" aria-multiline="true" aria-label="Notes" data-ph="Details, links, addresses, confirmation numbers…" onInput="{{t.rteInput}}" onBlur="{{t.rteBlur}}" onPaste="{{rtePaste}}" class="rte" style="flex: 1 1 auto; min-height: 200px; overflow-y: auto; outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid #E8DFCC; border-radius: 8px; padding: 8px 10px; font-size: calc({{tAreaFs}}px * {{fsK}}); line-height: 1.5; color: #2B2722; background: #FFFDF8; white-space: pre-wrap; word-break: break-word; -webkit-user-select: text; user-select: text"></div>
 </div>
 </sc-if>
 <sc-if value="{{t.tabCl}}" hint-placeholder-val="{{ false }}">
@@ -5271,6 +5293,7 @@ class Component extends DCLogic {
       if (!old || refs.some((r, i) => r !== old[i])) { this.lastRefs = refs; if (old) this.scheduleSave(); }
     }
     if (this.ready) { try { this.stampChanged(); } catch (er) {} }
+    setTimeout(() => this.rteSync(), 0);
     if (this.ready && (s.tasks || []).some(t => typeof t.added !== 'number')) {
       this.setState(st => ({ tasks: st.tasks.map(t => typeof t.added === 'number' ? t : Object.assign({}, t, { added: 0 })) }));
     }
@@ -5321,6 +5344,38 @@ class Component extends DCLogic {
     if (!any) return;
     const ts = Date.now();
     this.setState(st => ({ tasks: st.tasks.map(t => hit[t.id] ? Object.assign({}, t, { changedAt: ts }) : t) }));
+  }
+  noteHtml(v) { v = String(v || ''); if (/<\/?(b|strong|i|em|u|ul|ol|li|br|div|p|a|mark)\b/i.test(v)) return v; return v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>'); }
+  noteText(v) { v = String(v || ''); if (!/<[a-z\/]/i.test(v)) return v; return v.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(div|p|li)>/gi, '\n').replace(/<li[^>]*>/gi, '• ').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\n{3,}/g, '\n\n').trim(); }
+  cleanHtml(html) {
+    let doc; try { doc = new DOMParser().parseFromString('<div>' + String(html || '') + '</div>', 'text/html'); } catch (e) { return ''; }
+    const MAP = { B: 'b', STRONG: 'b', I: 'i', EM: 'i', U: 'u', UL: 'ul', OL: 'ol', LI: 'li', BR: 'br', P: 'div', DIV: 'div', A: 'a', MARK: 'mark', H1: 'b', H2: 'b', H3: 'b', H4: 'b', H5: 'b', H6: 'b' };
+    const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const walk = (n) => {
+      if (n.nodeType === 3) return esc(n.nodeValue.replace(/\u00a0/g, ' '));
+      if (n.nodeType !== 1) return '';
+      const tg = n.tagName; if (/^(SCRIPT|STYLE|META|LINK|TITLE|HEAD|IFRAME|OBJECT|SVG|IMG)$/.test(tg)) return '';
+      let inner = Array.from(n.childNodes).map(walk).join('');
+      const st = (n.getAttribute && n.getAttribute('style')) || '';
+      if (tg === 'SPAN' || tg === 'FONT') { if (/font-weight:\s*(bold|[6-9]00)/i.test(st)) inner = '<b>' + inner + '</b>'; if (/font-style:\s*italic/i.test(st)) inner = '<i>' + inner + '</i>'; if (/text-decoration[^;]*underline/i.test(st)) inner = '<u>' + inner + '</u>'; if (/background(-color)?:\s*(?!transparent|rgba\(0, 0, 0, 0\)|#fff|white)/i.test(st)) inner = '<mark>' + inner + '</mark>'; return inner; }
+      const m = MAP[tg]; if (!m) return inner;
+      if (m === 'br') return '<br>';
+      if (m === 'a') { const h = n.getAttribute('href') || ''; return /^https?:\/\//i.test(h) ? '<a href="' + esc(h).replace(/"/g, '&quot;') + '" target="_blank" rel="noopener">' + inner + '</a>' : inner; }
+      if (/^H\d$/.test(tg)) return '<div><b>' + inner + '</b></div>';
+      return '<' + m + '>' + inner + '</' + m + '>';
+    };
+    let out = Array.from(doc.body.firstChild ? doc.body.firstChild.childNodes : []).map(walk).join('');
+    out = out.replace(/(<div><\/div>)+$/g, '').replace(/^(<br>)+|(<br>)+$/g, '');
+    return out;
+  }
+  rteSync() {
+    try { document.querySelectorAll('[data-rte]').forEach(el => {
+      const id = el.getAttribute('data-rte'); const t = (this.state.tasks || []).find(x => x.id === id); if (!t) return;
+      const d = this.state.editDraft && this.state.editDraft.id === id && this.state.editDraft.note !== undefined ? this.state.editDraft.note : (t.note || '');
+      if (el._rteFor === id && el._rteVal === d) return;
+      if (document.activeElement === el && el._rteFor === id) return;
+      el.innerHTML = this.noteHtml(d); el._rteFor = id; el._rteVal = d;
+    }); } catch (e) {}
   }
   everyItems(s) {
     s = s || this.state;
@@ -8578,9 +8633,11 @@ class Component extends DCLogic {
       toEvent: () => this.taskToEvent(t.id),
       noteId: 'tn-' + t.id, noteVal: dv.note !== undefined ? dv.note : (t.note || ''),
       onNote: (e) => patchDraft({ note: e.target.value }),
-      hasNote: !!(t.note || '').trim(), noteTip: (t.note || '').trim().slice(0, 120),
+      rteInput: (e) => { const el = e.currentTarget || e.target; clearTimeout(this._rteT); this._rteT = setTimeout(() => { const v = this.cleanHtml(el.innerHTML); el._rteVal = v; el._rteFor = t.id; patchDraft({ note: this.noteText(v).trim() ? v : '' }); }, 350); },
+      rteBlur: (e) => { const el = e.currentTarget || e.target; clearTimeout(this._rteT); const v = this.cleanHtml(el.innerHTML); el._rteVal = v; el._rteFor = t.id; patchDraft({ note: this.noteText(v).trim() ? v : '' }); },
+      hasNote: !!this.noteText(t.note).trim(), noteTip: this.noteText(t.note).trim().slice(0, 120),
       hasCl: (t.checklist || []).length > 0,
-      ...(() => { const hasN = !!String(dv.note || t.note || '').trim(), hasC = (t.checklist || []).length > 0;
+      ...(() => { const hasN = !!this.noteText(dv.note !== undefined ? dv.note : t.note).trim(), hasC = (t.checklist || []).length > 0;
         const tab = s.edTab && s.edTab.id === t.id ? s.edTab.tab : (hasN ? 'notes' : (hasC ? 'cl' : 'notes'));
         const ink = this.TK.t6E2F43, on = (x) => ({ line: x ? ink : 'transparent', fg: x ? ink : '#8A8174', a: x ? 'true' : 'false' });
         const n = on(tab === 'notes'), c = on(tab === 'cl');
@@ -8732,7 +8789,7 @@ class Component extends DCLogic {
     const leftBucket = isDesk ? 'desk' : 'week';
     const dayOf = (t) => s.day < 0 ? (sm[t.id] ? sm[t.id].day : t.dayAssign) : this.effDay(t, sm);
     const deskQ = isDesk ? String(s.deskQ || '').trim().toLowerCase() : '';
-    const qWhy = (t) => { if (!deskQ) return ''; const low = (x) => String(x || '').toLowerCase(); if (low(t.title).indexOf(deskQ) >= 0) return 'title'; const st = (t.checklist || []).find(c2 => low(c2.text).indexOf(deskQ) >= 0); if (st) return 'In a step: ' + st.text; if (low(t.note).indexOf(deskQ) >= 0) return 'In the notes'; if (t.cat && this.CATS[t.cat] && low(this.CATS[t.cat].name).indexOf(deskQ) >= 0) return 'Category: ' + this.CATS[t.cat].name; return ''; };
+    const qWhy = (t) => { if (!deskQ) return ''; const low = (x) => String(x || '').toLowerCase(); if (low(t.title).indexOf(deskQ) >= 0) return 'title'; const st = (t.checklist || []).find(c2 => low(c2.text).indexOf(deskQ) >= 0); if (st) return 'In a step: ' + st.text; if (low(this.noteText(t.note)).indexOf(deskQ) >= 0) return 'In the notes'; if (t.cat && this.CATS[t.cat] && low(this.CATS[t.cat].name).indexOf(deskQ) >= 0) return 'Category: ' + this.CATS[t.cat].name; return ''; };
     const allMode = isDesk && (s.settings.deskShow === 'all' || s.settings.deskShow === 'planned');
     const planOnly = isDesk && s.settings.deskShow === 'planned';
     const allName = planOnly ? 'Planned' : 'All tasks';
@@ -12710,6 +12767,10 @@ class Component extends DCLogic {
       tiOnPaste: (e) => this.setState({ taskPaste: { text: e.target.value } }),
       tiPasteGo: () => { const tx = this.state.taskPaste ? this.state.taskPaste.text : ''; this.setState({ taskImport: this.parseTaskImport(tx), taskPaste: null }); },
       tiPasteClose: () => this.setState({ taskPaste: null }),
+      rteKeep: (e) => { try { if (e && e.preventDefault) e.preventDefault(); } catch (er) {} },
+      ...(() => { const cmd = (c, v) => () => { try { const a = document.activeElement; if (!a || !a.hasAttribute || !a.hasAttribute('data-rte')) { const el = Array.from(document.querySelectorAll('[data-rte]')).find(x => x.offsetParent !== null); if (el) el.focus(); } document.execCommand(c, false, v); const a2 = document.activeElement; if (a2 && a2.dispatchEvent) a2.dispatchEvent(new Event('input', { bubbles: true })); } catch (er) {} };
+        return { rteBold: cmd('bold'), rteItalic: cmd('italic'), rteUnder: cmd('underline'), rteBullets: cmd('insertUnorderedList'), rteNumbers: cmd('insertOrderedList'), rteHilite: cmd('hiliteColor', '#FCE9A6'), rteClear: () => { cmd('removeFormat')(); },
+          rtePaste: (e) => { try { const cd = e.clipboardData; if (!cd) return; const html = cd.getData('text/html'), txt = cd.getData('text/plain'); e.preventDefault(); const clean = html ? this.cleanHtml(html) : this.noteHtml(txt); document.execCommand('insertHTML', false, clean); } catch (er) {} } }; })(),
       showEveryBtn: s.view === 'day' || s.view === 'week',
       ...(() => {
         if (!s.everyOn) return { eyOn: false, eyOpen: () => this.setState({ everyOn: true, everySel: {}, everyAsk: null, everyF: this.state.everyF || { type: 'all', status: 'all', when: 'all', q: '' } }),
