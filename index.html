@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 12, 3:21 PM';</script>
+<script>window.__plannerBuild = 'Dec 12, 3:24 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -1120,7 +1120,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 
 <sc-if value="{{addOpen}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 24; background: rgba(31,42,51,0.22); border-radius: 10px 3px 3px 10px; display: flex; align-items: flex-start; justify-content: center; padding-top: 70px; box-sizing: border-box">
-<div role="dialog" aria-label="Add a task" style="width: min(440px, calc(100% - 32px)); box-sizing: border-box; background: {{popBg}}; border-radius: 14px; box-shadow: 0 14px 34px rgba(0,0,0,0.28); padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div role="dialog" aria-label="Add a task" style="width: min(520px, calc(100% - 32px)); box-sizing: border-box; background: {{popBg}}; border-radius: 14px; box-shadow: 0 14px 34px rgba(0,0,0,0.28); padding: 16px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; align-items: center; gap: 8px">
 <span style="flex: 1; font-family: {{TK.fHead}}; font-size: calc(22px * {{fsK}}); font-weight: 600; color: #1F2A33">Add a task</span>
 <button onClick="{{closeAdd}}" aria-label="Close" style="width: 32px; height: 32px; border: 0; border-radius: 16px; background: #F3EDE0; color: #2B2722; display: flex; align-items: center; justify-content: center; padding: 0">
@@ -1130,32 +1130,30 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <label for="addtitle" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">What needs doing?</label>
 <input id="addtitle" autoFocus="{{ true }}" value="{{addTitle}}" onChange="{{addOnTitle}}" onKeyDown="{{addKey}}" placeholder="What needs doing?" style="outline-color: {{TK.tA0526A}}; height: 46px; box-sizing: border-box; border: 1.5px solid {{TK.tE2B9C4}}; border-radius: 10px; padding: 0 12px; font: inherit; font-size: calc(17px * {{fsK}}); color: #2B2722; background: #FBF7EE">
 <span style="font-size: calc(12px * {{fsK}}); color: #6B6358; margin-top: -6px">On iPad you can write in the box with your Pencil.</span>
-<div style="display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 12px">
-<label for="add-h" style="font-size: calc(12px * {{fsK}}); font-weight: 700; color: #6B6358">Length</label>
-<div style="display: flex; align-items: center; gap: 4px">
-<input id="add-h" type="number" onFocus="{{selAll}}" inputmode="numeric" min="0" max="99" value="{{addH}}" onChange="{{ndIn}}" onInput="{{ndIn}}" onBlur="{{onAddH}}" onKeyDown="{{ndKey}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: calc(13.5px * {{fsK}}); font-weight: 600; color: #2B2722; width: 44px; padding: 0 4px; text-align: center">
-<span style="display: flex; flex-direction: column; flex: none"><button onClick="{{addHUp}}" aria-label="One hour more" style="width: 26px; height: 16px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 6px 6px 0 0"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"></path></svg></button><button onClick="{{addHDown}}" aria-label="One hour less" style="width: 26px; height: 16px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 0 0 6px 6px; border-top: 0"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button></span>
-<span style="font-size: calc(13px * {{fsK}}); color: #6B6358">h</span>
-<label for="add-m" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Minutes</label>
-<select id="add-m" value="{{addM}}" onChange="{{onAddM}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: calc(13.5px * {{fsK}}); font-weight: 600; color: #2B2722; padding: 0 2px"><sc-for list="{{addMOpts}}" as="amo" hint-placeholder-count="12"><option value="{{amo.v}}">{{amo.l}}</option></sc-for></select>
-<span style="font-size: calc(13px * {{fsK}}); color: #6B6358">m</span>
+<div style="display: flex; flex-direction: column; margin-top: -4px">
+<div role="group" aria-label="When" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 38px; padding: 4px 0; border-bottom: 1px solid #F1EBDD">
+<span style="width: 46px; flex: none; font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">When</span>
+<sc-for list="{{addWhenChips}}" as="wc" hint-placeholder-count="4"><button onClick="{{wc.set}}" aria-pressed="{{wc.on}}" style="height: 30px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; border: 1px solid #E2D8C4; border-radius: 15px; font-size: calc(12.5px * {{fsK}}); font-weight: 600; white-space: nowrap; background: {{wc.bg}}; color: {{wc.fg}}; border-color: {{wc.bd}}">{{wc.label}}</button></sc-for>
+<span style="position: relative; display: inline-flex; align-items: center; height: 30px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; border: 1px solid #E2D8C4; border-radius: 15px; font-size: calc(12.5px * {{fsK}}); font-weight: 600; white-space: nowrap; background: {{addPickBg}}; color: {{addPickFg}}; border-color: {{addPickBd}}"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg><span>{{addPickLabel}}</span><label for="add-day" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Pick a day</label><input id="add-day" type="date" data-clear="1" value="{{addDayISO}}" onChange="{{onAddDay}}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; margin: 0; cursor: pointer; font-size: 16px"></span>
+<sc-if value="{{addHasDay}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 1px; height: 18px; background: #E2D8C4; margin: 0 2px"></span><span style="position: relative; display: inline-flex; align-items: center; height: 30px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; border: 1px solid #E2D8C4; border-radius: 15px; font-size: calc(12.5px * {{fsK}}); font-weight: 600; white-space: nowrap; background: #FFFFFF; color: {{addTimeFg}}; border-color: {{addTimeBd}}"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg><span>{{addTimeLabel}}</span><label for="add-time" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Time on the calendar</label><input id="add-time" type="time" step="900" value="{{addTime}}" onChange="{{onAddTime}}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; margin: 0; cursor: pointer; font-size: 16px"></span><sc-if value="{{addHasTime}}" hint-placeholder-val="{{ false }}"><button onClick="{{addClearTime}}" aria-label="No time" title="No time" style="width: 22px; height: 22px; flex: none; border: 0; border-radius: 11px; background: #EFE7D6; color: #6B6358; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-if></sc-if>
 </div>
-<label for="add-pri" style="font-size: calc(12px * {{fsK}}); font-weight: 700; color: #6B6358">List</label>
-<select id="add-pri" value="{{addPri}}" onChange="{{onAddPri}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: calc(13.5px * {{fsK}}); font-weight: 600; color: #2B2722; padding: 0 6px; justify-self: start"><option value="A">Must do</option><option value="B">Should do</option><option value="C">Could do</option></select>
-<label for="add-flag" style="font-size: calc(12px * {{fsK}}); font-weight: 700; color: #6B6358">Flag</label>
-<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0">
-<select id="add-flag" value="{{addFlag}}" onChange="{{onAddFlag}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: calc(13.5px * {{fsK}}); font-weight: 600; color: #2B2722; padding: 0 6px; flex: 1 1 110px; min-width: 0"><option value="">No flag</option><option value="important">Important</option><option value="urgent">Urgent</option></select>
-<label for="add-cat" style="font-size: calc(12px * {{fsK}}); font-weight: 700; color: #6B6358">Category</label>
-<select id="add-cat" value="{{addCat}}" onChange="{{onAddCat}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: calc(13.5px * {{fsK}}); font-weight: 600; color: #2B2722; padding: 0 6px; flex: 1 1 130px; min-width: 0"><sc-for list="{{addCatOpts}}" as="aco" hint-placeholder-count="6"><option value="{{aco.v}}">{{aco.l}}</option></sc-for></select>
+<div role="group" aria-label="What" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 38px; padding: 4px 0; border-bottom: 1px solid #F1EBDD">
+<span style="width: 46px; flex: none; font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">What</span>
+<span style="position: relative; display: inline-flex; align-items: center; height: 30px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; border: 1px solid #E2D8C4; border-radius: 15px; font-size: calc(12.5px * {{fsK}}); font-weight: 600; white-space: nowrap; background: #FFFFFF; color: #2B2722"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9"></path></svg><span>{{addLenLabel}}</span><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#8A8174" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6 9l6 6 6-6"></path></svg><label for="add-len" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Length</label><select id="add-len" value="{{addLenVal}}" onChange="{{onAddLen}}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; margin: 0; cursor: pointer; font-size: 16px"><sc-for list="{{addLenOpts}}" as="lo" hint-placeholder-count="12"><option value="{{lo.v}}">{{lo.l}}</option></sc-for></select></span>
+<span style="position: relative; display: inline-flex; align-items: center; height: 30px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; border: 1px solid #E2D8C4; border-radius: 15px; font-size: calc(12.5px * {{fsK}}); font-weight: 600; white-space: nowrap; background: #FFFFFF; color: {{addCatFg}}"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"></path><circle cx="8" cy="8" r="1.4"></circle></svg><span>{{addCatLabel}}</span><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#8A8174" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6 9l6 6 6-6"></path></svg><label for="add-cat" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Category</label><select id="add-cat" value="{{addCat}}" onChange="{{onAddCat}}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; margin: 0; cursor: pointer; font-size: 16px"><sc-for list="{{addCatOpts}}" as="co" hint-placeholder-count="5"><option value="{{co.v}}">{{co.l}}</option></sc-for></select></span>
+<span style="position: relative; display: inline-flex; align-items: center; height: 30px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; border: 1px solid #E2D8C4; border-radius: 15px; font-size: calc(12.5px * {{fsK}}); font-weight: 600; white-space: nowrap; background: {{addFlagBg}}; color: {{addFlagFg}}"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg><span>{{addFlagLabel}}</span><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#8A8174" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6 9l6 6 6-6"></path></svg><label for="add-flag" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Flag</label><select id="add-flag" value="{{addFlag}}" onChange="{{onAddFlag}}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; margin: 0; cursor: pointer; font-size: 16px"><option value="">No flag</option><option value="important">Important</option><option value="urgent">Urgent</option></select></span>
 </div>
+<sc-if value="{{addHasDay}}" hint-placeholder-val="{{ true }}">
+<div role="group" aria-label="Where" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 38px; padding: 4px 0; border-bottom: 1px solid #F1EBDD">
+<span style="width: 46px; flex: none; font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C">Where</span>
+<div role="radiogroup" aria-label="Section on the day's list" style="display: inline-flex; gap: 2px; background: #EFE7D6; border-radius: 8px; padding: 2px">
+<sc-for list="{{addPriSeg}}" as="ps" hint-placeholder-count="3"><button role="radio" aria-checked="{{ps.checked}}" onClick="{{ps.set}}" style="height: 26px; padding: 0 11px; border: 0; border-radius: 6px; background: {{ps.bg}}; box-shadow: {{ps.sh}}; color: {{ps.fg}}; font-size: calc(12.5px * {{fsK}}); font-weight: 600">{{ps.label}}</button></sc-for>
 </div>
-<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
-<span style="font-size: calc(12px * {{fsK}}); font-weight: 700; color: #6B6358; width: 54px">Put it on</span>
-<div role="radiogroup" aria-label="Where it goes" style="display: flex; flex-wrap: wrap; gap: 2px; background: {{TK.tF6EDEF}}; border-radius: 9px; padding: 3px">
-<sc-for list="{{addWhereBtns}}" as="aw" hint-placeholder-count="4">
-<button role="radio" aria-checked="{{aw.checked}}" onClick="{{aw.set}}" style="height: 30px; padding: 0 10px; border: 0; border-radius: 7px; background: {{aw.bg}}; color: {{aw.fg}}; font-size: calc(12px * {{fsK}}); font-weight: 700; white-space: nowrap">{{aw.label}}</button>
-</sc-for>
+<span style="font-size: calc(11.5px * {{fsK}}); color: #9A8F7C">on {{addDayName}}'s list</span>
 </div>
+</sc-if>
+<label for="add-note" style="font-size: calc(10px * {{fsK}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C; margin: 10px 0 4px">Notes</label>
+<textarea id="add-note" rows="2" value="{{addNote}}" onInput="{{onAddNote}}" onChange="{{onAddNote}}" placeholder="Details, links, addresses, confirmation numbers…" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid #E8DFCC; border-radius: 8px; padding: 6px 9px; font: inherit; font-size: calc(13px * {{fsK}}); line-height: 1.4; color: #2B2722; background: #FFFDF7; resize: vertical"></textarea>
 </div>
 <div style="display: flex; justify-content: flex-end; gap: 8px">
 <button onClick="{{closeAdd}}" style="height: 40px; padding: 0 14px; border-radius: 10px; border: 1.5px solid {{TK.tE2B9C4}}; background: transparent; font-size: calc(14px * {{fsK}}); font-weight: 700; color: #2B2722">Cancel</button>
@@ -11307,10 +11305,15 @@ class Component extends DCLogic {
       const f = this.state.addForm;
       if (!f || !(f.title || '').trim()) return;
       const n5 = this.state.nextId;
+      const fd = f.where === 'day' ? (typeof f.day === 'number' ? f.day : this.state.day) : null;
       const t = { id: 'n' + n5, title: f.title.trim(), pri: f.pri, flag: f.flag || null, mins: f.mins, bucket: f.where === 'day' ? 'week' : f.where }; if (f.cat) t.cat = f.cat;
-      if (f.where === 'day') t.dayAssign = this.state.day;
-      this.setState({ tasks: this.state.tasks.concat([t]), nextId: n5 + 1, addForm: null });
-      const lbl = ({ desk: 'My Desk', week: 'this week', month: 'this month', day: (this.state.day === 0 ? 'today\'s list' : this.DAYS[this.dowFor(this.state.day)] + '\'s list') })[f.where];
+      if (String(f.note || '').trim()) t.note = f.note;
+      if (fd !== null) { t.dayAssign = fd; t.weekOf = Math.max(this.weekStartOff(fd), this.weekStartOff(0)); }
+      const patch = { tasks: this.state.tasks.concat([t]), nextId: n5 + 1, addForm: null };
+      if (fd !== null && f.time) { const tm = String(f.time).split(':'); const start = (+tm[0] || 0) * 60 + (+tm[1] || 0); const map = Object.assign({}, this.state.placedByDay); map[String(fd)] = (map[String(fd)] || []).concat([{ id: 'p' + (n5 + 1), taskId: t.id, mins: t.mins || 30, start: Math.max(0, Math.min(start, this.DL - (t.mins || 30))) }]); patch.placedByDay = map; patch.nextId = n5 + 2; }
+      this.setState(patch);
+      const dn = (d) => d === 0 ? 'today\'s list' : d === 1 ? 'tomorrow\'s list' : this.DAYS[this.dowFor(d)] + ', ' + this.MONTHS[this.dateFor(d).getMonth()] + ' ' + this.dateFor(d).getDate();
+      const lbl = ({ desk: 'My Desk', week: 'this week', month: 'this month', day: fd !== null ? dn(fd) : '' })[f.where];
       this.setToast('Added to ' + lbl + '.');
     };
     const addVals = {
@@ -11328,7 +11331,7 @@ class Component extends DCLogic {
       addPri: af && af.pri ? af.pri : 'B', onAddPri: (e) => patchAdd({ pri: e.target.value }),
       addFlag: af && af.flag ? af.flag : '', onAddFlag: (e) => patchAdd({ flag: e.target.value || null }),
       addCat: af && af.cat ? af.cat : '', onAddCat: (e) => patchAdd({ cat: e.target.value || null }),
-      addCatOpts: [{ v: '', l: 'None' }].concat(this.CAT_ORDER.map(k => ({ v: k, l: this.CATS[k].name }))),
+      addCatOpts: [{ v: '', l: 'No category' }].concat(this.CAT_ORDER.map(k => ({ v: k, l: this.CATS[k].name }))),
       onAddM: (e) => { const m = parseInt(e.target.value, 10) || 0; patchAdd({ mins: Math.floor((af && af.mins || 0) / 60) * 60 + m }); },
       addPlus: () => patchAdd({ mins: Math.min(720, af.mins + 15) }),
       addPresets: [15, 30, 60, 120].map(m => ({ label: this.fmtDur(m), bg: af && af.mins === m ? '#FCE9A6' : '#FBF7EE', set: () => patchAdd({ mins: m }) })),
@@ -11337,6 +11340,27 @@ class Component extends DCLogic {
         const fi = this.flagInfo(o[0]);
         return { label: o[1], checked: on ? 'true' : 'false', bg: on ? (fi ? fi.bg : '#FFFFFF') : 'transparent', fg: on ? (fi ? fi.fg : '#1F2A33') : '#6B6358', set: () => patchAdd({ flag: o[0] }) };
       }),
+      ...(() => { if (!af) return { addWhenChips: [], addHasDay: false, addHasTime: false, addPriSeg: [], addLenOpts: [] };
+        const ink = this.TK.t6E2F43, on = (x) => x ? { bg: ink, fg: '#FFFFFF', bd: ink } : { bg: '#FFFFFF', fg: '#2B2722', bd: '#E2D8C4' };
+        const isDayW = af.where === 'day', d = isDayW ? (typeof af.day === 'number' ? af.day : s.day) : null;
+        const chip = (label, sel, set) => { const c = on(sel); return { label: label, on: sel ? 'true' : 'false', bg: c.bg, fg: c.fg, bd: c.bd, set: set }; };
+        const other = isDayW && d !== 0 && d !== 1, pc = on(other), dt = other ? this.dateFor(d) : null;
+        const lens = [5, 10, 15, 20, 30, 45, 60, 75, 90, 105, 120, 150, 180, 210, 240, 300, 360, 420, 480]; if (lens.indexOf(af.mins || 0) < 0) lens.push(af.mins || 0); lens.sort((x, y) => x - y);
+        const fi = this.flagInfo(af.flag || null), cs = af.cat && this.CATS[af.cat] ? this.CATS[af.cat] : null;
+        return {
+          addWhenChips: [chip('My Desk', af.where === 'desk', () => patchAdd({ where: 'desk', day: null, time: '' })), chip('This week', af.where === 'week', () => patchAdd({ where: 'week', day: null, time: '' })),
+            chip('Today', isDayW && d === 0, () => patchAdd({ where: 'day', day: 0 })), chip('Tomorrow', isDayW && d === 1, () => patchAdd({ where: 'day', day: 1 }))],
+          addPickBg: pc.bg, addPickFg: pc.fg, addPickBd: pc.bd, addPickLabel: other ? this.DSHORT[dt.getDay()] + ', ' + this.MONTHS[dt.getMonth()].slice(0, 3) + ' ' + dt.getDate() : 'Pick a day',
+          addDayISO: isDayW ? this.isoFor(d) : '', onAddDay: (e) => { const v = e.target.value; if (!v) { patchAdd({ where: 'desk', day: null, time: '' }); return; } patchAdd({ where: 'day', day: Math.max(0, this.offFromISO(v)) }); },
+          addHasDay: isDayW, addDayName: isDayW ? (d === 0 ? 'today' : d === 1 ? 'tomorrow' : this.DAYS[this.dowFor(d)]) : '',
+          addTime: af.time || '', addHasTime: !!af.time, addTimeLabel: af.time ? this.fmtTime((+af.time.split(':')[0]) * 60 + (+af.time.split(':')[1] || 0), false) : 'Add time',
+          addTimeFg: af.time ? ink : '#6B6358', addTimeBd: af.time ? ink : '#E2D8C4', onAddTime: (e) => patchAdd({ time: e.target.value || '' }), addClearTime: () => patchAdd({ time: '' }),
+          addLenLabel: this.fmtDur(af.mins || 0) || '0m', addLenVal: String(af.mins || 0), addLenOpts: lens.map(m => ({ v: String(m), l: this.fmtDur(m) || '0m' })), onAddLen: (e) => patchAdd({ mins: parseInt(e.target.value, 10) || 0 }),
+          addCatLabel: cs ? cs.name : 'No category', addCatFg: cs ? cs.color : '#6B6358',
+          addFlagLabel: fi ? fi.label : 'No flag', addFlagBg: fi ? fi.bg : '#FFFFFF', addFlagFg: fi ? fi.fg : '#6B6358',
+          addPriSeg: ['A', 'B', 'C'].map(k => { const o2 = (af.pri || 'B') === k; return { label: this.PRI[k].name.replace(' do', ''), checked: o2 ? 'true' : 'false', bg: o2 ? '#FFFFFF' : 'transparent', sh: o2 ? '0 1px 2px rgba(0,0,0,0.12)' : 'none', fg: o2 ? this.THEME.sec[k].ink : '#6B6358', set: () => patchAdd({ pri: k }) }; }),
+          addNote: af.note || '', onAddNote: (e) => patchAdd({ note: e.target.value })
+        }; })(),
       addWhereBtns: whereOpts.map(o => {
         const on = !!(af && af.where === o[0]);
         return { label: o[1], checked: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? this.TK.t6E2F43 : '#6B6358', set: () => patchAdd({ where: o[0] }) };
@@ -11346,7 +11370,7 @@ class Component extends DCLogic {
       openAdd: () => this.setState({
         addForm: {
           title: '', pri: s.settings.defaultPri, mins: s.settings.defaultMins,
-          where: isDesk ? 'desk' : (isWeek ? 'week' : 'day'), flag: null
+          where: isDesk ? 'desk' : (isWeek ? 'week' : 'day'), day: isDay ? s.day : null, time: '', note: '', flag: null
         },
         bellOpen: false, editing: null, sel: null
       }),
