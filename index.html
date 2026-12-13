@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 12, 5:04 PM';</script>
+<script>window.__plannerBuild = 'Dec 12, 5:06 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -171,7 +171,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <button onClick="{{prevDay}}" aria-label="Previous day" style="width: calc(44px * {{navK}}); height: calc(44px * {{navK}}); flex: none; border-radius: 50%; border: 1.5px solid {{TK.t6E2F43}}; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; box-shadow: 0 1px 3px rgba(60,40,20,0.15); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="{{navIco}}" height="{{navIco}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center">
 <span style="font-family: {{TK.fHead}}; font-size: calc(20px * {{fsK}}); font-weight: 600; color: {{TK.t6E2F43}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%"><button onClick="{{jumpDay}}" aria-label="{{dayTitle}}. Jump to another day" title="Jump to a date" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; display: inline-flex; align-items: center; gap: 6px; max-width: 100%; cursor: pointer"><span style="overflow: hidden; text-overflow: ellipsis">{{dayTitle}}</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none; opacity: 0.55"><path d="M6 9l6 6 6-6"></path></svg></button></span>
-<sc-if value="{{notToday}}" hint-placeholder-val="{{ false }}"><button onClick="{{goToday}}" style="white-space: nowrap; flex: none; height: calc(34px * {{navK}}); padding: 0 12px; border-radius: 17px; border: 1.5px solid {{TK.t6E2F43}}; background: #FFFFFF; color: {{TK.t6E2F43}}; font-size: calc(13px * {{fsK}}); font-weight: 700; display: inline-flex; align-items: center; gap: 4px">Today</button></sc-if>
+<sc-if value="{{notToday}}" hint-placeholder-val="{{ false }}"><button onClick="{{goToday}}" style="height: 20px; border: 0; background: transparent; padding: 0; color: {{TK.tA0526A}}; font-size: calc(12px * {{fsK}}); font-weight: 700">Back to today</button></sc-if>
 </div>
 <button onClick="{{nextDay}}" aria-label="Next day" style="width: calc(44px * {{navK}}); height: calc(44px * {{navK}}); flex: none; border-radius: 50%; border: 1.5px solid {{TK.t6E2F43}}; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; box-shadow: 0 1px 3px rgba(60,40,20,0.15); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="{{navIco}}" height="{{navIco}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
 </div>
@@ -1670,7 +1670,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <div style="display: flex; align-items: center; gap: 10px; min-height: 22px; position: relative; z-index: 2">
 <span style="font-size: calc(12px * {{fsK}}); letter-spacing: 0.14em; text-transform: uppercase; color: #6B6358; font-weight: 700">{{dayEyebrow}}</span>
 <sc-if value="{{notToday}}" hint-placeholder-val="{{ false }}">
-<button onClick="{{goToday}}" style="white-space: nowrap; flex: none; height: calc(34px * {{navK}}); padding: 0 12px; border-radius: 17px; border: 1.5px solid {{TK.t6E2F43}}; background: #FFFFFF; color: {{TK.t6E2F43}}; font-size: calc(13px * {{fsK}}); font-weight: 700; display: inline-flex; align-items: center; gap: 4px"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"></path></svg>Today</button>
+<button onClick="{{goToday}}" style="height: 22px; padding: 0 2px; border: 0; background: transparent; color: {{TK.tA0526A}}; font-size: calc(12px * {{fsK}}); font-weight: 600; display: flex; align-items: center; gap: 4px"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"></path></svg>Today</button>
 </sc-if>
 </div>
 <h2 style="margin: 0; font-family: {{TK.fHead}}; font-weight: 600; font-size: calc({{dayTitleSz}}px * {{fsK}}); line-height: 1.1; color: {{TK.t6E2F43}}; white-space: nowrap"><button onClick="{{jumpDay}}" aria-label="{{dayTitle}}. Jump to another day" title="Jump to a date" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; display: inline-flex; align-items: center; gap: 6px; max-width: 100%; cursor: pointer"><span>{{dayTitle}}</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none; opacity: 0.55"><path d="M6 9l6 6 6-6"></path></svg></button></h2>
@@ -2070,7 +2070,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 <div style="display: flex; align-items: center; gap: 6px">
 <sc-if value="{{monthNotCurrent}}" hint-placeholder-val="{{ false }}">
-<button onClick="{{monthThis}}" style="white-space: nowrap; flex: none; height: calc(34px * {{navK}}); padding: 0 12px; border-radius: 17px; border: 1.5px solid {{TK.t6E2F43}}; background: #FFFFFF; color: {{TK.t6E2F43}}; font-size: calc(13px * {{fsK}}); font-weight: 700; display: inline-flex; align-items: center; gap: 4px"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"></path></svg>This month</button>
+<button onClick="{{monthThis}}" style="height: 32px; padding: 0 4px; border: 0; background: transparent; color: {{TK.tA0526A}}; font-size: calc(12px * {{fsK}}); font-weight: 600; display: flex; align-items: center; gap: 4px"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"></path></svg>This month</button>
 </sc-if>
 <button onClick="{{addEventMonth}}" aria-label="Add an event" title="Add an event" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: {{TK.t6E2F43}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
@@ -2132,7 +2132,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 <div style="display: flex; align-items: center; gap: 6px">
 <sc-if value="{{weekNotCurrent}}" hint-placeholder-val="{{ false }}">
-<button onClick="{{weekThis}}" style="white-space: nowrap; flex: none; height: calc(34px * {{navK}}); padding: 0 12px; border-radius: 17px; border: 1.5px solid {{TK.t6E2F43}}; background: #FFFFFF; color: {{TK.t6E2F43}}; font-size: calc(13px * {{fsK}}); font-weight: 700; display: inline-flex; align-items: center; gap: 4px">This week</button>
+<button onClick="{{weekThis}}" style="white-space: nowrap; flex: none; height: 32px; padding: 0 10px; border-radius: 16px; border: 1.5px solid {{TK.t6E2F43}}; background: transparent; color: {{TK.t6E2F43}}; font-size: calc(12px * {{fsK}}); font-weight: 700">This week</button>
 </sc-if>
 <button onClick="{{weekPrev}}" aria-label="Previous week" style="width: calc(44px * {{navK}}); height: calc(44px * {{navK}}); flex: none; border-radius: 50%; border: 1.5px solid {{TK.t6E2F43}}; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; box-shadow: 0 1px 3px rgba(60,40,20,0.15); display: flex; align-items: center; justify-content: center">
 <svg aria-hidden="true" width="{{navIco}}" height="{{navIco}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
@@ -2224,7 +2224,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 <div style="display: flex; align-items: center; gap: 6px">
 <sc-if value="{{deskNotCurrent}}" hint-placeholder-val="{{ false }}">
-<button onClick="{{deskThis}}" style="white-space: nowrap; flex: none; height: calc(34px * {{navK}}); padding: 0 12px; border-radius: 17px; border: 1.5px solid {{TK.t6E2F43}}; background: #FFFFFF; color: {{TK.t6E2F43}}; font-size: calc(13px * {{fsK}}); font-weight: 700; display: inline-flex; align-items: center; gap: 4px">This week</button>
+<button onClick="{{deskThis}}" style="white-space: nowrap; flex: none; height: 30px; padding: 0 10px; border-radius: 15px; border: 1px solid #D8CDB6; background: transparent; color: {{TK.t6E2F43}}; font-size: calc(12px * {{fsK}}); font-weight: 700">This week</button>
 </sc-if>
 <button onClick="{{deskPrev}}" aria-label="Previous week" disabled="{{deskAtStart}}" style="width: calc(44px * {{navK}}); height: calc(44px * {{navK}}); flex: none; border-radius: 50%; border: 1.5px solid {{TK.t6E2F43}}; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; box-shadow: 0 1px 3px rgba(60,40,20,0.15); display: flex; align-items: center; justify-content: center; opacity: {{deskPrevOp}}">
 <svg aria-hidden="true" width="{{navIco}}" height="{{navIco}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
