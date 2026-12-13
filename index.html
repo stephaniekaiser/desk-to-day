@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 12, 6:58 PM';</script>
+<script>window.__plannerBuild = 'Dec 12, 7:02 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -5389,22 +5389,21 @@ class Component extends DCLogic {
     };
     try { window.addEventListener('resize', this.onResize); } catch (err) {}
     // iPad keyboard: shrink the planner to the space above the keyboard instead of letting Safari slide the whole page up.
-    this.onKb = () => {
+    this.onKbNow = () => {
       try {
         const vv = window.visualViewport; if (!vv) return;
         const a = document.activeElement;
         const editing = !!(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable) && !/^(checkbox|radio|range|button|submit|file|color|date|time)$/i.test(a.type || ''));
         const gap = window.innerHeight - vv.height;
         const kb = editing && gap > 120 ? Math.round(vv.height) : null;
-        if (kb !== (this.state.kbH || null)) this.setState({ kbH: kb });
-        if (kb) {
-          if (window.scrollY || vv.offsetTop) window.scrollTo(0, 0);
-          clearTimeout(this._kbT);
-          this._kbT = setTimeout(() => { try { const el = document.activeElement; if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' }); if (window.scrollY) window.scrollTo(0, 0); } catch (e) {} }, 60);
-        }
+        const cur = this.state.kbH || null;
+        if (kb !== cur && !(kb && cur && Math.abs(kb - cur) < 40)) this.setState({ kbH: kb });
+        if (kb && (window.scrollY || vv.offsetTop)) requestAnimationFrame(() => { try { window.scrollTo(0, 0); } catch (e) {} });
       } catch (err) {}
     };
-    try { if (window.visualViewport) { window.visualViewport.addEventListener('resize', this.onKb); window.visualViewport.addEventListener('scroll', this.onKb); } document.addEventListener('focusout', () => setTimeout(this.onKb, 50)); document.addEventListener('focusin', () => setTimeout(this.onKb, 350)); } catch (err) {}
+    // Wait for the keyboard to finish sliding before changing anything, so the page moves once instead of bouncing.
+    this.onKb = () => { clearTimeout(this._kbT); this._kbT = setTimeout(this.onKbNow, 180); };
+    try { if (window.visualViewport) { window.visualViewport.addEventListener('resize', this.onKb); window.visualViewport.addEventListener('scroll', this.onKb); } document.addEventListener('focusout', this.onKb); document.addEventListener('focusin', this.onKb); } catch (err) {}
     this.onOutsideTap = (e) => {
       try {
         const id = this.state.editing; if (!id) return;
