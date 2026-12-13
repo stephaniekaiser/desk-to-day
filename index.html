@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 12, 7:11 PM';</script>
+<script>window.__plannerBuild = 'Dec 12, 8:07 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -4948,6 +4948,28 @@ Salsa" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px
 </div>
 </div>
 </sc-if>
+<sc-if value="{{lenAskOn}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 400; background: rgba(20,30,28,0.35); display: flex; align-items: center; justify-content: center; padding: 16px">
+<div role="dialog" aria-modal="true" aria-labelledby="len-h" data-taskedit="1" style="width: min(360px, 100%); box-sizing: border-box; background: {{popBg}}; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 12px">
+<span id="len-h" style="font-family: {{TK.fHead}}; font-size: calc(22px * {{fsH}}); font-weight: 600; color: {{TK.t6E2F43}}">How long will it take?</span>
+<div style="display: flex; align-items: flex-end; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 3px"><label for="len-h-in" style="font-size: calc(12px * {{fsK}}); font-weight: 700; color: {{g6B}}">Hours</label><input id="len-h-in" type="text" inputmode="numeric" pattern="[0-9]*" value="{{lenAskH}}" onInput="{{lenAskOnH}}" onChange="{{lenAskOnH}}" style="width: 80px; height: 44px; box-sizing: border-box; border: 1.5px solid #D8CDB6; border-radius: 10px; padding: 0 10px; font-family: inherit; font-size: calc(18px * {{fsK}}); font-weight: 700; color: #2B2722; background: #FFFFFF"></div>
+<div style="display: flex; flex-direction: column; gap: 3px"><label for="len-m-in" style="font-size: calc(12px * {{fsK}}); font-weight: 700; color: {{g6B}}">Minutes</label><input id="len-m-in" type="text" inputmode="numeric" pattern="[0-9]*" value="{{lenAskM}}" onInput="{{lenAskOnM}}" onChange="{{lenAskOnM}}" style="width: 80px; height: 44px; box-sizing: border-box; border: 1.5px solid #D8CDB6; border-radius: 10px; padding: 0 10px; font-family: inherit; font-size: calc(18px * {{fsK}}); font-weight: 700; color: #2B2722; background: #FFFFFF"></div>
+<span style="padding-bottom: 11px; font-size: calc(15px * {{fsK}}); font-weight: 700; color: {{TK.t6E2F43}}">= {{lenAskTotal}}</span>
+</div>
+<sc-if value="{{lenAskBig}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 10px; background: #FBF4E6; color: #5A4A2E; font-size: calc(13px * {{fsK}}); line-height: 1.4">
+<span>That's more than a full day of work. It won't fit on one day's calendar.</span>
+<sc-if value="{{lenAskCanBreak}}" hint-placeholder-val="{{ false }}"><button onClick="{{lenAskBreak}}" style="align-self: flex-start; min-height: 36px; padding: 0 12px; border-radius: 18px; border: 1.5px solid {{TK.t6E2F43}}; background: #FFFFFF; color: {{TK.t6E2F43}}; font-size: calc(13px * {{fsK}}); font-weight: 700">Break it into pieces</button></sc-if>
+</div>
+</sc-if>
+<div style="display: flex; justify-content: flex-end; gap: 8px">
+<button onClick="{{lenAskCancel}}" style="min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1.5px solid #D8CDB6; background: #FFFFFF; color: #2B2722; font-size: calc(14px * {{fsK}}); font-weight: 700">Cancel</button>
+<button onClick="{{lenAskSave}}" style="min-height: 40px; padding: 0 16px; border-radius: 10px; border: 0; background: {{TK.t6E2F43}}; color: #FFFFFF; font-size: calc(14px * {{fsK}}); font-weight: 700">Save</button>
+</div>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{syncPausedOn}}" hint-placeholder-val="{{ false }}">
 <button onClick="{{syncResume}}" style="position: absolute; left: 16px; bottom: 14px; z-index: 58; min-height: 40px; display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 20px; border: 1.5px solid #C9A27A; background: #FFF6E8; color: #6B3510; font-size: calc(13px * {{fsK}}); font-weight: 700; box-shadow: 0 2px 8px rgba(0,0,0,0.18)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6v12M15 6v12"></path></svg>Sync paused · Choose a copy</button>
 </sc-if>
@@ -7765,6 +7787,14 @@ class Component extends DCLogic {
     Object.keys(map).forEach(k => { out[k] = map[k].filter(b => b.taskId !== taskId); });
     return out;
   }
+  // Length menus: a Custom… choice at the end opens a small hours + minutes box.
+  lenWithCustom(opts) { return opts.concat([{ v: 'custom', l: 'Custom…' }]); }
+  lenPick(e, cur, apply, tid) {
+    const v = e && e.target ? e.target.value : '';
+    if (v === 'custom') { try { e.target.value = String(cur || 0); } catch (er) {} this.askLen(cur, apply, tid); return; }
+    const n = parseInt(v, 10); if (n >= 0) apply(n);
+  }
+  askLen(cur, apply, tid) { cur = cur || 0; this._lenCb = apply; this.setState({ lenAsk: { h: String(Math.floor(cur / 60)), m: String(cur % 60), tid: tid || null } }); }
   fmtDur(m) {
     if (!m) return '';
     const h = Math.floor(m / 60), r = m % 60;
@@ -8768,8 +8798,8 @@ class Component extends DCLogic {
           })),
       flagText: dfl ? dfl.label : 'No flag', flagFillC: dfl ? dfl.bg : '#FFFFFF',
       lenLabel: this.fmtDur(dv.mins || 0) || '0m', lenVal: String(dv.mins || 0),
-      lenOpts: (() => { const o = []; [5, 10, 15, 20, 30, 45, 60, 75, 90, 105, 120, 150, 180, 210, 240, 300, 360, 420, 480].forEach(m => o.push(m)); const cur = dv.mins || 0; if (o.indexOf(cur) < 0) o.push(cur); return o.sort((a, b) => a - b).map(m => ({ v: String(m), l: this.fmtDur(m) || '0m' })); })(),
-      onLen: (e) => { const v = parseInt(e.target.value, 10); if (v >= 0) patchDraft({ mins: v }); },
+      lenOpts: this.lenWithCustom((() => { const o = []; [5, 10, 15, 20, 30, 45, 60, 75, 90, 105, 120, 150, 180, 210, 240, 300, 360, 420, 480].forEach(m => o.push(m)); const cur = dv.mins || 0; if (o.indexOf(cur) < 0) o.push(cur); return o.sort((a, b) => a - b).map(m => ({ v: String(m), l: this.fmtDur(m) || '0m' })); })()),
+      onLen: (e) => this.lenPick(e, dv.mins || 0, (v) => patchDraft({ mins: v }), t.id),
       flagColor: dfl ? dfl.fg : '#8A8174',
       flagFill: dfl ? dfl.bg : 'none',
       flagCycle: () => patchDraft({ flag: ({ null: 'important', important: 'urgent', urgent: null })[String(dv.flag || null)] }),
@@ -10554,8 +10584,8 @@ class Component extends DCLogic {
           return {
             title: t.title, where: whereOf(t), pri: t.pri,
             lenId: 'glen-' + t.id, lenVal: String(t.mins || 0),
-            lenOpts: [0, 15, 30, 45, 60, 90, 120, 180, 240, 300].concat([0, 15, 30, 45, 60, 90, 120, 180, 240, 300].indexOf(t.mins || 0) < 0 ? [t.mins] : []).sort((a, b) => a - b).map(m => ({ v: String(m), l: m ? this.fmtDur(m) : 'No time' })),
-            onLen: (e) => this.update(t.id, { mins: parseInt(e.target.value, 10) || 0 }),
+            lenOpts: this.lenWithCustom([0, 15, 30, 45, 60, 90, 120, 180, 240, 300].concat([0, 15, 30, 45, 60, 90, 120, 180, 240, 300].indexOf(t.mins || 0) < 0 ? [t.mins] : []).sort((a, b) => a - b).map(m => ({ v: String(m), l: m ? this.fmtDur(m) : 'No time' }))),
+            onLen: (e) => this.lenPick(e, t.mins || 0, (v) => this.update(t.id, { mins: v }), t.id),
             badgeBg: p2.bg, badgeFg: p2.fg, badgeBorder: p2.border,
             done: () => this.setTaskDone(t.id, true, 0),
             unlink: () => this.update(t.id, { goalId: null })
@@ -11742,7 +11772,7 @@ class Component extends DCLogic {
           addHasDay: isDayW, addDayName: isDayW ? (d === 0 ? 'today' : d === 1 ? 'tomorrow' : this.DAYS[this.dowFor(d)]) : '',
           addTime: af.time || '', addHasTime: !!af.time, addTimeLabel: af.time ? this.fmtTime((+af.time.split(':')[0]) * 60 + (+af.time.split(':')[1] || 0), false) : 'Add time',
           addTimeFg: af.time ? ink : '#6B6358', addTimeBd: af.time ? ink : '#E2D8C4', onAddTime: (e) => patchAdd({ time: e.target.value || '' }), addClearTime: () => patchAdd({ time: '' }),
-          addLenLabel: this.fmtDur(af.mins || 0) || '0m', addLenVal: String(af.mins || 0), addLenOpts: lens.map(m => ({ v: String(m), l: this.fmtDur(m) || '0m' })), onAddLen: (e) => patchAdd({ mins: parseInt(e.target.value, 10) || 0 }),
+          addLenLabel: this.fmtDur(af.mins || 0) || '0m', addLenVal: String(af.mins || 0), addLenOpts: this.lenWithCustom(lens.map(m => ({ v: String(m), l: this.fmtDur(m) || '0m' }))), onAddLen: (e) => this.lenPick(e, af.mins || 0, (v) => patchAdd({ mins: v })),
           addCatLabel: cs ? cs.name : 'No category', addCatFg: cs ? cs.color : '#6B6358',
           addFlagLabel: fi ? fi.label : 'No flag', addFlagBg: fi ? fi.bg : '#FFFFFF', addFlagFg: fi ? fi.fg : '#6B6358',
           addPriSeg: ['A', 'B', 'C'].map(k => { const o2 = (af.pri || 'B') === k; return { label: this.PRI[k].name.replace(' do', ''), checked: o2 ? 'true' : 'false', bg: o2 ? '#FFFFFF' : 'transparent', sh: o2 ? '0 1px 2px rgba(0,0,0,0.12)' : 'none', fg: o2 ? this.THEME.sec[k].ink : '#6B6358', set: () => patchAdd({ pri: k }) }; }),
@@ -13164,8 +13194,8 @@ class Component extends DCLogic {
           eySetCat: (e) => { const v = e.target.value; if (!v) return; this.everyApply(selTasks, 'set', { patch: { cat: v === 'none' ? null : v }, label: 'Category set to ' + (v === 'none' ? 'none' : this.CATS[v].name) }); },
           eySetFlag: (e) => { const v = e.target.value; if (!v) return; this.everyApply(selTasks, 'set', { patch: { flag: v === 'none' ? null : v }, label: v === 'none' ? 'Flag cleared' : 'Flagged ' + v }); },
           eySetPri: (e) => { const v = e.target.value; if (!v) return; this.everyApply(selTasks, 'set', { patch: { pri: v }, label: 'Set to ' + this.PRI[v].name }); },
-          eyLenOpts: [15, 30, 45, 60, 90, 120, 180, 240].map(m => ({ v: String(m), l: this.fmtDur(m) })),
-          eySetLen: (e) => { const v = parseInt(e.target.value, 10); if (!v) return; this.everyApply(selTasks, 'set', { patch: { mins: v }, label: 'Length set to ' + this.fmtDur(v) }); },
+          eyLenOpts: this.lenWithCustom([15, 30, 45, 60, 90, 120, 180, 240].map(m => ({ v: String(m), l: this.fmtDur(m) }))),
+          eySetLen: (e) => { const go = (v) => { if (!v) return; this.everyApply(selTasks, 'set', { patch: { mins: v }, label: 'Length set to ' + this.fmtDur(v) }); }; if (e.target.value === 'custom') { try { e.target.value = ''; } catch (er) {} this.askLen(60, go); return; } go(parseInt(e.target.value, 10)); },
           eyMoveOpts: [{ v: 'desk', l: 'My Desk' }, { v: 'week', l: 'This week' }, { v: 'd0', l: 'Today' }, { v: 'd1', l: 'Tomorrow' }].concat([1, 2, 3, 4, 5, 6, 7, 8].map(k => { const ws = this.weekStartOff(0) + 7 * k, dt = this.dateFor(ws); return { v: 'w' + ws, l: (k === 1 ? 'Next week' : 'Week of ' + this.MONTHS[dt.getMonth()].slice(0, 3) + ' ' + dt.getDate()) }; })),
           eyMove: (e) => { const v = e.target.value; if (!v) return; if (v === 'desk') { this.everyApply(selOpenTasks, 'desk'); return; }
             if (v === 'week') { this.everyApply(selOpenTasks, 'move', { to: { kind: 'week', ws: this.weekStartOff(0) }, label: 'Moved to this week' }); return; }
@@ -14168,6 +14198,15 @@ class Component extends DCLogic {
       ndIn: (e) => { const el = e && e.target; if (!el) return; this.setState({ numDraft: { id: el.id, v: el.value } }); },
       ndKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); try { e.target.blur(); } catch (er) {} } },
       selAll: (e) => { try { const el = e.target; setTimeout(() => { try { el.select(); } catch (er) {} }, 0); } catch (er) {} },
+      lenAskOn: !!s.lenAsk, lenAskH: s.lenAsk ? s.lenAsk.h : '', lenAskM: s.lenAsk ? s.lenAsk.m : '',
+      lenAskTotal: (() => { if (!s.lenAsk) return ''; const t = (parseInt(s.lenAsk.h, 10) || 0) * 60 + (parseInt(s.lenAsk.m, 10) || 0); return t ? this.fmtDur(t) : 'No time'; })(),
+      lenAskBig: !!(s.lenAsk && ((parseInt(s.lenAsk.h, 10) || 0) * 60 + (parseInt(s.lenAsk.m, 10) || 0)) > 480),
+      lenAskCanBreak: !!(s.lenAsk && s.lenAsk.tid && (s.tasks || []).some(x => x.id === s.lenAsk.tid && !x.done)),
+      lenAskOnH: (e) => { const v = String(e.target.value || '').replace(/[^0-9]/g, '').slice(0, 3); this.setState({ lenAsk: Object.assign({}, this.state.lenAsk, { h: v }) }); },
+      lenAskOnM: (e) => { const v = String(e.target.value || '').replace(/[^0-9]/g, '').slice(0, 2); this.setState({ lenAsk: Object.assign({}, this.state.lenAsk, { m: v }) }); },
+      lenAskCancel: () => { this._lenCb = null; this.setState({ lenAsk: null }); },
+      lenAskSave: () => { const a = this.state.lenAsk; if (!a) return; let h = parseInt(a.h, 10) || 0, m = parseInt(a.m, 10) || 0; h += Math.floor(m / 60); m = m % 60; const tot = h * 60 + m; const cb = this._lenCb; this._lenCb = null; this.setState({ lenAsk: null }); if (cb) cb(tot); },
+      lenAskBreak: () => { const a = this.state.lenAsk; if (!a) return; const tot = (parseInt(a.h, 10) || 0) * 60 + (parseInt(a.m, 10) || 0); const cb = this._lenCb; this._lenCb = null; this.setState({ lenAsk: null }); if (cb) cb(tot); setTimeout(() => { const tk = this.state.tasks.find(x => x.id === a.tid); if (!tk) return; if (this.state.editing === a.tid) this.setState({ editing: null }); setTimeout(() => this.openBreak(Object.assign({}, tk, { mins: tot || tk.mins })), 30); }, 30); },
       fsK: this.tK(), fsH: this.kSoft(0.6, 2), fsTab: this.kSoft(0.33, 1.25), fsCal: this.kSoft(0.33, 1.3), g6B: this.tK() > 1.2 ? '#4F4840' : '#6B6358', g7A: this.tK() > 1.2 ? '#5A5249' : '#7A7064', g9A: this.tK() > 1.2 ? '#766C5E' : '#9A8F7C', g8A: this.tK() > 1.2 ? '#665D52' : '#8A8174', tabTT: (s.vw || 1194) < 700 ? 'none' : 'uppercase', tabLS: (s.vw || 1194) < 700 ? '0.01em' : '0.08em', tabGap: (s.vw || 1194) < 700 ? 14 : 18,
       navK: Math.max(1, this.kSoft(0.33, 1.3)), navIco: Math.round(20 * Math.max(1, this.kSoft(0.33, 1.3))),
       navW: s.settings.tabIcons ? 52 : ((!!s.touch || (s.vw || 1194) < 900) ? 58 : 50) + Math.round((Math.min(1.3, 1 + (this.tK() - 1) * 0.67) - 1) * 22),
