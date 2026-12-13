@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 12, 5:06 PM';</script>
+<script>window.__plannerBuild = 'Dec 12, 5:16 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -63,7 +63,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 @media (prefers-reduced-motion: reduce){.scene-drop{display:none}.pile-pop{display:none}.scene-ly,.scene-ly span{animation:none!important}.scene-visit,.scene-visit-drop{display:none}}
 .rte:empty:before{content:attr(data-ph);color:#A39882}.rtebar{display:flex}.rte ul,.rte ol{margin:2px 0;padding-left:22px}.rte p{margin:0}.rte a{color:#6E2F43}.rte mark{background:#FCE9A6;color:inherit;border-radius:2px}</style>
 </helmet>
-<div style="width: 100%; height: 100vh; height: 100dvh; min-height: 560px; box-sizing: border-box; padding: {{rootPad}}; padding-top: calc({{rootPadTop}} + env(safe-area-inset-top, 0px)); padding-bottom: calc({{rootPadTop}} + env(safe-area-inset-bottom, 0px)); background: {{bdDesk}}; font-family: {{TK.fBody}}; color: #2B2722; display: flex; flex-direction: column; gap: 10px">
+<div style="zoom: {{rootZoom}}; width: 100%; height: calc(100vh / {{rootZoom}}); height: calc(100dvh / {{rootZoom}}); min-height: calc(560px / {{rootZoom}}); box-sizing: border-box; padding: {{rootPad}}; padding-top: calc({{rootPadTop}} + env(safe-area-inset-top, 0px)); padding-bottom: calc({{rootPadTop}} + env(safe-area-inset-bottom, 0px)); background: {{bdDesk}}; font-family: {{TK.fBody}}; color: #2B2722; display: flex; flex-direction: column; gap: 10px">
 <sc-if value="{{showPageToggle}}" hint-placeholder-val="{{ false }}">
 <div role="tablist" aria-label="Which page" style="flex: none; align-self: center; display: flex; gap: 4px; background: {{mBarBg}}; border: {{mBarBorder}}; border-radius: 14px; padding: 4px; box-shadow: {{mBarShadow}}; width: 100%; max-width: 520px; box-sizing: border-box">
 <button role="tab" aria-selected="{{mLeftSel}}" onClick="{{mShowLeft}}" onDragEnter="{{mDragLeft}}" onDragOver="{{mDragLeft}}" style="flex: 1; height: 44px; border: 0; border-radius: 10px; background: {{mLeftBg}}; color: {{mLeftFg}}; font-size: calc(15px * {{fsK}}); font-weight: 700">{{mLeftLabel}}</button>
@@ -4261,6 +4261,20 @@ Salsa" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px
 </sc-for>
 </div>
 </sc-if>
+<sc-if value="{{r.isSlider}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div role="group" aria-label="What gets bigger" style="align-self: flex-start; display: flex; gap: 2px; background: #EFE7D6; border-radius: 10px; padding: 3px"><sc-for list="{{r.modeOpts}}" as="o" hint-placeholder-count="2"><button onClick="{{o.set}}" aria-pressed="{{o.pressed}}" style="height: 32px; padding: 0 12px; border: 0; border-radius: 8px; background: {{o.bg}}; color: {{o.fg}}; font-size: calc(12.5px * {{fsK}}); font-weight: 700; box-shadow: {{o.shadow}}">{{o.label}}</button></sc-for></div>
+<div style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="font-size: 13px; font-weight: 700; color: #6B6358">A</span>
+<label for="size-slider" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Size</label>
+<input id="size-slider" type="range" min="80" max="200" step="10" value="{{r.sVal}}" onInput="{{r.onSlide}}" onChange="{{r.onSlideDone}}" style="flex: 1; min-width: 0; height: 32px; accent-color: {{TK.t6E2F43}}">
+<span aria-hidden="true" style="font-size: 22px; font-weight: 700; color: #6B6358">A</span>
+<span style="min-width: 48px; text-align: right; font-size: calc(14px * {{fsK}}); font-weight: 800; color: {{TK.t6E2F43}}">{{r.sPct}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 12px"><sc-for list="{{r.sizeSteps}}" as="z" hint-placeholder-count="6"><button onClick="{{z.set}}" aria-pressed="{{z.on}}" style="height: 24px; border: 0; background: transparent; padding: 0; font-size: calc(12px * {{fsK}}); font-weight: {{z.fw}}; color: {{z.fg}}">{{z.l}}</button></sc-for></div>
+<div style="border: 1px dashed #E2D8C4; border-radius: 10px; padding: 8px 12px; background: #FFFDF8; color: #2B2722; font-size: {{r.prevPx}}px; line-height: 1.4">Preview: Pay the electric bill · 30m</div>
+</div>
+</sc-if>
 <sc-if value="{{r.isStep}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; align-items: center; gap: 6px; flex: none">
 <button onClick="{{r.minus}}" aria-label="Less: {{r.label}}" style="width: 36px; height: 36px; border-radius: 18px; border: 1.5px solid #2B2722; background: #FFFFFF; font-size: calc(16px * {{fsK}}); font-weight: 700; color: #2B2722">−</button>
@@ -5358,7 +5372,7 @@ class Component extends DCLogic {
     this.onDayWake = () => { try { if (document.visibilityState !== 'hidden') this.checkNewDay(); } catch (err) {} };
     try { window.addEventListener('pageshow', this.onDayWake); window.addEventListener('focus', this.onDayWake); document.addEventListener('visibilitychange', this.onDayWake); } catch (err) {}
     this.onResize = () => {
-      const vw = window.innerWidth, vh = window.innerHeight;
+      const zf = this.uiZoom ? this.uiZoom() : 1; const vw = Math.round(window.innerWidth / zf), vh = Math.round(window.innerHeight / zf);
       let touch = false; try { touch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || (navigator.maxTouchPoints || 0) > 1; } catch (err) {}
       if (vw !== this.state.vw || vh !== this.state.vh || touch !== !!this.state.touch) this.setState({ vw: vw, vh: vh, touch: touch });
     };
@@ -5425,6 +5439,7 @@ class Component extends DCLogic {
       if (!old || refs.some((r, i) => r !== old[i])) { this.lastRefs = refs; if (old) this.scheduleSave(); }
     }
     if (this.ready) { try { this.stampChanged(); } catch (er) {} try { this.repSweep(); } catch (er) {} }
+    try { const z = this.uiZoom(); if (z !== this._lastZoom) { this._lastZoom = z; if (this.onResize) setTimeout(() => this.onResize(), 0); } } catch (er) {}
     setTimeout(() => this.rteSync(), 0);
     if (this.ready && (s.tasks || []).some(t => typeof t.added !== 'number')) {
       this.setState(st => ({ tasks: st.tasks.map(t => typeof t.added === 'number' ? t : Object.assign({}, t, { added: 0 })) }));
@@ -7016,6 +7031,9 @@ class Component extends DCLogic {
   // ---------- touch dragging ----------
   // iPad Safari does not run mouse-style drag and drop. Press and hold anything draggable,
   // then move your finger: this sends the same drag events the mouse version uses.
+  uiScale() { const st = this.state.settings || {}; if (typeof st.textScale === 'number') return Math.max(0.8, Math.min(2, st.textScale / 100)); return ({ xs: 0.8, small: 0.9, normal: 1, large: 1.15, xl: 1.3, xxl: 1.45 })[st.textSize] || 1; }
+  uiZoom() { const st = this.state.settings || {}; return st.scaleMode === 'text' ? 1 : this.uiScale(); }
+  tK() { const st = this.state.settings || {}; return st.scaleMode === 'text' ? this.uiScale() : 1; }
   installSwipe() {
     let doc; try { doc = document; } catch (e) { return; }
     if (!doc || !doc.addEventListener) return;
@@ -7259,7 +7277,7 @@ class Component extends DCLogic {
     if (!r.ok) throw new Error('GitHub said ' + r.status + '. Try again in a minute.');
     return r.status === 204 ? null : r.json();
   }
-  syncLocalKeep() { const st = this.state.settings || {}; const keep = {}; ['textSize', 'dense', 'defaultZoom', 'tabIcons'].forEach(k => { if (st[k] !== undefined) keep[k] = st[k]; }); return keep; }
+  syncLocalKeep() { const st = this.state.settings || {}; const keep = {}; ['textSize', 'dense', 'defaultZoom', 'tabIcons'].forEach(k => { if (st[k] !== undefined) keep[k] = st[k]; }); keep.textScale = Math.round(this.uiScale() * 100); keep.scaleMode = st.scaleMode || 'all'; if (keep.dense === undefined) keep.dense = false; if (keep.tabIcons === undefined) keep.tabIcons = false; return keep; }
   syncPayload() { const data = this.snapshot(); return { json: JSON.stringify({ app: 'adhd-planner', v: 1, savedAt: new Date().toISOString(), device: this.syncDevice(), data: data }), hash: this.syncHash(JSON.stringify(data)) }; }
   async syncReadGist(cfg) {
     const g = await this.gh('/gists/' + cfg.gistId, cfg.token);
@@ -7528,6 +7546,7 @@ class Component extends DCLogic {
   }
   setSetting(patch) {
     this.setState({ settings: Object.assign({}, this.state.settings, patch) });
+    if (patch && ('textScale' in patch || 'scaleMode' in patch)) setTimeout(() => { try { this.onResize(); } catch (e) {} }, 0);
   }
   ord(n) {
     const v = n % 100;
@@ -8470,7 +8489,7 @@ class Component extends DCLogic {
   bandMove(e) {
     const d = this.bandDrag;
     if (!d) return;
-    const dm = Math.round((e.clientY - d.y) / (this.kpm || 1) / 15) * 15;
+    const dm = Math.round((e.clientY - d.y) / this.uiZoom() / (this.kpm || 1) / 15) * 15;
     const c = this.state.commitments.find(x => x.id === d.cid);
     if (!c) return;
     const o = this.occ(Object.assign({}, c), d.own);
@@ -9559,7 +9578,7 @@ class Component extends DCLogic {
         align: tall && !missed ? 'flex-start' : 'center',
         mt: tall ? 6 : 0,
         pad: tall ? '8px 4px' : (roomy ? '0 4px' : '0 8px'),
-        fs: Math.round((roomy ? 14 : 12) * (({ xs: 0.8, small: 0.9, normal: 1, large: 1.15, xl: 1.3, xxl: 1.45 })[this.state.settings.textSize] || 1)),
+        fs: Math.round((roomy ? 14 : 12) * (this.tK())),
         justify: tall ? 'flex-start' : 'center',
         roomy: roomy,
         normal: !b.fixed && !missed, missed: missed, fixed: !!b.fixed,
@@ -9663,7 +9682,7 @@ class Component extends DCLogic {
       const half = m + 30;
       hours.push({
         top: top, labelTop: m === vs ? 0 : top - 8, label: this.fmtTime(m, false),
-        fs: Math.round((PH < 40 ? 11 : 12) * (({ xs: 0.8, small: 0.9, normal: 1, large: 1.15, xl: 1.3, xxl: 1.45 })[this.state.settings.textSize] || 1)),
+        fs: Math.round((PH < 40 ? 11 : 12) * (this.tK())),
         halfTop: Math.round(yOf(half)),
         showHalf: half < ve && PH >= 44 && !inSeg(half)
       });
@@ -11754,7 +11773,13 @@ class Component extends DCLogic {
     };
     const setSections = {
       look: [G('Reading and layout', [
-        seg('Text size', 'textSize', [['xs', 'Smallest'], ['small', 'Small'], ['normal', 'Normal'], ['large', 'Large'], ['xl', 'Larger'], ['xxl', 'Largest']], 'Smaller sizes suit a computer screen. Larger ones help on a small iPad.'),
+        (() => { const cur = Math.round(this.uiScale() * 100), mode = st.scaleMode === 'text' ? 'text' : 'all', dr = typeof s.sizeDraft === 'number' ? s.sizeDraft : cur;
+          const segB = (v, l) => { const on = mode === v; return { label: l, pressed: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#1F2A33' : '#6B6358', shadow: on ? '0 1px 3px rgba(0,0,0,0.15)' : 'none', set: () => this.setSetting({ scaleMode: v, textScale: cur }) }; };
+          return row({ label: 'Size', help: 'Everything makes the whole planner bigger together: text, buttons, icons and the calendar. Text only grows just the words. Each device keeps its own size.', isSlider: true,
+            modeOpts: [segB('all', 'Everything'), segB('text', 'Text only')], sVal: String(dr), sPct: dr + '%', prevPx: Math.round(15 * dr / 100),
+            onSlide: (e) => this.setState({ sizeDraft: parseInt(e.target.value, 10) || 100 }),
+            onSlideDone: (e) => { const v = parseInt(e.target.value, 10) || 100; this.setState({ sizeDraft: null }); this.setSetting({ textScale: v, scaleMode: mode }); },
+            sizeSteps: [[90, 'Small'], [100, 'Normal'], [120, 'Large'], [140, 'Larger'], [170, 'Huge'], [200, 'Max']].map(o => { const on = cur === o[0]; return { l: o[1], on: on ? 'true' : 'false', fg: on ? this.TK.t6E2F43 : '#7A7064', fw: on ? 800 : 600, set: () => this.setSetting({ textScale: o[0], scaleMode: mode }) }; }) }); })(),
         tog('Denser lists', 'dense', 'Tighter rows in every list, so more fits on a page. The calendar has its own zoom.'),
         tog('Fade tasks already on the calendar', 'fadeScheduled', 'On the day page, tasks with a time are softened so the ones still to place stand out.'),
         tog('Icon tabs', 'tabIcons', 'Try it: every tab the same size, with an icon and a short label. Switch back anytime.', true)
@@ -13949,7 +13974,7 @@ class Component extends DCLogic {
       resizeMove: (e) => {
         const r = this.resizing;
         if (!r) return;
-        const dm = Math.round((e.clientY - r.y) / this.kpm / 15) * 15;
+        const dm = Math.round((e.clientY - r.y) / this.uiZoom() / this.kpm / 15) * 15;
         const m = Math.max(15, Math.min(this.DL - r.start, r.mins + dm));
         if (!this.state.resizePrev || this.state.resizePrev.mins !== m) this.setState({ resizePrev: { id: r.id, mins: m } });
       },
@@ -14087,9 +14112,9 @@ class Component extends DCLogic {
       ndIn: (e) => { const el = e && e.target; if (!el) return; this.setState({ numDraft: { id: el.id, v: el.value } }); },
       ndKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); try { e.target.blur(); } catch (er) {} } },
       selAll: (e) => { try { const el = e.target; setTimeout(() => { try { el.select(); } catch (er) {} }, 0); } catch (er) {} },
-      fsK: ({ xs: 0.8, small: 0.9, normal: 1, large: 1.15, xl: 1.3, xxl: 1.45 })[s.settings.textSize] || 1,
-      navK: Math.max(1, ({ xs: 0.8, small: 0.9, normal: 1, large: 1.15, xl: 1.3, xxl: 1.45 })[s.settings.textSize] || 1), navIco: Math.round(20 * Math.max(1, ({ xs: 0.8, small: 0.9, normal: 1, large: 1.15, xl: 1.3, xxl: 1.45 })[s.settings.textSize] || 1)),
-      navW: s.settings.tabIcons ? 52 : ((!!s.touch || (s.vw || 1194) < 900) ? 58 : 50) + Math.round((Math.min(1.3, ({ small: 1, normal: 1, large: 1.1, xl: 1.2, xxl: 1.3 })[s.settings.textSize] || 1) - 1) * 22),
+      fsK: this.tK(), rootZoom: this.uiZoom(),
+      navK: Math.max(1, this.tK()), navIco: Math.round(20 * Math.max(1, this.tK())),
+      navW: s.settings.tabIcons ? 52 : ((!!s.touch || (s.vw || 1194) < 900) ? 58 : 50) + Math.round((Math.min(1.3, 1 + (this.tK() - 1) * 0.67) - 1) * 22),
       navTabs: [
         ['day', 'Day', '#E3DCCB', 84, () => this.setState({ view: 'day', showSetup: false, sel: null, cleanup: false })],
         ['week', 'Week', '#E8D9B5', 78, () => this.setState({ view: 'week', weekAnchor: s.view === 'day' ? s.day : (s.weekAnchor || 0), showSetup: false, sel: null, menuFor: null, missFor: null, evEdit: null, sheet: null, editing: null })],
@@ -14127,8 +14152,8 @@ class Component extends DCLogic {
             label: t[1], open: t[4], active: on, current: on ? 'page' : 'false',
             isIcon: false, isText: false, isPict: true, showDot: false, fw: 700,
             d: TAB_ICONS[t[0]], short: SHORT[t[0]],
-            showShort: !(s.settings.textSize === 'large' || s.settings.textSize === 'xl' || s.settings.textSize === 'xxl'),
-            isz: (s.settings.textSize === 'large' || s.settings.textSize === 'xl' || s.settings.textSize === 'xxl') ? 28 : 20,
+            showShort: !(this.tK() >= 1.15),
+            isz: this.tK() >= 1.15 ? 28 : 20,
             h: 58, w: on ? 58 : 50, ml: on ? -8 : 0, z: on ? 2 : 1, padL: on ? 4 : 0,
             bg: util ? (on ? tc[1] : '#FFFFFF') : (on ? tc[1] : tc[0]), fg: util ? (on ? '#FFFFFF' : tc[1]) : (on ? '#FFFFFF' : tc[1]), dot: this.THEME.tab.dot,
             fs: 12,
@@ -14141,7 +14166,7 @@ class Component extends DCLogic {
         const squeeze = natural > budget ? Math.max(0.6, budget / natural) : 1;
         const SHORT2 = { desk: 'Desk' };
         const big = !!s.touch || (s.vw || 1194) < 900;
-        const tk = Math.min(1.3, ({ small: 1, normal: 1, large: 1.1, xl: 1.2, xxl: 1.3 })[s.settings.textSize] || 1), grow = Math.round((tk - 1) * 22);
+        const tk = Math.min(1.3, 1 + (this.tK() - 1) * 0.67), grow = Math.round((tk - 1) * 22);
         return {
           isPict: false,
           label: squeeze < 1 && SHORT2[t[0]] ? SHORT2[t[0]] : t[1], open: t[4], active: on, current: on ? 'page' : 'false',
