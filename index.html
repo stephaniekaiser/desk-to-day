@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 12, 6:22 PM';</script>
+<script>window.__plannerBuild = 'Dec 12, 6:49 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -4948,16 +4948,26 @@ Salsa" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px
 </div>
 </div>
 </sc-if>
+<sc-if value="{{syncPausedOn}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{syncResume}}" style="position: absolute; left: 16px; bottom: 14px; z-index: 58; min-height: 40px; display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 20px; border: 1.5px solid #C9A27A; background: #FFF6E8; color: #6B3510; font-size: calc(13px * {{fsK}}); font-weight: 700; box-shadow: 0 2px 8px rgba(0,0,0,0.18)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6v12M15 6v12"></path></svg>Sync paused · Choose a copy</button>
+</sc-if>
 <sc-if value="{{syncAskOn}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 59; background: rgba(20,30,28,0.4); border-radius: 20px; display: flex; align-items: center; justify-content: center; padding: 16px">
 <div role="alertdialog" aria-modal="true" aria-labelledby="sync-h" style="width: min(460px, 100%); box-sizing: border-box; background: {{popBg}}; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
 <span id="sync-h" style="font-family: {{TK.fHead}}; font-size: calc(24px * {{fsH}}); font-weight: 600; color: {{TK.t6E2F43}}">{{syncAskTitle}}</span>
 <span style="font-size: calc(14px * {{fsK}}); color: #4A443B; line-height: 1.45">{{syncAskText}}</span>
 <div style="display: flex; flex-direction: column; gap: 8px">
-<button onClick="{{syncUseRemote}}" style="min-height: 44px; padding: 6px 14px; border: 0; border-radius: 10px; background: {{TK.t6E2F43}}; color: #FFFFFF; text-align: left; display: flex; flex-direction: column; gap: 1px"><span style="font-size: calc(14px * {{fsK}}); font-weight: 700">Use the one on GitHub</span><span style="font-size: calc(12px * {{fsK}}); opacity: 0.85">{{syncAskRemoteLine}}</span></button>
-<button onClick="{{syncKeepLocal}}" style="min-height: 44px; padding: 6px 14px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 10px; background: #FFFFFF; color: {{TK.t6E2F43}}; text-align: left; display: flex; flex-direction: column; gap: 1px"><span style="font-size: calc(14px * {{fsK}}); font-weight: 700">Keep this {{syncDeviceName}}'s planner</span><span style="font-size: calc(12px * {{fsK}}); color: {{g7A}}">It replaces the copy on GitHub, and your other devices pick it up.</span></button>
+<button onClick="{{syncUseRemote}}" style="min-height: 44px; padding: 6px 14px; border: 0; border-radius: 10px; background: {{TK.t6E2F43}}; color: #FFFFFF; text-align: left; display: flex; flex-direction: column; gap: 1px"><span style="font-size: calc(14px * {{fsK}}); font-weight: 700">Use the one on GitHub</span><sc-if value="{{syncNewerRemote}}" hint-placeholder-val="{{ false }}"><span style="align-self: flex-start; margin-top: 3px; font-size: calc(11px * {{fsH}}); font-weight: 800; letter-spacing: 0.04em; padding: 1px 7px; border-radius: 8px; background: #FFFFFF; color: {{TK.t6E2F43}}">Newer</span></sc-if><span style="font-size: calc(12px * {{fsK}}); opacity: 0.85">{{syncAskRemoteLine}}</span></button>
+<button onClick="{{syncKeepLocal}}" style="min-height: 44px; padding: 6px 14px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 10px; background: #FFFFFF; color: {{TK.t6E2F43}}; text-align: left; display: flex; flex-direction: column; gap: 1px"><span style="font-size: calc(14px * {{fsK}}); font-weight: 700">Keep this {{syncDeviceName}}'s planner</span><sc-if value="{{syncNewerLocal}}" hint-placeholder-val="{{ false }}"><span style="align-self: flex-start; margin-top: 3px; font-size: calc(11px * {{fsH}}); font-weight: 800; letter-spacing: 0.04em; padding: 1px 7px; border-radius: 8px; background: {{TK.t6E2F43}}; color: #FFFFFF">Newer</span></sc-if><span style="font-size: calc(12px * {{fsK}}); color: {{g7A}}">{{syncAskLocalLine}}</span></button>
 </div>
-<span style="font-size: calc(12px * {{fsK}}); color: {{g7A}}">Not sure? Download a backup first in Settings → Your data.</span>
+<div style="display: flex; flex-direction: column; gap: 6px; padding-top: 4px; border-top: 1px solid #E8DFCC">
+<span style="font-size: calc(12.5px * {{fsK}}); color: {{g6B}}">Not sure? Save a backup of either copy first. This stays open.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button onClick="{{syncBackLocal}}" style="min-height: 40px; padding: 4px 12px; border-radius: 10px; border: 1.5px solid #D8CDB6; background: #FFFFFF; color: #2B2722; font-size: calc(13px * {{fsK}}); font-weight: 700">Back up this {{syncDeviceName}}'s copy</button>
+<button onClick="{{syncBackRemote}}" style="min-height: 40px; padding: 4px 12px; border-radius: 10px; border: 1.5px solid #D8CDB6; background: #FFFFFF; color: #2B2722; font-size: calc(13px * {{fsK}}); font-weight: 700">Back up GitHub's copy</button>
+</div>
+<button onClick="{{syncLater}}" style="align-self: flex-start; min-height: 40px; padding: 0 4px; border: 0; background: transparent; color: {{TK.t6E2F43}}; font-size: calc(13px * {{fsK}}); font-weight: 700; text-decoration: underline">Decide later (pauses syncing)</button>
+</div>
 </div>
 </div>
 </sc-if>
@@ -7295,7 +7305,7 @@ class Component extends DCLogic {
     const patch = this.applyStored(remote.data);
     patch.settings = Object.assign({}, patch.settings, keep);
     this.setState(patch);
-    setTimeout(() => { const c = this.syncCfg(); c.lastSyncAt = remote.savedAt; c.lastHash = this.syncHash(JSON.stringify(this.snapshot())); c.dirty = false; c.err = ''; c.from = remote.device || ''; this.syncSaveCfg(c); }, 0);
+    setTimeout(() => { const c = this.syncCfg(); c.lastSyncAt = remote.savedAt; c.lastHash = this.syncHash(JSON.stringify(this.snapshot())); c.dirty = false; c.paused = false; c.err = ''; c.from = remote.device || ''; this.syncSaveCfg(c); }, 0);
   }
   async syncConnect(token) {
     token = String(token || '').trim();
@@ -7336,6 +7346,7 @@ class Component extends DCLogic {
   async syncPull(manual) {
     const cfg = this.syncCfg();
     if (!cfg.token || !cfg.gistId) return 'off';
+    if (cfg.paused && !manual) return 'paused';
     if (this.syncBusy) return 'busy';
     this.syncBusy = true;
     try {
@@ -7354,6 +7365,7 @@ class Component extends DCLogic {
   async syncPush(skipCheck) {
     const cfg = this.syncCfg();
     if (!cfg.token || !cfg.gistId) return 'off';
+    if (cfg.paused) return 'paused';
     try {
       if (!skipCheck) {
         const remote = await this.syncReadGist(cfg);
@@ -7373,7 +7385,8 @@ class Component extends DCLogic {
     if (!cfg.token || !cfg.gistId || this.state.syncAsk) return;
     let h; try { h = this.syncHash(JSON.stringify(this.snapshot())); } catch (e) { return; }
     if (h === cfg.lastHash) return;
-    if (!cfg.dirty) { cfg.dirty = true; try { window.localStorage.setItem('planner.sync', JSON.stringify(cfg)); } catch (e) {} }
+    cfg.dirty = true; cfg.localAt = new Date().toISOString(); try { window.localStorage.setItem('planner.sync', JSON.stringify(cfg)); } catch (e) {}
+    if (cfg.paused) return;
     clearTimeout(this.syncT);
     this.syncT = setTimeout(() => this.syncPush(false), 4000);
   }
@@ -7437,6 +7450,12 @@ class Component extends DCLogic {
     add(n(d.journal), 'journal entry', 'journal entries');
     add(n(d.meals), 'meal', 'meals');
     return parts.length ? parts.join(' · ') : 'Nothing in it yet';
+  }
+  syncSum(d) { const ts = (d && Array.isArray(d.tasks)) ? d.tasks : []; const dn = ts.filter(t => t && t.done).length; return ts.length + (ts.length === 1 ? ' task' : ' tasks') + ', ' + dn + ' done'; }
+  backupOf(data, who) {
+    const d = new Date();
+    const stamp = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    this.offerFile('Backup: ' + who, 'planner-backup-' + stamp + '-' + who.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.json', JSON.stringify({ app: 'adhd-planner', v: 1, savedOn: stamp, data: data }), 'application/json');
   }
   downloadBackup() {
     const d = new Date();
@@ -12986,7 +13005,7 @@ class Component extends DCLogic {
         const dev = this.syncDevice();
         return {
           syncIsGh: s.storeMode !== 'db' && typeof window !== 'undefined' && !!window.__plannerBuild, syncOn: on, syncOff: !on,
-          syncLine: on ? (cfg.err ? 'Not synced: ' + cfg.err : (cfg.dirty ? 'Changes waiting to sync…' : (cfg.lastSyncAt || cfg.checkedAt ? 'Synced ' + ago([cfg.lastSyncAt, cfg.checkedAt].filter(Boolean).sort().pop()) : 'Connected'))) + (cfg.login ? ' · GitHub: ' + cfg.login : '') : 'Keep this planner the same on your iPad and your computer.',
+          syncLine: on ? (cfg.paused ? 'Sync paused until you choose a copy. Tap Sync now to choose.' : cfg.err ? 'Not synced: ' + cfg.err : (cfg.dirty ? 'Changes waiting to sync…' : (cfg.lastSyncAt || cfg.checkedAt ? 'Synced ' + ago([cfg.lastSyncAt, cfg.checkedAt].filter(Boolean).sort().pop()) : 'Connected'))) + (cfg.login ? ' · GitHub: ' + cfg.login : '') : 'Keep this planner the same on your iPad and your computer.',
           syncLineColor: on && cfg.err ? '#9A4A3A' : '#7A7064',
           syncSetupOpen: !on && !!ui.open, syncSetupClosed: !ui.open,
           syncOpen: () => this.setState({ syncUi: { open: true, show: true } }), syncCloseSetup: () => this.setState({ syncUi: null }),
@@ -13005,7 +13024,7 @@ class Component extends DCLogic {
             if (this.state.syncRunning) return;
             this.setState({ syncRunning: true });
             let r = 'error';
-            try { const c = this.syncCfg(); r = c.dirty ? await this.syncPush(false) : await this.syncPull(true); } catch (e) { r = 'error'; }
+            try { const c = this.syncCfg(); if (c.paused) { c.paused = false; this.syncSaveCfg(c); } r = c.dirty ? await this.syncPush(false) : await this.syncPull(true); } catch (e) { r = 'error'; }
             this.setState({ syncRunning: false });
             const c2 = this.syncCfg();
             const tm = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
@@ -13022,9 +13041,17 @@ class Component extends DCLogic {
           syncAskOn: !!ask, syncDeviceName: dev,
           syncAskTitle: ask && ask.kind === 'connect' ? 'You already have a synced planner' : 'Your planner changed in two places',
           syncAskText: ask && ask.kind === 'connect' ? 'GitHub already has a planner from ' + (ask.remote.device ? 'your ' + ask.remote.device : 'another device') + '. Which one do you want to keep?' : 'This ' + dev + ' has changes that are not on GitHub yet, and ' + (ask && ask.remote.device ? 'your ' + ask.remote.device : 'another device') + ' saved newer changes too. Which one do you want to keep?',
-          syncAskRemoteLine: 'Saved ' + rWhen + (ask && ask.remote.device ? ' on your ' + ask.remote.device : '') + '. Replaces what is on this ' + dev + '.',
+          syncAskRemoteLine: 'Saved ' + rWhen + (ask && ask.remote.device ? ' on your ' + ask.remote.device : '') + ' · ' + (ask ? this.syncSum(ask.remote.data) : '') + '. Replaces what is on this ' + dev + '.',
+          syncAskLocalLine: (() => { if (!ask) return ''; const c = this.syncCfg(); const la = ask.kind === 'connect' ? null : c.localAt; const when = la ? 'Last changed ' + new Date(la).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'Has changes not on GitHub yet'; return when + ' · ' + this.syncSum(this.snapshot()) + '. Replaces the copy on GitHub.'; })(),
+          syncNewerRemote: (() => { if (!ask) return false; const la = this.syncCfg().localAt; return !!(ask.remote.savedAt && (!la || ask.remote.savedAt > la)); })(),
+          syncNewerLocal: (() => { if (!ask || ask.kind === 'connect') return false; const la = this.syncCfg().localAt; return !!(la && ask.remote.savedAt && la > ask.remote.savedAt); })(),
+          syncBackLocal: () => this.backupOf(this.snapshot(), 'This ' + dev),
+          syncBackRemote: () => { const a = this.state.syncAsk; if (a) this.backupOf(a.remote.data, 'GitHub copy'); },
+          syncLater: () => { const c = this.syncCfg(); c.paused = true; this.syncSaveCfg(c); clearTimeout(this.syncT); this.setState({ syncAsk: null }); },
+          syncPausedOn: !ask && !!this.syncCfg().paused,
+          syncResume: async () => { const c = this.syncCfg(); c.paused = false; this.syncSaveCfg(c); const r = await this.syncPull(true); if (r !== 'conflict' && r !== 'applied') { const c2 = this.syncCfg(); if (c2.dirty) this.syncPush(false); } },
           syncUseRemote: () => { const a = this.state.syncAsk; if (!a) return; this.setState({ syncAsk: null }); this.syncApplyRemote(a.remote); this.setToast('Using the planner from GitHub.'); },
-          syncKeepLocal: () => { const a = this.state.syncAsk; if (!a) return; const c = this.syncCfg(); c.lastSyncAt = a.remote.savedAt; c.dirty = true; this.syncSaveCfg(c); this.setState({ syncAsk: null }); setTimeout(() => this.syncPush(true), 0); this.setToast('Keeping this ' + dev + '\'s planner. Uploading it now.'); }
+          syncKeepLocal: () => { const a = this.state.syncAsk; if (!a) return; const c = this.syncCfg(); c.lastSyncAt = a.remote.savedAt; c.dirty = true; c.paused = false; this.syncSaveCfg(c); this.setState({ syncAsk: null }); setTimeout(() => this.syncPush(true), 0); this.setToast('Keeping this ' + dev + '\'s planner. Uploading it now.'); }
         };
       })(),
       dataStatus: s.storeMode === 'db' ? 'Everything you add is saved to your account as you go, so it is there on your iPad and your computer.' : 'Everything you add is saved on this device as you go.',
