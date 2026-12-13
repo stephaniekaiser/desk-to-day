@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 12, 7:07 PM';</script>
+<script>window.__plannerBuild = 'Dec 12, 7:11 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -7867,6 +7867,10 @@ class Component extends DCLogic {
   clAdd(tid, text) {
     const lines = String(text || '').split(/\r?\n/).map(x => x.replace(/^\s*(?:[-*•]|\d+[.)]|\[[ xX]?\])\s*/, '').trim()).filter(Boolean);
     if (!lines.length) return;
+    // The same text can arrive twice from one action (Enter then blur, or blur then the Add button): add it once.
+    const sig = tid + '|' + lines.join('\n'), now = Date.now();
+    if (this._clLast && this._clLast.sig === sig && now - this._clLast.t < 1500) return;
+    this._clLast = { sig: sig, t: now };
     let n = this.state.nextId;
     const items = lines.map(x => ({ id: 'ck' + (n++), text: x, done: false, mins: 0 }));
     this.setState({ tasks: this.state.tasks.map(x => x.id === tid ? Object.assign({}, x, { checklist: (x.checklist || []).concat(items) }) : x), nextId: n, clDraft: '', clAsk: null });
@@ -8972,9 +8976,9 @@ class Component extends DCLogic {
         };
       }),
       clAddId: 'cka-' + t.id, clDraft: s.clDraftFor === t.id ? (s.clDraft || '') : '',
-      clOnDraft: (e) => { const v = e.target.value; if (/\n/.test(v)) { this.clAdd(t.id, v); this.setState({ clDraftFor: t.id }); return; } this.setState({ clDraft: v, clDraftFor: t.id }); },
-      clBlur: (e) => { const v = String((e && e.target && e.target.value) || '').trim(); if (!v) return; this.clAdd(t.id, v); this.setState({ clDraftFor: t.id, clDraft: '' }); },
-      clKey: (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); const v = (e.target && e.target.value) || (this.state.clDraftFor === t.id ? this.state.clDraft : ''); this.clAdd(t.id, v); this.setState({ clDraftFor: t.id, clDraft: '' }); } },
+      clOnDraft: (e) => { const v = e.target.value; if (/\n/.test(v)) { this.clAdd(t.id, v); try { e.target.value = ''; } catch (er) {} this.setState({ clDraftFor: t.id }); return; } this.setState({ clDraft: v, clDraftFor: t.id }); },
+      clBlur: (e) => { const v = String((e && e.target && e.target.value) || '').trim(); if (!v) return; this.clAdd(t.id, v); try { e.target.value = ''; } catch (er) {} this.setState({ clDraftFor: t.id, clDraft: '' }); },
+      clKey: (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); const v = (e.target && e.target.value) || (this.state.clDraftFor === t.id ? this.state.clDraft : ''); this.clAdd(t.id, v); try { e.target.value = ''; } catch (er) {} this.setState({ clDraftFor: t.id, clDraft: '' }); } },
       clAddBtn: () => { this.clAdd(t.id, this.state.clDraftFor === t.id ? this.state.clDraft : ''); },
       clAsk: s.clAsk === t.id,
       clAskYes: () => { this.setState({ clAsk: null }); this.setTaskDone(t.id, true, s.view === 'day' ? s.day : 0, true); },
