@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 12, 4:08 PM';</script>
+<script>window.__plannerBuild = 'Dec 12, 4:27 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -474,7 +474,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <span style="overflow: hidden; text-overflow: ellipsis">{{t.schedText}}</span>
 </span>
 </sc-if>
-<sc-if value="{{t.hasNote}}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Has a note" title="{{t.noteTip}}" onClick="{{t.openEdit}}" style="flex: none; color: #9A8F7C; display: flex; align-self: stretch; align-items: center; cursor: pointer"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M8.5 13h7M8.5 17h5"></path></svg></span></sc-if>
+<sc-if value="{{t.isRep}}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Repeats" title="{{t.repTip}}" style="flex: none; color: #9A8F7C; display: flex"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M17 2l3 3-3 3"></path><path d="M4 11V9a4 4 0 0 1 4-4h12"></path><path d="M7 22l-3-3 3-3"></path><path d="M20 13v2a4 4 0 0 1-4 4H4"></path></svg></span></sc-if><sc-if value="{{t.hasNote}}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Has a note" title="{{t.noteTip}}" onClick="{{t.openEdit}}" style="flex: none; color: #9A8F7C; display: flex; align-self: stretch; align-items: center; cursor: pointer"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M8.5 13h7M8.5 17h5"></path></svg></span></sc-if>
 <sc-if value="{{t.hasCl}}" hint-placeholder-val="{{ false }}"><button onClick="{{t.clToggleOpen}}" aria-expanded="{{t.clOpenA}}" aria-label="Checklist, {{t.clCount}} done" style="height: 24px; flex: none; padding: 0 7px; border: 0; border-radius: 12px; background: {{t.clChipBg}}; color: {{t.clChipFg}}; font-size: calc(11.5px * {{fsK}}); font-weight: 700; display: flex; align-items: center; gap: 4px"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6h9M11 12h9M11 18h9"></path></svg>{{t.clCount}}</button></sc-if>
 <button onClick="{{t.openEdit}}" tabindex="-1" aria-hidden="true" style="flex: none; min-width: 36px; align-self: stretch; border: 0; background: transparent; padding: 0 4px; text-align: right; font-size: calc(12px * {{fsK}}); font-weight: 700; color: #6B6358">{{t.dur}}</button>
 <sc-if value="{{t.isBig}}" hint-placeholder-val="{{ false }}">
@@ -570,8 +570,11 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <span aria-hidden="true" style="width: 1px; height: 18px; background: #E2D8C4; margin: 0 2px"></span>
 <span style="position: relative; display: inline-flex; align-items: center; height: 26px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; border: 1px solid #E2D8C4; border-radius: 13px; font-size: calc(12px * {{fsK}}); font-weight: 600; white-space: nowrap; background: {{t.timeBg}}; color: {{t.timeFg}}; border-color: {{t.timeBd}}"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg><span>{{t.timeLabel}}</span><label for="{{t.whenTimeId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Time on the calendar</label><input id="{{t.whenTimeId}}" type="time" step="900" value="{{t.whenTime}}" onChange="{{t.onWhenTime}}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; margin: 0; cursor: pointer"></span>
 <sc-if value="{{t.hasTime}}" hint-placeholder-val="{{ false }}"><button onClick="{{t.clearTime}}" aria-label="Take it off the calendar" title="Take it off the calendar" style="width: 22px; height: 22px; flex: none; border: 0; border-radius: 11px; background: #EFE7D6; color: #6B6358; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-if>
+<span style="position: relative; display: inline-flex; align-items: center; height: 26px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; border: 1px solid #E2D8C4; border-radius: 13px; font-size: calc(12px * {{fsK}}); font-weight: 600; white-space: nowrap; background: {{t.repBg}}; color: {{t.repFg}}; border-color: {{t.repBd}}"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M17 2l3 3-3 3"></path><path d="M4 11V9a4 4 0 0 1 4-4h12"></path><path d="M7 22l-3-3 3-3"></path><path d="M20 13v2a4 4 0 0 1-4 4H4"></path></svg><span>{{t.repLabel}}</span><label for="{{t.repId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Repeat</label><select id="{{t.repId}}" value="{{t.repVal}}" onChange="{{t.onRep}}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; margin: 0; cursor: pointer; font-size: 16px"><sc-for list="{{t.repOpts}}" as="ro" hint-placeholder-count="9"><option value="{{ro.v}}">{{ro.l}}</option></sc-for></select></span>
 <sc-if value="{{t.isDoneEd}}" hint-placeholder-val="{{ false }}"><div style="display: inline-flex; align-items: center; gap: 6px; min-width: 0"><label for="{{t.doneOnId}}" style="font-size: calc(11.5px * {{fsK}}); color: #9A8F7C">Done on</label><input id="{{t.doneOnId}}" type="date" required max="{{t.doneOnMax}}" value="{{t.doneOnISO}}" onChange="{{t.onDoneOn}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13.5px * {{fsK}}); font-weight: 600; color: #2B2722; min-width: 0"></div></sc-if>
 </div>
+<sc-if value="{{t.repIsDays}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Repeat on these days" style="display: flex; gap: 4px; flex-wrap: wrap; padding: 4px 0 6px 60px"><sc-for list="{{t.repDayBtns}}" as="rd" hint-placeholder-count="7"><button aria-pressed="{{rd.on}}" onClick="{{rd.set}}" style="width: 32px; height: 26px; border: 1px solid {{rd.bd}}; border-radius: 13px; background: {{rd.bg}}; color: {{rd.fg}}; padding: 0; font-size: calc(11.5px * {{fsK}}); font-weight: 700">{{rd.l}}</button></sc-for></div></sc-if>
+<sc-if value="{{t.repIsAfter}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 6px; padding: 4px 0 6px 60px; font-size: calc(12.5px * {{fsK}}); color: #4A443B">Next one comes<label for="{{t.repEvId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Days after finishing</label><select id="{{t.repEvId}}" value="{{t.repEvery}}" onChange="{{t.onRepEvery}}" style="height: 26px; border: 1px solid #E2D8C4; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: calc(12.5px * {{fsK}}); font-weight: 700; padding: 0 4px"><sc-for list="{{t.repEveryOpts}}" as="re" hint-placeholder-count="10"><option value="{{re.v}}">{{re.l}}</option></sc-for></select>after I finish it</div></sc-if>
 <sc-if value="{{t.hasWhenNotes}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 4px 0 2px 60px"><sc-if value="{{t.hasWeekNote}}" hint-placeholder-val="{{ false }}"><span style="font-size: calc(12px * {{fsK}}); color: #6B6358">{{t.whenWeekNote}}</span></sc-if><sc-if value="{{t.hasFarNote}}" hint-placeholder-val="{{ false }}"><span role="status" style="display: inline-flex; align-items: center; gap: 6px; font-size: calc(12px * {{fsK}}); font-weight: 700; color: {{TK.t6E2F43}}">{{t.farNote}}<button onClick="{{t.farUndo}}" style="height: 24px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 6px; background: #FFFFFF; padding: 0 8px; color: {{TK.t6E2F43}}; font-size: calc(12px * {{fsK}}); font-weight: 700">Undo</button></span></sc-if></div></sc-if>
 <div role="group" aria-label="What" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 36px; padding: 3px 0; border-bottom: 1px solid #F1EBDD">
 <span style="width: 54px; flex: none; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722">What</span>
@@ -1181,7 +1184,9 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <sc-for list="{{addWhenChips}}" as="wc" hint-placeholder-count="4"><button onClick="{{wc.set}}" aria-pressed="{{wc.on}}" style="height: 26px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; border: 1px solid #E2D8C4; border-radius: 13px; font-size: calc(12px * {{fsK}}); font-weight: 600; white-space: nowrap; background: {{wc.bg}}; color: {{wc.fg}}; border-color: {{wc.bd}}">{{wc.label}}</button></sc-for>
 <span style="position: relative; display: inline-flex; align-items: center; height: 26px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; border: 1px solid #E2D8C4; border-radius: 13px; font-size: calc(12px * {{fsK}}); font-weight: 600; white-space: nowrap; background: {{addPickBg}}; color: {{addPickFg}}; border-color: {{addPickBd}}"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg><span>{{addPickLabel}}</span><label for="add-day" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Pick a day</label><input id="add-day" type="date" data-clear="1" value="{{addDayISO}}" onChange="{{onAddDay}}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; margin: 0; cursor: pointer; font-size: 16px"></span>
 <sc-if value="{{addHasDay}}" hint-placeholder-val="{{ false }}"><span style="position: relative; display: inline-flex; align-items: center; height: 26px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; border: 1px solid #E2D8C4; border-radius: 13px; font-size: calc(12px * {{fsK}}); font-weight: 600; white-space: nowrap; background: #FFFFFF; color: {{addTimeFg}}; border-color: {{addTimeBd}}"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg><span>{{addTimeLabel}}</span><label for="add-time" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Time on the calendar</label><input id="add-time" type="time" step="900" value="{{addTime}}" onChange="{{onAddTime}}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; margin: 0; cursor: pointer; font-size: 16px"></span><sc-if value="{{addHasTime}}" hint-placeholder-val="{{ false }}"><button onClick="{{addClearTime}}" aria-label="No time" title="No time" style="width: 22px; height: 22px; flex: none; border: 0; border-radius: 11px; background: #EFE7D6; color: #6B6358; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-if></sc-if>
-</div>
+<span style="position: relative; display: inline-flex; align-items: center; height: 26px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; border: 1px solid #E2D8C4; border-radius: 13px; font-size: calc(12px * {{fsK}}); font-weight: 600; white-space: nowrap; background: {{addrepBg}}; color: {{addrepFg}}; border-color: {{addrepBd}}"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M17 2l3 3-3 3"></path><path d="M4 11V9a4 4 0 0 1 4-4h12"></path><path d="M7 22l-3-3 3-3"></path><path d="M20 13v2a4 4 0 0 1-4 4H4"></path></svg><span>{{addrepLabel}}</span><label for="add-rep" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Repeat</label><select id="add-rep" value="{{addrepVal}}" onChange="{{addonRep}}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; margin: 0; cursor: pointer; font-size: 16px"><sc-for list="{{addrepOpts}}" as="ro" hint-placeholder-count="9"><option value="{{ro.v}}">{{ro.l}}</option></sc-for></select></span></div>
+<sc-if value="{{addrepIsDays}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Repeat on these days" style="display: flex; gap: 4px; flex-wrap: wrap; padding: 4px 0 6px 60px"><sc-for list="{{addrepDayBtns}}" as="rd" hint-placeholder-count="7"><button aria-pressed="{{rd.on}}" onClick="{{rd.set}}" style="width: 32px; height: 26px; border: 1px solid {{rd.bd}}; border-radius: 13px; background: {{rd.bg}}; color: {{rd.fg}}; padding: 0; font-size: calc(11.5px * {{fsK}}); font-weight: 700">{{rd.l}}</button></sc-for></div></sc-if>
+<sc-if value="{{addrepIsAfter}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 6px; padding: 4px 0 6px 60px; font-size: calc(12.5px * {{fsK}}); color: #4A443B">Next one comes<label for="{{addrepEvId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Days after finishing</label><select id="{{addrepEvId}}" value="{{addrepEvery}}" onChange="{{addonRepEvery}}" style="height: 26px; border: 1px solid #E2D8C4; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: calc(12.5px * {{fsK}}); font-weight: 700; padding: 0 4px"><sc-for list="{{addrepEveryOpts}}" as="re" hint-placeholder-count="10"><option value="{{re.v}}">{{re.l}}</option></sc-for></select>after I finish it</div></sc-if>
 </sc-if>
 <sc-if value="{{addHasDay}}" hint-placeholder-val="{{ true }}">
 <div role="group" aria-label="List" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 36px; padding: 3px 0; border-bottom: 1px solid #F1EBDD">
@@ -3992,8 +3997,11 @@ Salsa" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px
 <span aria-hidden="true" style="width: 1px; height: 18px; background: #E2D8C4; margin: 0 2px"></span>
 <span style="position: relative; display: inline-flex; align-items: center; height: 26px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; border: 1px solid #E2D8C4; border-radius: 13px; font-size: calc(12px * {{fsK}}); font-weight: 600; white-space: nowrap; background: {{t.timeBg}}; color: {{t.timeFg}}; border-color: {{t.timeBd}}"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg><span>{{t.timeLabel}}</span><label for="{{t.whenTimeId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Time on the calendar</label><input id="{{t.whenTimeId}}" type="time" step="900" value="{{t.whenTime}}" onChange="{{t.onWhenTime}}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; margin: 0; cursor: pointer"></span>
 <sc-if value="{{t.hasTime}}" hint-placeholder-val="{{ false }}"><button onClick="{{t.clearTime}}" aria-label="Take it off the calendar" title="Take it off the calendar" style="width: 22px; height: 22px; flex: none; border: 0; border-radius: 11px; background: #EFE7D6; color: #6B6358; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-if>
+<span style="position: relative; display: inline-flex; align-items: center; height: 26px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; border: 1px solid #E2D8C4; border-radius: 13px; font-size: calc(12px * {{fsK}}); font-weight: 600; white-space: nowrap; background: {{t.repBg}}; color: {{t.repFg}}; border-color: {{t.repBd}}"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M17 2l3 3-3 3"></path><path d="M4 11V9a4 4 0 0 1 4-4h12"></path><path d="M7 22l-3-3 3-3"></path><path d="M20 13v2a4 4 0 0 1-4 4H4"></path></svg><span>{{t.repLabel}}</span><label for="{{t.repId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Repeat</label><select id="{{t.repId}}" value="{{t.repVal}}" onChange="{{t.onRep}}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; margin: 0; cursor: pointer; font-size: 16px"><sc-for list="{{t.repOpts}}" as="ro" hint-placeholder-count="9"><option value="{{ro.v}}">{{ro.l}}</option></sc-for></select></span>
 <sc-if value="{{t.isDoneEd}}" hint-placeholder-val="{{ false }}"><div style="display: inline-flex; align-items: center; gap: 6px; min-width: 0"><label for="{{t.doneOnId}}" style="font-size: calc(11.5px * {{fsK}}); color: #9A8F7C">Done on</label><input id="{{t.doneOnId}}" type="date" required max="{{t.doneOnMax}}" value="{{t.doneOnISO}}" onChange="{{t.onDoneOn}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13.5px * {{fsK}}); font-weight: 600; color: #2B2722; min-width: 0"></div></sc-if>
 </div>
+<sc-if value="{{t.repIsDays}}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Repeat on these days" style="display: flex; gap: 4px; flex-wrap: wrap; padding: 4px 0 6px 60px"><sc-for list="{{t.repDayBtns}}" as="rd" hint-placeholder-count="7"><button aria-pressed="{{rd.on}}" onClick="{{rd.set}}" style="width: 32px; height: 26px; border: 1px solid {{rd.bd}}; border-radius: 13px; background: {{rd.bg}}; color: {{rd.fg}}; padding: 0; font-size: calc(11.5px * {{fsK}}); font-weight: 700">{{rd.l}}</button></sc-for></div></sc-if>
+<sc-if value="{{t.repIsAfter}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 6px; padding: 4px 0 6px 60px; font-size: calc(12.5px * {{fsK}}); color: #4A443B">Next one comes<label for="{{t.repEvId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Days after finishing</label><select id="{{t.repEvId}}" value="{{t.repEvery}}" onChange="{{t.onRepEvery}}" style="height: 26px; border: 1px solid #E2D8C4; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: calc(12.5px * {{fsK}}); font-weight: 700; padding: 0 4px"><sc-for list="{{t.repEveryOpts}}" as="re" hint-placeholder-count="10"><option value="{{re.v}}">{{re.l}}</option></sc-for></select>after I finish it</div></sc-if>
 <sc-if value="{{t.hasWhenNotes}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 4px 0 2px 60px"><sc-if value="{{t.hasWeekNote}}" hint-placeholder-val="{{ false }}"><span style="font-size: calc(12px * {{fsK}}); color: #6B6358">{{t.whenWeekNote}}</span></sc-if><sc-if value="{{t.hasFarNote}}" hint-placeholder-val="{{ false }}"><span role="status" style="display: inline-flex; align-items: center; gap: 6px; font-size: calc(12px * {{fsK}}); font-weight: 700; color: {{TK.t6E2F43}}">{{t.farNote}}<button onClick="{{t.farUndo}}" style="height: 24px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 6px; background: #FFFFFF; padding: 0 8px; color: {{TK.t6E2F43}}; font-size: calc(12px * {{fsK}}); font-weight: 700">Undo</button></span></sc-if></div></sc-if>
 <div role="group" aria-label="What" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 36px; padding: 3px 0; border-bottom: 1px solid #F1EBDD">
 <span style="width: 54px; flex: none; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722">What</span>
@@ -5415,7 +5423,7 @@ class Component extends DCLogic {
       const old = this.lastRefs;
       if (!old || refs.some((r, i) => r !== old[i])) { this.lastRefs = refs; if (old) this.scheduleSave(); }
     }
-    if (this.ready) { try { this.stampChanged(); } catch (er) {} }
+    if (this.ready) { try { this.stampChanged(); } catch (er) {} try { this.repSweep(); } catch (er) {} }
     setTimeout(() => this.rteSync(), 0);
     if (this.ready && (s.tasks || []).some(t => typeof t.added !== 'number')) {
       this.setState(st => ({ tasks: st.tasks.map(t => typeof t.added === 'number' ? t : Object.assign({}, t, { added: 0 })) }));
@@ -5452,6 +5460,75 @@ class Component extends DCLogic {
     return this._cats;
   }
   get CAT_ORDER() { const x = this.CATS; return this._catOrder; }
+  repMatch(rep, o) {
+    const d = this.dateFor(o), a = this.dateFor(typeof rep.anchor === 'number' ? rep.anchor : 0), dw = d.getDay();
+    switch (rep.rule) {
+      case 'daily': return true;
+      case 'weekdays': return dw >= 1 && dw <= 5;
+      case 'weekly': return dw === a.getDay();
+      case 'biweekly': return dw === a.getDay() && Math.abs(Math.round((o - rep.anchor) / 7)) % 2 === 0;
+      case 'monthly': { const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); return d.getDate() === Math.min(a.getDate(), last); }
+      case 'yearly': return d.getMonth() === a.getMonth() && d.getDate() === a.getDate();
+      case 'days': return (rep.days || []).indexOf(dw) >= 0;
+      default: return false;
+    }
+  }
+  repNextDay(rep, base, doneDay) {
+    if (rep.rule === 'after') return Math.max(typeof doneDay === 'number' ? doneDay : 0, 0) + Math.max(1, rep.every || 7);
+    const start = Math.max(typeof base === 'number' ? base : 0, 0);
+    for (let o = start + 1; o <= start + 800; o++) if (this.repMatch(rep, o)) return o;
+    return start + 7;
+  }
+  repLabel(rep) {
+    if (!rep) return 'Repeat';
+    const a = this.dateFor(typeof rep.anchor === 'number' ? rep.anchor : 0);
+    const DN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    return ({ daily: 'Every day', weekdays: 'Weekdays', weekly: 'Weekly on ' + this.DAYS[a.getDay()], biweekly: 'Every 2 weeks on ' + this.DAYS[a.getDay()], monthly: 'Monthly on the ' + this.ord(a.getDate()), yearly: 'Yearly on ' + this.MONTHS[a.getMonth()] + ' ' + a.getDate(),
+      days: (rep.days || []).length ? (rep.days || []).slice().sort().map(i => DN[i]).join(', ') : 'Pick days', after: (rep.every || 7) + ' days after I finish it' })[rep.rule] || 'Repeat';
+  }
+  repOpts(anchor) {
+    const a = this.dateFor(typeof anchor === 'number' ? anchor : 0);
+    return [['', "Doesn't repeat"], ['daily', 'Every day'], ['weekdays', 'Weekdays (Mon–Fri)'], ['weekly', 'Weekly on ' + this.DAYS[a.getDay()]], ['biweekly', 'Every 2 weeks on ' + this.DAYS[a.getDay()]], ['monthly', 'Monthly on the ' + this.ord(a.getDate())], ['yearly', 'Yearly on ' + this.MONTHS[a.getMonth()] + ' ' + a.getDate()], ['days', 'On certain days…'], ['after', 'Some days after I finish it…']].map(o => ({ v: o[0], l: o[1] }));
+  }
+  repUi(rep, anchor, setRep) {
+    const ink = this.TK.t6E2F43, on = !!rep;
+    const DL = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+    return { repBg: '#FFFFFF', repFg: on ? ink : '#6B6358', repBd: on ? ink : '#E2D8C4', repLabel: on ? this.repLabel(rep) : 'Repeat', repVal: on ? rep.rule : '', repOpts: this.repOpts(anchor),
+      onRep: (e) => { const v = e.target.value; if (!v) { setRep(null); return; } const d0 = this.dateFor(typeof anchor === 'number' ? anchor : 0); setRep({ rule: v, anchor: typeof anchor === 'number' ? anchor : 0, days: v === 'days' ? (rep && rep.days && rep.days.length ? rep.days : [d0.getDay()]) : undefined, every: v === 'after' ? (rep && rep.every ? rep.every : 7) : undefined }); },
+      repIsDays: on && rep.rule === 'days', repIsAfter: on && rep.rule === 'after',
+      repDayBtns: [0, 1, 2, 3, 4, 5, 6].map(i => { const sel = on && (rep.days || []).indexOf(i) >= 0; return { l: DL[i], on: sel ? 'true' : 'false', bg: sel ? ink : '#FFFFFF', fg: sel ? '#FFFFFF' : '#4A443B', bd: sel ? ink : '#E2D8C4', set: () => { const cur = (rep.days || []).slice(); const k = cur.indexOf(i); if (k >= 0) { if (cur.length > 1) cur.splice(k, 1); } else cur.push(i); setRep(Object.assign({}, rep, { days: cur })); } }; }),
+      repEvery: String(on && rep.every ? rep.every : 7), repEveryOpts: [1, 2, 3, 4, 5, 6, 7, 10, 14, 21, 30, 45, 60, 90].map(n => ({ v: String(n), l: n === 1 ? '1 day' : n + ' days' })),
+      onRepEvery: (e) => { const n = parseInt(e.target.value, 10) || 7; setRep(Object.assign({}, rep, { every: n })); } };
+  }
+  repSweep() {
+    const s = this.state; const tasks = s.tasks || [];
+    if (tasks === this._repTasks) return; this._repTasks = tasks;
+    const spawn = tasks.filter(t => t.rep && t.done && !t.repNext);
+    const undo = tasks.filter(t => t.rep && !t.done && t.repNext);
+    if (!spawn.length && !undo.length) return;
+    this.setState(st => {
+    const tasks = st.tasks || [];
+    const spawn = tasks.filter(t => t.rep && t.done && !t.repNext);
+    const undo = tasks.filter(t => t.rep && !t.done && t.repNext);
+    if (!spawn.length && !undo.length) return {};
+    let nid = st.nextId, list = tasks.slice(), pb = Object.assign({}, st.placedByDay);
+    const blockOf = (id) => { for (const k of Object.keys(pb)) { const b = (pb[k] || []).find(x => x.taskId === id); if (b) return { day: +k, b: b }; } return null; };
+    undo.forEach(t => { const nx = list.find(x => x.id === t.repNext); if (nx && !nx.done) { list = list.filter(x => x.id !== nx.id); Object.keys(pb).forEach(k => { pb[k] = (pb[k] || []).filter(b => b.taskId !== nx.id); }); }
+      list = list.map(x => x.id === t.id ? (() => { const c = Object.assign({}, x); delete c.repNext; return c; })() : x); });
+    spawn.forEach(t => {
+      const base = typeof t.dayAssign === 'number' ? t.dayAssign : 0;
+      const nd = this.repNextDay(t.rep, base, t.doneDay);
+      const id = 'r' + (nid++);
+      const c = Object.assign({}, t, { id: id, done: false, dayAssign: nd, bucket: 'week', weekOf: Math.max(this.weekStartOff(nd), this.weekStartOff(0)) });
+      ['doneDay', 'doneAt', 'repNext', 'changedAt', 'parts', 'groupId'].forEach(k => { delete c[k]; });
+      if (c.checklist) c.checklist = c.checklist.map(it => Object.assign({}, it, { done: false, taskId: undefined }));
+      const bk = blockOf(t.id);
+      if (bk) { pb[String(nd)] = (pb[String(nd)] || []).concat([{ id: 'p' + (nid++), taskId: id, mins: c.mins || 30, start: bk.b.start }]); }
+      list = list.map(x => x.id === t.id ? Object.assign({}, x, { repNext: id }) : x).concat([c]);
+    });
+    return { tasks: list, placedByDay: pb, nextId: nid };
+    });
+  }
   stampChanged() {
     const s = this.state;
     if (s.tasks === this._chgTasks && s.placedByDay === this._chgPb) return;
@@ -8687,7 +8764,16 @@ class Component extends DCLogic {
         return { hasFrom: true, fromCourse: (c.title || 'Course'), fromSep: !!(a || isPlan), fromItem: a ? (a.title || 'Assignment') : (isPlan ? 'Study materials' : ''),
           goFrom: () => this.setState({ view: 'school', selCourse: c.id, schoolNew: null, editing: null, editDraft: null, courseTab: a ? 'as' : (isPlan ? 'res' : 'ov'), asOpen: a ? a.id : this.state.asOpen, asPreview: null, mobilePage: (this.state.vw || 1194) < 900 ? 'right' : this.state.mobilePage }) };
       })(),
-      whenDayId: 'wd-' + t.id, whenTimeId: 'wt-' + t.id,
+      whenDayId: 'wd-' + t.id, whenTimeId: 'wt-' + t.id, repId: 'wr-' + t.id, repEvId: 'wre-' + t.id,
+      isRep: !!(t.rep && !t.done), repTip: t.rep ? 'Repeats: ' + this.repLabel(t.rep) : '',
+      ...(() => { const d = sc ? sc.day : dv.day; const anchor = typeof d === 'number' ? d : 0;
+        const setRep = (r) => { commitDraft(); const st0 = this.state; const t0 = st0.tasks.find(x => x.id === t.id) || t;
+          const patch = r ? Object.assign({}, r, { anchor: typeof t0.dayAssign === 'number' ? t0.dayAssign : 0 }) : null;
+          const extra = (r && typeof t0.dayAssign !== 'number') ? { dayAssign: 0, bucket: 'week', weekOf: this.weekStartOff(0) } : {};
+          if (patch) { Object.keys(patch).forEach(k => { if (patch[k] === undefined) delete patch[k]; }); if (typeof t0.dayAssign !== 'number') patch.anchor = 0; }
+          this.setState({ editDraft: null, tasks: st0.tasks.map(x => { if (x.id !== t.id) return x; const c = Object.assign({}, x, extra); if (patch) c.rep = patch; else delete c.rep; return c; }) }); };
+        const u = this.repUi(t.rep || null, anchor, setRep);
+        return { repBg: u.repBg, repFg: u.repFg, repBd: u.repBd, repLabel: u.repLabel, repVal: u.repVal, repOpts: u.repOpts, onRep: u.onRep, repIsDays: u.repIsDays, repIsAfter: u.repIsAfter, repDayBtns: u.repDayBtns, repEvery: u.repEvery, repEveryOpts: u.repEveryOpts, onRepEvery: u.onRepEvery }; })(),
       hasFarNote: !!(s.farMove && s.farMove.id === t.id), farNote: s.farMove && s.farMove.id === t.id ? 'Moved to ' + (() => { const dt = this.dateFor(s.farMove.to); return this.DSHORT[dt.getDay()] + ', ' + this.MONTHS[dt.getMonth()] + ' ' + dt.getDate() + (dt.getFullYear() !== new Date().getFullYear() ? ', ' + dt.getFullYear() : ''); })() : '',
       farUndo: () => { const fm = this.state.farMove; this.setState({ farMove: null }); if (fm) setWhen(fm.prev, true); },
       whenWeekNote: (() => { const d = sc ? sc.day : dv.day; if (typeof d !== 'number') return ''; const w = Math.max(this.weekStartOff(d), this.weekStartOff(0)), w0 = this.weekStartOff(0); if (w === w0) return ''; if (w === w0 + 7) return 'On next week\'s list'; const dt = this.dateFor(w); return 'On the list for the week of ' + this.MONTHS[dt.getMonth()] + ' ' + dt.getDate(); })(),
@@ -11521,6 +11607,7 @@ class Component extends DCLogic {
       const fd = f.where === 'day' ? (typeof f.day === 'number' ? f.day : this.state.day) : null;
       const t = { id: 'n' + n5, title: f.title.trim(), pri: f.pri, flag: f.flag || null, mins: f.mins, bucket: f.where === 'day' ? 'week' : f.where }; if (f.cat) t.cat = f.cat;
       if (String(f.note || '').trim()) t.note = f.note;
+      if (f.rep && fd !== null) { const r = Object.assign({}, f.rep, { anchor: fd }); Object.keys(r).forEach(k => { if (r[k] === undefined) delete r[k]; }); t.rep = r; }
       if (fd !== null) { t.dayAssign = fd; t.weekOf = Math.max(this.weekStartOff(fd), this.weekStartOff(0)); }
       const patch = { tasks: this.state.tasks.concat([t]), nextId: n5 + 1, addForm: null };
       if (fd !== null && f.time) { const tm = String(f.time).split(':'); const start = (+tm[0] || 0) * 60 + (+tm[1] || 0); const map = Object.assign({}, this.state.placedByDay); map[String(fd)] = (map[String(fd)] || []).concat([{ id: 'p' + (n5 + 1), taskId: t.id, mins: t.mins || 30, start: Math.max(0, Math.min(start, this.DL - (t.mins || 30))) }]); patch.placedByDay = map; patch.nextId = n5 + 2; }
@@ -11553,7 +11640,7 @@ class Component extends DCLogic {
         const fi = this.flagInfo(o[0]);
         return { label: o[1], checked: on ? 'true' : 'false', bg: on ? (fi ? fi.bg : '#FFFFFF') : 'transparent', fg: on ? (fi ? fi.fg : '#1F2A33') : '#6B6358', set: () => patchAdd({ flag: o[0] }) };
       }),
-      ...(() => { if (!af) return { addWhenChips: [], addWhereChips: [], addHasDay: false, addHasTime: false, addPriSeg: [], addLenOpts: [] };
+      ...(() => { if (!af) return { addWhenChips: [], addWhereChips: [], addrepOpts: [], addrepDayBtns: [], addrepEveryOpts: [], addHasDay: false, addHasTime: false, addPriSeg: [], addLenOpts: [] };
         const ink = this.TK.t6E2F43, on = (x) => x ? { bg: ink, fg: '#FFFFFF', bd: ink } : { bg: '#FFFFFF', fg: '#2B2722', bd: '#E2D8C4' };
         const isDayW = af.where === 'day', d = isDayW ? (typeof af.day === 'number' ? af.day : s.day) : null;
         const chip = (label, sel, set) => { const c = on(sel); return { label: label, on: sel ? 'true' : 'false', bg: c.bg, fg: c.fg, bd: c.bd, set: set }; };
@@ -11573,6 +11660,8 @@ class Component extends DCLogic {
           addCatLabel: cs ? cs.name : 'No category', addCatFg: cs ? cs.color : '#6B6358',
           addFlagLabel: fi ? fi.label : 'No flag', addFlagBg: fi ? fi.bg : '#FFFFFF', addFlagFg: fi ? fi.fg : '#6B6358',
           addPriSeg: ['A', 'B', 'C'].map(k => { const o2 = (af.pri || 'B') === k; return { label: this.PRI[k].name.replace(' do', ''), checked: o2 ? 'true' : 'false', bg: o2 ? '#FFFFFF' : 'transparent', sh: o2 ? '0 1px 2px rgba(0,0,0,0.12)' : 'none', fg: o2 ? this.THEME.sec[k].ink : '#6B6358', set: () => patchAdd({ pri: k }) }; }),
+          ...(() => { const u = this.repUi(af.rep || null, isDayW ? d : 0, (r) => patchAdd({ rep: r }));
+            return { addrepBg: u.repBg, addrepFg: u.repFg, addrepBd: u.repBd, addrepLabel: u.repLabel, addrepVal: u.repVal, addrepOpts: u.repOpts, addonRep: u.onRep, addrepIsDays: u.repIsDays, addrepIsAfter: u.repIsAfter, addrepDayBtns: u.repDayBtns, addrepEvery: u.repEvery, addrepEveryOpts: u.repEveryOpts, addonRepEvery: u.onRepEvery, addrepEvId: 'add-rep-ev' }; })(),
           addNote: af.note || '', onAddNote: (e) => patchAdd({ note: e.target.value }), addRte: this.rte('add', af.note || '', v => patchAdd({ note: v }))
         }; })(),
       addWhereBtns: whereOpts.map(o => {
