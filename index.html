@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 12, 8:07 PM';</script>
+<script>window.__plannerBuild = 'Dec 12, 8:24 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -1269,7 +1269,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 
 <sc-if value="{{sheetEqual}}" hint-placeholder-val="{{ true }}">
-<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="flex: {{eqFlex}}; min-height: 0; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; align-items: center; gap: 10px">
 <label for="sheet-slice" style="font-size: calc(13px * {{fsK}}); font-weight: 700; color: #2B2722; margin-right: 4px">Slice size</label>
 <input id="sheet-slice" type="number" onFocus="{{selAll}}" inputmode="numeric" min="0" max="12" value="{{sliceH}}" onChange="{{ndIn}}" onInput="{{ndIn}}" onBlur="{{onSliceH}}" onKeyDown="{{ndKey}}" style="outline-color: {{TK.tA0526A}}; width: 56px; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; padding: 0 8px; font: inherit; font-size: calc(14px * {{fsK}}); font-weight: 700; color: #2B2722; background: #FFFFFF">
@@ -1334,7 +1334,47 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 </sc-if>
 
-<div style="display: flex; gap: 8px; justify-content: flex-end; align-items: center">
+<sc-if value="{{whenOn}}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; display: flex; flex-direction: column; gap: 10px; max-height: 46%; min-height: 0">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+<span style="font-size: calc(13px * {{fsK}}); font-weight: 700; color: #2B2722; margin-right: 4px">When</span>
+<div role="group" aria-label="When to do the pieces" style="display: flex; gap: 2px; background: #EFE7D6; border-radius: 8px; padding: 2px"><sc-for list="{{whenSeg}}" as="o" hint-placeholder-count="3"><button onClick="{{o.set}}" aria-pressed="{{o.pressed}}" style="min-height: 30px; padding: 2px 12px; border: 0; border-radius: 6px; background: {{o.bg}}; color: {{o.fg}}; font-size: calc(13px * {{fsH}}); font-weight: 700; box-shadow: {{o.shadow}}">{{o.label}}</button></sc-for></div>
+</div>
+<sc-if value="{{whenDaily}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap">
+<span style="font-size: calc(13px * {{fsK}}); color: {{g6B}}">Starting</span>
+<sc-for list="{{startChips}}" as="c" hint-placeholder-count="2"><button onClick="{{c.set}}" style="min-height: 30px; padding: 2px 12px; border-radius: 15px; border: 1px solid {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}; font-size: calc(13px * {{fsH}}); font-weight: 700">{{c.label}}</button></sc-for>
+<span style="position: relative; display: inline-flex; align-items: center; min-height: 30px; padding: 2px 12px; border-radius: 15px; border: 1px solid {{startOtherBd}}; background: {{startOtherBg}}; color: {{startOtherFg}}; font-size: calc(13px * {{fsH}}); font-weight: 700; box-sizing: border-box">{{startOtherLabel}}<label for="sheet-start" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Start day</label><input id="sheet-start" type="date" value="{{startIso}}" onChange="{{onStartIso}}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; border: 0; font-size: 16px; cursor: pointer"></span>
+</div>
+<div style="display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap">
+<span style="display: flex; align-items: center; gap: 8px"><span style="font-size: calc(13px * {{fsK}}); color: {{g6B}}">Pieces per day</span>
+<button onClick="{{perMinus}}" aria-label="Fewer per day" style="width: 32px; height: 32px; border-radius: 16px; border: 1.5px solid {{TK.t6E2F43}}; background: #FFFFFF; color: {{TK.t6E2F43}}; font-size: 18px; font-weight: 700; line-height: 1">−</button>
+<span style="min-width: 18px; text-align: center; font-size: calc(15px * {{fsK}}); font-weight: 800">{{perDay}}</span>
+<button onClick="{{perPlus}}" aria-label="More per day" style="width: 32px; height: 32px; border-radius: 16px; border: 1.5px solid {{TK.t6E2F43}}; background: #FFFFFF; color: {{TK.t6E2F43}}; font-size: 18px; font-weight: 700; line-height: 1">+</button></span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="font-size: calc(13px * {{fsK}}); color: {{g6B}}">Skip weekends</span>
+<button role="switch" aria-checked="{{skipWknd}}" aria-label="Skip weekends" onClick="{{toggleSkip}}" style="width: 46px; height: 28px; flex: none; border-radius: 14px; border: 0; padding: 0; background: {{skipTrack}}; position: relative"><span aria-hidden="true" style="position: absolute; top: 3px; left: {{skipKnob}}px; width: 22px; height: 22px; border-radius: 11px; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.3)"></span></button></span>
+</div>
+</sc-if>
+<sc-if value="{{whenPick}}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="Pick the days" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{pickDays}}" as="pd" hint-placeholder-count="14"><button onClick="{{pd.toggle}}" aria-pressed="{{pd.on}}" aria-label="{{pd.aria}}" style="position: relative; min-height: 44px; padding: 2px 0; border-radius: 10px; border: 1px solid {{pd.bd}}; background: {{pd.bg}}; color: {{pd.fg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1"><span style="font-size: calc(10.5px * {{fsH}}); font-weight: 700; opacity: 0.85">{{pd.dow}}</span><span style="font-size: calc(15px * {{fsH}}); font-weight: 800">{{pd.num}}</span><sc-if value="{{pd.hasCnt}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: -6px; right: -4px; min-width: 18px; height: 18px; padding: 0 4px; box-sizing: border-box; border-radius: 9px; background: #FFFFFF; color: {{TK.t6E2F43}}; border: 1.5px solid {{TK.t6E2F43}}; font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{pd.cnt}}</span></sc-if></button></sc-for>
+</div>
+<sc-if value="{{pickNone}}" hint-placeholder-val="{{ false }}"><span style="font-size: calc(12.5px * {{fsK}}); color: {{g7A}}">Tap the days you want. The pieces spread across them in order.</span></sc-if>
+</sc-if>
+<sc-if value="{{whenSpread}}" hint-placeholder-val="{{ false }}">
+<div class="scrollbox" style="min-height: 0; overflow-y: auto; display: flex; flex-direction: column; border: 1px solid #E8DFCC; border-radius: 10px; background: #FFFFFF">
+<sc-for list="{{spreadRows}}" as="sr" hint-placeholder-count="4">
+<div style="display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 2px 10px; border-bottom: 1px solid #F1EBDD">
+<span style="flex: 1; min-width: 0; font-size: calc(13.5px * {{fsK}}); color: #2B2722; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sr.title}}</span>
+<span style="flex: none; font-size: calc(12.5px * {{fsH}}); color: {{g6B}}">{{sr.dur}}</span>
+<span style="position: relative; flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 28px; padding: 0 10px; border-radius: 14px; border: 1px solid #D8CDB6; background: #FFFFFF; font-size: calc(12.5px * {{fsH}}); font-weight: 700; color: {{TK.t6E2F43}}; box-sizing: border-box"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>{{sr.day}}<label for="{{sr.id}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Day for piece {{sr.num}}</label><input id="{{sr.id}}" type="date" value="{{sr.iso}}" onChange="{{sr.onDay}}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; border: 0; font-size: 16px; cursor: pointer"></span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-if>
+<div style="display: flex; gap: 8px; justify-content: flex-end; align-items: center; margin-top: auto">
 <sc-if value="{{sheetCanMerge}}" hint-placeholder-val="{{ false }}">
 <button onClick="{{sheetMerge}}" style="height: 38px; margin-right: auto; padding: 0 12px; border-radius: 10px; border: 1px dashed {{TK.tC9849A}}; background: transparent; font-size: calc(13px * {{fsK}}); font-weight: 700; color: {{TK.t6E2F43}}">Merge back into one task</button>
 </sc-if>
@@ -8377,6 +8417,24 @@ class Component extends DCLogic {
       editing: null, sel: null
     });
   }
+  // Which day each new piece lands on (null = stays where the task is).
+  sheetDays(sh, n) {
+    const w = sh.when || 'keep';
+    const out = [];
+    if (w === 'daily') {
+      const per = Math.max(1, sh.perDay || 1); let d = typeof sh.start === 'number' ? sh.start : 0; let used = 0;
+      const okDay = (x) => !sh.skipWknd || (this.dowFor(x) !== 0 && this.dowFor(x) !== 6);
+      while (!okDay(d)) d++;
+      for (let i = 0; i < n; i++) { if (used >= per) { d++; while (!okDay(d)) d++; used = 0; } out.push(d); used++; }
+    } else if (w === 'pick') {
+      const pk = (sh.picks || []).slice().sort((a, b) => a - b);
+      for (let i = 0; i < n; i++) out.push(pk.length ? pk[Math.min(pk.length - 1, Math.floor(i * pk.length / n))] : null);
+    } else { for (let i = 0; i < n; i++) out.push(null); }
+    const ov = sh.over || {};
+    return out.map((d, i) => (ov[i] !== undefined ? ov[i] : d));
+  }
+  offFromIso(v) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); if (!m) return null; return Math.round((Date.UTC(+m[1], +m[2] - 1, +m[3]) - Date.UTC(this.Y0, this.M0, this.D0)) / 86400000); }
+  isoFromOff(off) { const d = this.dateFor(off); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   patchSheet(p) { this.setState({ sheet: Object.assign({}, this.state.sheet, p) }); }
   piecesFromSheet(sh) {
     if (sh.mode === 'equal') {
@@ -8404,7 +8462,9 @@ class Component extends DCLogic {
       const t = tasks[idx];
       const gid = 'g' + n;
       groups[gid] = { id: gid, title: (sh.title || '').trim() || t.title, mins: sh.est };
-      const made = pieces.map((p, i) => ({ id: gid + '-' + i, title: p.title, mins: p.mins, pri: t.pri, bucket: t.bucket, groupId: gid }));
+      const days = this.sheetDays(sh, pieces.length);
+      const landPri = (t.dayAssign === null || t.dayAssign === undefined) ? this.state.settings.defaultPri : t.pri;
+      const made = pieces.map((p, i) => { const nt = { id: gid + '-' + i, title: p.title, mins: p.mins, pri: t.pri, bucket: t.bucket, groupId: gid }; ['cat', 'flag'].forEach(k => { if (t[k]) nt[k] = t[k]; }); const d = days[i]; if (d !== null && d !== undefined) { nt.dayAssign = d; nt.bucket = 'week'; nt.weekOf = this.weekStartOff(d); nt.pri = landPri; } else if (t.dayAssign !== null && t.dayAssign !== undefined) { nt.dayAssign = t.dayAssign; nt.weekOf = t.weekOf; } else if (t.weekOf !== undefined) { nt.weekOf = t.weekOf; } return nt; });
       tasks.splice(idx, 1, ...made);
     } else {
       const gid = sh.groupId;
@@ -9951,6 +10011,29 @@ class Component extends DCLogic {
         sheetTitle: sh.title,
         sheetIsGroup: !!sh.groupId, sheetNotGroup: !sh.groupId,
         sheetKicker: sh.groupId ? 'Edit the whole task' : 'Break it up',
+        ...(() => {
+          const pcs = sh.taskId ? this.piecesFromSheet(sh) : [];
+          const w = sh.when || 'keep';
+          const days = this.sheetDays(sh, pcs.length);
+          const dl = (d) => d === null || d === undefined ? 'Where it is now' : (d === 0 ? 'Today' : d === 1 ? 'Tomorrow' : this.dateFor(d).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }));
+          const segB = (v, l) => { const on = w === v; return { label: l, pressed: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#1F2A33' : '#6B6358', shadow: on ? '0 1px 3px rgba(0,0,0,0.15)' : 'none', set: () => this.patchSheet({ when: v, over: {} }) }; };
+          const st0 = typeof sh.start === 'number' ? sh.start : 0;
+          const startChip = (v, l) => { const on = st0 === v; return { label: l, bg: on ? this.TK.t6E2F43 : '#FFFFFF', fg: on ? '#FFFFFF' : '#2B2722', bd: on ? this.TK.t6E2F43 : '#D8CDB6', set: () => this.patchSheet({ start: v, over: {} }) }; };
+          const counts = {}; days.forEach(d => { if (d !== null) counts[d] = (counts[d] || 0) + 1; });
+          const picks = sh.picks || [];
+          return {
+            eqFlex: sh.taskId && (sh.when || 'keep') !== 'keep' ? 'none' : '1', whenOn: !!sh.taskId, whenSeg: [segB('keep', 'Keep together'), segB('daily', 'One a day'), segB('pick', 'Pick days')],
+            whenDaily: w === 'daily', whenPick: w === 'pick', whenSpread: w !== 'keep' && pcs.length > 0,
+            startChips: [startChip(0, 'Today'), startChip(1, 'Tomorrow')],
+            startOther: st0 > 1, startOtherLabel: st0 > 1 ? dl(st0) : 'Pick a day', startOtherBg: st0 > 1 ? this.TK.t6E2F43 : '#FFFFFF', startOtherFg: st0 > 1 ? '#FFFFFF' : '#2B2722', startOtherBd: st0 > 1 ? this.TK.t6E2F43 : '#D8CDB6',
+            startIso: this.isoFromOff(st0), onStartIso: (e) => { const o = this.offFromIso(e.target.value); if (o !== null) this.patchSheet({ start: Math.max(0, o), over: {} }); },
+            skipWknd: sh.skipWknd ? 'true' : 'false', skipTrack: sh.skipWknd ? '#2F5A3E' : '#B9AF9C', skipKnob: sh.skipWknd ? 21 : 3, toggleSkip: () => this.patchSheet({ skipWknd: !sh.skipWknd, over: {} }),
+            perDay: String(Math.max(1, sh.perDay || 1)), perMinus: () => this.patchSheet({ perDay: Math.max(1, (sh.perDay || 1) - 1), over: {} }), perPlus: () => this.patchSheet({ perDay: Math.min(8, (sh.perDay || 1) + 1), over: {} }),
+            pickDays: Array.from({ length: 14 }, (_, i) => { const on = picks.indexOf(i) >= 0; const dt = this.dateFor(i); return { dow: dt.toLocaleDateString('en-US', { weekday: 'short' }), num: String(dt.getDate()), on: on ? 'true' : 'false', bg: on ? this.TK.t6E2F43 : '#FFFFFF', fg: on ? '#FFFFFF' : '#2B2722', bd: on ? this.TK.t6E2F43 : '#D8CDB6', cnt: counts[i] ? String(counts[i]) : '', hasCnt: !!(on && counts[i]), aria: dt.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }), toggle: () => { const c = this.state.sheet; const pk = (c.picks || []).slice(); const k = pk.indexOf(i); if (k >= 0) pk.splice(k, 1); else pk.push(i); this.patchSheet({ picks: pk, over: {} }); } }; }),
+            pickNone: w === 'pick' && !picks.length,
+            spreadRows: pcs.map((pc, i) => ({ num: (i + 1) + ' of ' + pcs.length, title: pc.title.replace(/^.* (Slice \d+ of \d+)$/, '$1'), dur: this.fmtDur(pc.mins), day: dl(days[i]), iso: this.isoFromOff(days[i] === null || days[i] === undefined ? 0 : days[i]), id: 'spr-' + i, moved: !!(sh.over && sh.over[i] !== undefined), onDay: (e) => { const o = this.offFromIso(e.target.value); if (o === null) return; const ov = Object.assign({}, this.state.sheet.over || {}); ov[i] = o; this.patchSheet({ over: ov }); } }))
+          };
+        })(),
         onSheetName: (e) => this.patchSheet({ title: e.target.value }),
         totH: this.nv('sheet-h', String(Math.floor((sh.est + (sh.locked || 0)) / 60))),
         totMOpts: [0, 15, 30, 45].map(m => ({ v: String(m), label: m ? String(m) : '00', sel: ((sh.est + (sh.locked || 0)) % 60) - (((sh.est + (sh.locked || 0)) % 60) % 15) === m })),
