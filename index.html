@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 13, 6:37 AM';</script>
+<script>window.__plannerBuild = 'Dec 13, 6:44 AM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2236,7 +2236,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center">
 <sc-for list="{{wc.chips}}" as="ch" hint-placeholder-count="1">
-<button draggable="true" onDragStart="{{ch.dragStart}}" onDragEnd="{{dragEnd}}" onClick="{{ch.pick}}" aria-label="{{ch.full}}" title="{{ch.full}}" style="max-width: 100%; min-height: 26px; border: {{ch.border}}; border-left: 3px solid {{ch.stripe}}; border-radius: 6px; background: {{ch.bg}}; color: {{ch.fg}}; font-size: calc(12px * {{fsK}}); font-weight: 600; text-align: left; padding: 3px 8px 3px 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: {{ch.ring}}; text-decoration: {{ch.strike}}; opacity: {{ch.op}}">{{ch.label}}</button>
+<button draggable="true" onDragStart="{{ch.dragStart}}" onDragEnd="{{dragEnd}}" onClick="{{ch.pick}}" aria-label="{{ch.full}}" title="{{ch.full}}" style="max-width: 100%; min-height: 26px; border: {{ch.border}}; border-left: 3px solid {{ch.stripe}}; border-radius: 6px; background: {{ch.bg}}; color: {{ch.fg}}; font-size: calc(12px * {{fsK}}); font-weight: {{ch.fw}}; text-align: left; padding: 3px 8px 3px 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: {{ch.ring}}; text-decoration: {{ch.strike}}; opacity: {{ch.op}}">{{ch.label}}</button>
 </sc-for>
 <sc-if value="{{wc.placingOn}}" hint-placeholder-val="{{ false }}">
 <button onClick="{{wc.assign}}" style="min-height: 26px; border: 1.5px dashed #C99A06; border-radius: 6px; background: #FCE9A6; color: #3B3010; font-size: calc(11px * {{fsK}}); font-weight: 700; padding: 0 10px">This day</button>
@@ -10301,7 +10301,9 @@ class Component extends DCLogic {
         br.press = () => { clearTimeout(this.tipT); this.tipT = setTimeout(show, 350); };
       });
       const anyTop = tlOffset + weekTlH + 5 + 26 + 5 + 17;
-      const chips = s.tasks.filter(t => !t.done && !sm[t.id] && this.effDay(t, sm) === off).map((t, ci2) => {
+      // Still to do on this day, then (today and past days) what was finished that day, grayed with a line through.
+      const doneHere = off <= 0 ? s.tasks.filter(t => t.done && t.doneDay === off) : [];
+      const chips = s.tasks.filter(t => !t.done && !sm[t.id] && this.effDay(t, sm) === off).concat(doneHere).map((t, ci2) => {
         const cc = this.catStyle(t.cat);
         const isS = !!(wSel && wSel.id === t.id);
         const tipOn = !!(tip && tip.off === off && tip.j === 'c' + ci2);
@@ -10313,8 +10315,8 @@ class Component extends DCLogic {
         return {
           label: t.title,
           full: t.title + (t.cat ? ', ' + cc.name : '') + (t.mins ? ', ' + this.fmtDur(t.mins) : '') + (t.done ? ', done' : '') + '. Tap to edit, drag to move.',
-          bg: '#FFFDF8', fg: (!t.done && typeof t.dayAssign === 'number' && t.dayAssign < 0) ? '#B03A2E' : '#2B2722', border: '1px solid ' + ((!t.done && typeof t.dayAssign === 'number' && t.dayAssign < 0) ? '#E3A79E' : (t.cat ? cc.edge : '#E3D9C5')), strike: t.done ? 'line-through' : 'none', op: t.done ? 0.55 : 1,
-          ring: isS ? '0 0 0 2px #F2B705' : 'none', stripe: cc.color,
+          bg: t.done ? '#F6F2EA' : '#FFFDF8', fg: t.done ? '#8A8170' : ((typeof t.dayAssign === 'number' && t.dayAssign < 0) ? '#B03A2E' : '#2B2722'), border: '1px solid ' + ((!t.done && typeof t.dayAssign === 'number' && t.dayAssign < 0) ? '#E3A79E' : (t.cat ? cc.edge : '#E3D9C5')), strike: t.done ? 'line-through' : 'none', op: 1, fw: t.done ? 500 : 600,
+          ring: isS ? '0 0 0 2px #F2B705' : 'none', stripe: t.done ? this.mixColor(cc.color, '#F6F2EA', 0.45) : cc.color,
           enter: (e) => { if (!e || e.pointerType !== 'touch') show(); },
           press: () => { clearTimeout(this.tipT); this.chipLp = false; this.tipT = setTimeout(() => { this.chipLp = true; show(); }, 350); },
           pick: () => {
@@ -10342,7 +10344,7 @@ class Component extends DCLogic {
       bkd.names.forEach(nm => { if (!weekKeyNames.some(x => x.l === nm)) weekKeyNames.push({ l: nm, bg: bkd.shade(nm) }); }); if (bkd.hasEv) weekKeyEv = true; if (bkd.hasOut) weekKeyOut = true; if (bkd.hasPast) weekKeyPast = true;
       weekCols.push({
         // Under the bar: just Tasks and Open for today and later (the legend explains the colors); nothing for days that have passed.
-        bkSegs: bkd.segs, bkText: off < 0 ? '' : bkd.tasksText, bkOpen: off < 0 ? '' : bkd.openText, bkSep: off >= 0 && !!bkd.tasksText && !!bkd.openText, showBk: off >= 0 && !!(bkd.tasksText || bkd.openText), showCap: off >= 0,
+        bkSegs: bkd.segs, bkText: off < 0 ? '' : bkd.tasksText, bkOpen: off < 0 ? '' : bkd.openText, bkSep: off >= 0 && !!bkd.tasksText && !!bkd.openText, showBk: off >= 0 && !!(bkd.tasksText || bkd.openText), showCap: off >= 0 || doneHere.length > 0,
         hasSpecial: wSp.length > 0, specials: wSp,
         hasTip: tipHere,
         tipTitle: tipHere ? tip.title : '',
@@ -10363,9 +10365,9 @@ class Component extends DCLogic {
         bars: bars,
         showNow: nowW !== null && nowW > vs && nowW < ve,
         nowTop: nowW !== null ? Math.round((nowW - vs) * wk) : 0,
-        openLabel: stt.open - anyM > 0 ? this.fmtDur(stt.open - anyM) + ' open' : (stt.open - anyM < 0 ? 'Over by ' + this.fmtDur(anyM - stt.open) : 'Full'),
+        openLabel: off < 0 ? (doneHere.length ? doneHere.length + ' done' : '') : stt.open - anyM > 0 ? this.fmtDur(stt.open - anyM) + ' open' : (stt.open - anyM < 0 ? 'Over by ' + this.fmtDur(anyM - stt.open) : 'Full'),
         anyPct: Math.min(100, Math.round(anyM / WL * 100)),
-        capColor: stt.open - anyM < 60 ? '#B0503C' : (off < 0 ? '#A39882' : '#3A342D'),
+        capColor: off < 0 ? '#8A8170' : stt.open - anyM < 60 ? '#B0503C' : (off < 0 ? '#A39882' : '#3A342D'),
         fixedPct: Math.round(stt.fixed / WL * 100),
         planPct: Math.round(stt.taskOnly / WL * 100),
         chips: chips,
