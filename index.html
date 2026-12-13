@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 13, 6:54 AM';</script>
+<script>window.__plannerBuild = 'Dec 13, 6:56 AM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -5305,7 +5305,7 @@ class Component extends DCLogic {
       zoom: 'whole',
       view: 'day',
       listTab: 'week',
-      trayOpen: true,
+      trayOpen: (() => { try { return window.localStorage.getItem('planner.trayOpen') === '1'; } catch (e) { return false; } })(),
       day: 0,
       sel: null,
       draft: '',
@@ -7030,6 +7030,10 @@ class Component extends DCLogic {
     const v = ((((st.settings || {}).themeOpts) || {})[(t && t.id) || tid] || {})[o.id];
     return (o.choices || []).some(c => c.v === v) ? v : o.default;
   }
+  // The basket's remembered high mark per day. Keyed by the real date (not "days from today"),
+  // so yesterday's full basket doesn't show up on today. Older relative marks (basketHi) are ignored.
+  bHiGet(s, d) { return (((s.settings || {}).basketDay) || {})[this.todayAbs() + d] || 0; }
+  bHiSet(d, v) { const a = this.todayAbs() + d; const hi = Object.assign({}, this.state.settings.basketDay || {}); if (v > 0) hi[a] = v; else delete hi[a]; Object.keys(hi).forEach(k => { if (Math.abs(+k - a) > 21) delete hi[k]; }); this.setSetting({ basketDay: hi }); }
   dayBasketPct(s, d, raw) {
     const sm = this.schedMap();
     let abDone = 0, abAll = 0, cDone = 0, cAll = 0;
@@ -7054,20 +7058,19 @@ class Component extends DCLogic {
     if (done) p = Math.max(1, p);
     if (raw) return { p: p, done: done, left: left };
     if (this.themeOptKind('pileMode', s) === 'live') return p;
-    const hi = ((s.settings || {}).basketHi || {})[d] || 0;
-    return Math.max(p, hi);
+    return Math.max(p, this.bHiGet(s, d));
   }
   // Un-checking takes blossoms back out: the remembered high mark drops to what's really done now.
   // (Adding tasks never lowers it; only un-checking does.)
   basketRecount(d) {
     if (typeof d !== 'number') return;
     setTimeout(() => {
-      const hi = Object.assign({}, this.state.settings.basketHi || {});
-      if (hi[d] == null) return;
+      const h = this.bHiGet(this.state, d);
+      if (!h) return;
       const r = this.dayBasketPct(this.state, d, true);
       // take out one thing's share of what was earned (so tasks added later don't make it drop further)
-      const np = r.done ? Math.max(r.p, Math.round(hi[d] * r.done / (r.done + 1))) : 0;
-      if (np < hi[d]) { if (np > 0) hi[d] = np; else delete hi[d]; this.setSetting({ basketHi: hi }); }
+      const np = r.done ? Math.max(r.p, Math.round(h * r.done / (r.done + 1))) : 0;
+      if (np < h) this.bHiSet(d, np);
     }, 30);
   }
   // The weekly pile: how many things you've finished this week (tasks and habit blocks), for the basket in the meadow.
@@ -7092,13 +7095,13 @@ class Component extends DCLogic {
     clearTimeout(this._sceneT);
     this.setState({ sceneDrop: 0 });
     setTimeout(() => {
-      const d = this.state.day, hi = Object.assign({}, this.state.settings.basketHi || {});
-      this._basketBefore = hi[d] || 0;
+      const d = this.state.day, h0 = this.bHiGet(this.state, d);
+      this._basketBefore = h0;
       const r = this.dayBasketPct(this.state, d, true);
       if (r.done > 0) {
         const before = this._basketHold && this._basketHold.d === d ? this._basketHold.p : Math.max(this._basketBefore, r.done > 1 ? Math.round(100 * (r.done - 1) / (r.done - 1 + r.left + 1)) : 0);
         this._basketBefore = before;
-        if (r.p > (hi[d] || 0)) { hi[d] = r.p; Object.keys(hi).forEach(k => { if (Math.abs(+k - d) > 21) delete hi[k]; }); this.setSetting({ basketHi: hi }); }
+        if (r.p > h0) this.bHiSet(d, r.p);
       }
       this._basketHold = null;
       this.setState({ sceneDrop: Date.now() });
@@ -13890,7 +13893,7 @@ class Component extends DCLogic {
       trayOpen: isWeek ? !!s.trayOpenWeek : !!s.trayOpen, trayExpanded: (isWeek ? s.trayOpenWeek : s.trayOpen) ? 'true' : 'false',
       trayCount: trayList.length + (trayList.length === 1 ? ' task' : ' tasks'),
       trayChevron: (isWeek ? s.trayOpenWeek : s.trayOpen) ? 'rotate(180deg)' : 'none',
-      toggleTray: () => this.setState(isWeek ? { trayOpenWeek: !s.trayOpenWeek } : { trayOpen: !s.trayOpen }),
+      toggleTray: () => { if (!isWeek) { try { window.localStorage.setItem('planner.trayOpen', s.trayOpen ? '0' : '1'); } catch (e) {} } this.setState(isWeek ? { trayOpenWeek: !s.trayOpenWeek } : { trayOpen: !s.trayOpen }); },
       trayHot: s.dropKey === 'tray' ? '#FCE9A6' : (this.themeDef(s.settings.theme).art === 'img' ? 'rgba(255,253,251,0.92)' : '#F6F1E6'),
       trayBorder: this.themeDef(s.settings.theme).art === 'img' ? '#E4D2CF' : '#E3D9C5',
       trayOver: (e) => { e.preventDefault(); this.hover('tray'); },
