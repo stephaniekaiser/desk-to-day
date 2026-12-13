@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 12, 7:02 PM';</script>
+<script>window.__plannerBuild = 'Dec 12, 7:04 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -5397,13 +5397,14 @@ class Component extends DCLogic {
         const gap = window.innerHeight - vv.height;
         const kb = editing && gap > 120 ? Math.round(vv.height) : null;
         const cur = this.state.kbH || null;
-        if (kb !== cur && !(kb && cur && Math.abs(kb - cur) < 40)) this.setState({ kbH: kb });
-        if (kb && (window.scrollY || vv.offsetTop)) requestAnimationFrame(() => { try { window.scrollTo(0, 0); } catch (e) {} });
+        if (kb && cur && Math.abs(kb - cur) < 100) return; // typing, suggestions bar: leave the page alone
+        if (kb !== cur) this.setState({ kbH: kb });
+        if (kb && !cur && (window.scrollY || vv.offsetTop)) requestAnimationFrame(() => { try { window.scrollTo(0, 0); } catch (e) {} });
       } catch (err) {}
     };
     // Wait for the keyboard to finish sliding before changing anything, so the page moves once instead of bouncing.
     this.onKb = () => { clearTimeout(this._kbT); this._kbT = setTimeout(this.onKbNow, 180); };
-    try { if (window.visualViewport) { window.visualViewport.addEventListener('resize', this.onKb); window.visualViewport.addEventListener('scroll', this.onKb); } document.addEventListener('focusout', this.onKb); document.addEventListener('focusin', this.onKb); } catch (err) {}
+    try { if (window.visualViewport) { window.visualViewport.addEventListener('resize', this.onKb); } document.addEventListener('focusout', this.onKb); document.addEventListener('focusin', this.onKb); } catch (err) {}
     this.onOutsideTap = (e) => {
       try {
         const id = this.state.editing; if (!id) return;
