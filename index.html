@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 12, 8:27 PM';</script>
+<script>window.__plannerBuild = 'Dec 12, 8:31 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -10023,7 +10023,7 @@ class Component extends DCLogic {
           const counts = {}; days.forEach(d => { if (d !== null) counts[d] = (counts[d] || 0) + 1; });
           const picks = sh.picks || [];
           return {
-            eqFlex: sh.taskId && (sh.when || 'keep') !== 'keep' ? 'none' : '1', whenOn: !!sh.taskId, whenSeg: [segB('keep', 'Keep together'), segB('daily', 'One a day'), segB('pick', 'Pick days')],
+            eqFlex: sh.taskId && (sh.when || 'keep') !== 'keep' ? 'none' : '1', whenOn: !!sh.taskId, whenSeg: [segB('keep', 'Decide later'), segB('daily', 'One a day'), segB('pick', 'Pick days')],
             whenDaily: w === 'daily', whenPick: w === 'pick', whenSpread: w !== 'keep' && pcs.length > 0,
             startChips: [startChip(0, 'Today'), startChip(1, 'Tomorrow')],
             startOther: st0 > 1, startOtherLabel: st0 > 1 ? dl(st0) : 'Pick a day', startOtherBg: st0 > 1 ? this.TK.t6E2F43 : '#FFFFFF', startOtherFg: st0 > 1 ? '#FFFFFF' : '#2B2722', startOtherBd: st0 > 1 ? this.TK.t6E2F43 : '#D8CDB6',
