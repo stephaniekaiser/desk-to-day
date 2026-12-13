@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 12, 7:04 PM';</script>
+<script>window.__plannerBuild = 'Dec 12, 7:07 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -63,7 +63,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 @media (prefers-reduced-motion: reduce){.scene-drop{display:none}.pile-pop{display:none}.scene-ly,.scene-ly span{animation:none!important}.scene-visit,.scene-visit-drop{display:none}}
 .rte:empty:before{content:attr(data-ph);color:#A39882}.rtebar{display:flex}.rte ul,.rte ol{margin:2px 0;padding-left:22px}.rte p{margin:0}.rte a{color:#6E2F43}.rte mark{background:#FCE9A6;color:inherit;border-radius:2px}</style>
 </helmet>
-<div style="width: 100%; height: 100vh; height: {{rootH}}; min-height: {{rootMin}}; box-sizing: border-box; padding: {{rootPad}}; padding-top: calc({{rootPadTop}} + env(safe-area-inset-top, 0px)); padding-bottom: calc({{rootPadTop}} + env(safe-area-inset-bottom, 0px)); background: {{bdDesk}}; font-family: {{TK.fBody}}; color: #2B2722; display: flex; flex-direction: column; gap: 10px">
+<div id="app-root" style="width: 100%; height: 100vh; height: 100dvh; min-height: 560px; box-sizing: border-box; padding: {{rootPad}}; padding-top: calc({{rootPadTop}} + env(safe-area-inset-top, 0px)); padding-bottom: calc({{rootPadTop}} + env(safe-area-inset-bottom, 0px)); background: {{bdDesk}}; font-family: {{TK.fBody}}; color: #2B2722; display: flex; flex-direction: column; gap: 10px">
 <sc-if value="{{showPageToggle}}" hint-placeholder-val="{{ false }}">
 <div role="tablist" aria-label="Which page" style="flex: none; align-self: center; display: flex; gap: 4px; background: {{mBarBg}}; border: {{mBarBorder}}; border-radius: 14px; padding: 4px; box-shadow: {{mBarShadow}}; width: 100%; max-width: 520px; box-sizing: border-box">
 <button role="tab" aria-selected="{{mLeftSel}}" onClick="{{mShowLeft}}" onDragEnter="{{mDragLeft}}" onDragOver="{{mDragLeft}}" style="flex: 1; height: 44px; border: 0; border-radius: 10px; background: {{mLeftBg}}; color: {{mLeftFg}}; font-size: calc(15px * {{fsTab}}); font-weight: 700">{{mLeftLabel}}</button>
@@ -5389,22 +5389,25 @@ class Component extends DCLogic {
     };
     try { window.addEventListener('resize', this.onResize); } catch (err) {}
     // iPad keyboard: shrink the planner to the space above the keyboard instead of letting Safari slide the whole page up.
-    this.onKbNow = () => {
+    // iPad keyboard: pin the planner to the visible area above the keyboard and follow it as Safari moves,
+    // instead of fighting Safari's scrolling (which caused jumps and bouncing).
+    this.kbApply = () => {
       try {
-        const vv = window.visualViewport; if (!vv) return;
+        const vv = window.visualViewport, el = document.getElementById('app-root'); if (!vv || !el) return;
         const a = document.activeElement;
         const editing = !!(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable) && !/^(checkbox|radio|range|button|submit|file|color|date|time)$/i.test(a.type || ''));
-        const gap = window.innerHeight - vv.height;
-        const kb = editing && gap > 120 ? Math.round(vv.height) : null;
-        const cur = this.state.kbH || null;
-        if (kb && cur && Math.abs(kb - cur) < 100) return; // typing, suggestions bar: leave the page alone
-        if (kb !== cur) this.setState({ kbH: kb });
-        if (kb && !cur && (window.scrollY || vv.offsetTop)) requestAnimationFrame(() => { try { window.scrollTo(0, 0); } catch (e) {} });
+        const on = editing && (window.innerHeight - vv.height) > 120;
+        if (on) {
+          el.style.position = 'fixed'; el.style.left = '0px'; el.style.top = Math.round(vv.offsetTop) + 'px';
+          el.style.height = Math.round(vv.height) + 'px'; el.style.minHeight = '0px'; this._kbOn = true;
+        } else if (this._kbOn) {
+          el.style.position = ''; el.style.left = ''; el.style.top = ''; el.style.height = ''; el.style.minHeight = ''; this._kbOn = false;
+          el.style.height = '100dvh'; el.style.minHeight = '560px';
+        }
       } catch (err) {}
     };
-    // Wait for the keyboard to finish sliding before changing anything, so the page moves once instead of bouncing.
-    this.onKb = () => { clearTimeout(this._kbT); this._kbT = setTimeout(this.onKbNow, 180); };
-    try { if (window.visualViewport) { window.visualViewport.addEventListener('resize', this.onKb); } document.addEventListener('focusout', this.onKb); document.addEventListener('focusin', this.onKb); } catch (err) {}
+    this.onKb = () => { if (this._kbRaf) return; this._kbRaf = requestAnimationFrame(() => { this._kbRaf = 0; this.kbApply(); }); };
+    try { if (window.visualViewport) { window.visualViewport.addEventListener('resize', this.onKb); window.visualViewport.addEventListener('scroll', this.onKb); } document.addEventListener('focusout', () => setTimeout(this.onKb, 60)); document.addEventListener('focusin', () => { this.onKb(); setTimeout(this.onKb, 400); }); } catch (err) {}
     this.onOutsideTap = (e) => {
       try {
         const id = this.state.editing; if (!id) return;
@@ -5467,6 +5470,7 @@ class Component extends DCLogic {
       if (!old || refs.some((r, i) => r !== old[i])) { this.lastRefs = refs; if (old) this.scheduleSave(); }
     }
     if (this.ready) { try { this.stampChanged(); } catch (er) {} try { this.repSweep(); } catch (er) {} }
+    if (this._kbOn && this.kbApply) this.kbApply();
     try { const ta = document.getElementById('sc-title'); if (ta) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; } } catch (er) {}
     try { const z = this.uiZoom(); if (z !== this._lastZoom) { this._lastZoom = z; if (this.onResize) setTimeout(() => this.onResize(), 0); } } catch (er) {}
     setTimeout(() => this.rteSync(), 0);
@@ -14160,7 +14164,6 @@ class Component extends DCLogic {
       ndIn: (e) => { const el = e && e.target; if (!el) return; this.setState({ numDraft: { id: el.id, v: el.value } }); },
       ndKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); try { e.target.blur(); } catch (er) {} } },
       selAll: (e) => { try { const el = e.target; setTimeout(() => { try { el.select(); } catch (er) {} }, 0); } catch (er) {} },
-      rootH: s.kbH ? s.kbH + 'px' : '100dvh', rootMin: s.kbH ? '0px' : '560px',
       fsK: this.tK(), fsH: this.kSoft(0.6, 2), fsTab: this.kSoft(0.33, 1.25), fsCal: this.kSoft(0.33, 1.3), g6B: this.tK() > 1.2 ? '#4F4840' : '#6B6358', g7A: this.tK() > 1.2 ? '#5A5249' : '#7A7064', g9A: this.tK() > 1.2 ? '#766C5E' : '#9A8F7C', g8A: this.tK() > 1.2 ? '#665D52' : '#8A8174', tabTT: (s.vw || 1194) < 700 ? 'none' : 'uppercase', tabLS: (s.vw || 1194) < 700 ? '0.01em' : '0.08em', tabGap: (s.vw || 1194) < 700 ? 14 : 18,
       navK: Math.max(1, this.kSoft(0.33, 1.3)), navIco: Math.round(20 * Math.max(1, this.kSoft(0.33, 1.3))),
       navW: s.settings.tabIcons ? 52 : ((!!s.touch || (s.vw || 1194) < 900) ? 58 : 50) + Math.round((Math.min(1.3, 1 + (this.tK() - 1) * 0.67) - 1) * 22),
