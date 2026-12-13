@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 12, 8:24 PM';</script>
+<script>window.__plannerBuild = 'Dec 12, 8:27 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -7284,7 +7284,8 @@ class Component extends DCLogic {
         const d = t.workDesc !== undefined ? t.workDesc : (t.stepId ? String(t.title || '').split(' · ').slice(1).join(' · ') : '');
         const nt = this.workTitle(c, a, d); return nt !== t.title ? Object.assign({}, t, { title: nt, workDesc: d }) : t; }); }
     if (patch.tasks) patch.tasks = patch.tasks.map(t => { const ti = String(t.title || ''), k = ti.lastIndexOf(' · '); if (k < 0) return t; const L = ti.slice(0, k), Rt = ti.slice(k + 3).trim(); return Rt && L.toLowerCase().slice(-Rt.length) === Rt.toLowerCase() ? Object.assign({}, t, { title: L }) : t; });
-    if (patch.tasks && patch.groups) patch.tasks = patch.tasks.map(t => { const g = t.groupId && patch.groups[t.groupId]; return g && g.title && /^Slice \d+ of \d+$/.test(t.title || '') ? Object.assign({}, t, { title: g.title + ' ' + t.title }) : t; });
+    // Piece names: "Report (1/4)". Older pieces were called "Report Slice 1 of 4" (or just "Slice 1 of 4").
+    if (patch.tasks && patch.groups) patch.tasks = patch.tasks.map(t => { if (!t.groupId) return t; const m = /^(.*?)\s*Slice (\d+) of (\d+)$/.exec(t.title || ''); if (!m) return t; const g = patch.groups[t.groupId]; const nm = m[1].trim() || (g && g.title ? String(g.title).trim() : '') || 'Slice'; return Object.assign({}, t, { title: nm + ' (' + m[2] + '/' + m[3] + ')' }); });
     this.foldCourseCats(patch);
     patch.tasks = (patch.tasks || []).map(t => typeof t.added === 'number' ? t : Object.assign({}, t, { added: -1000 }));
     patch.goals = (patch.goals || []).map(g => {
@@ -8441,11 +8442,11 @@ class Component extends DCLogic {
       const n = Math.max(1, Math.ceil(sh.est / sh.slice));
       const out = [];
       const nmS = (sh.title || '').trim();
-      for (let i = 0; i < n; i++) out.push({ title: (nmS ? nmS + ' ' : '') + 'Slice ' + (i + 1) + ' of ' + n, mins: Math.min(sh.slice, sh.est - i * sh.slice) });
+      for (let i = 0; i < n; i++) out.push({ title: (nmS || 'Slice') + ' (' + (i + 1) + '/' + n + ')', mins: Math.min(sh.slice, sh.est - i * sh.slice) });
       return out;
     }
-    const slicey = sh.steps.some(x => /Slice \d+ of \d+$/.test((x.title || '').trim()));
-    return sh.steps.map((st, i) => ({ title: (st.title || '').trim() || (slicey ? ((sh.title || '').trim() ? (sh.title || '').trim() + ' ' : '') + 'Slice ' + (i + 1) + ' of ' + sh.steps.length : 'Step ' + (i + 1)), mins: st.mins, srcId: st.srcId || null }));
+    const slicey = sh.steps.some(x => /(?:Slice \d+ of \d+|\(\d+\/\d+\))$/.test((x.title || '').trim()));
+    return sh.steps.map((st, i) => ({ title: (st.title || '').trim() || (slicey ? ((sh.title || '').trim() || 'Slice') + ' (' + (i + 1) + '/' + sh.steps.length + ')' : 'Step ' + (i + 1)), mins: st.mins, srcId: st.srcId || null }));
   }
   applySheet() {
     const s = this.state;
@@ -8490,12 +8491,12 @@ class Component extends DCLogic {
     }
     {
       const gidR = sh.taskId ? 'g' + n : sh.groupId;
-      const re = /Slice \d+ of \d+$/;
+      const re = /(?:Slice \d+ of \d+|\(\d+\/\d+\))$/;
       const gName = groups[gidR] ? String(groups[gidR].title || '').trim() : '';
       const sl = tasks.filter(t => t.groupId === gidR && re.test(t.title || ''));
       const tot = sl.length;
       let k = 0; const ren = {};
-      sl.forEach(t => { k++; ren[t.id] = (gName ? gName + ' ' : '') + 'Slice ' + k + ' of ' + tot; });
+      sl.forEach(t => { k++; ren[t.id] = (gName || 'Slice') + ' (' + k + '/' + tot + ')'; });
       tasks = tasks.map(t => ren[t.id] && ren[t.id] !== t.title ? Object.assign({}, t, { title: ren[t.id] }) : t);
     }
     this.setState({ tasks: tasks, groups: groups, sheet: null, nextId: n + 1 });
@@ -10031,7 +10032,7 @@ class Component extends DCLogic {
             perDay: String(Math.max(1, sh.perDay || 1)), perMinus: () => this.patchSheet({ perDay: Math.max(1, (sh.perDay || 1) - 1), over: {} }), perPlus: () => this.patchSheet({ perDay: Math.min(8, (sh.perDay || 1) + 1), over: {} }),
             pickDays: Array.from({ length: 14 }, (_, i) => { const on = picks.indexOf(i) >= 0; const dt = this.dateFor(i); return { dow: dt.toLocaleDateString('en-US', { weekday: 'short' }), num: String(dt.getDate()), on: on ? 'true' : 'false', bg: on ? this.TK.t6E2F43 : '#FFFFFF', fg: on ? '#FFFFFF' : '#2B2722', bd: on ? this.TK.t6E2F43 : '#D8CDB6', cnt: counts[i] ? String(counts[i]) : '', hasCnt: !!(on && counts[i]), aria: dt.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }), toggle: () => { const c = this.state.sheet; const pk = (c.picks || []).slice(); const k = pk.indexOf(i); if (k >= 0) pk.splice(k, 1); else pk.push(i); this.patchSheet({ picks: pk, over: {} }); } }; }),
             pickNone: w === 'pick' && !picks.length,
-            spreadRows: pcs.map((pc, i) => ({ num: (i + 1) + ' of ' + pcs.length, title: pc.title.replace(/^.* (Slice \d+ of \d+)$/, '$1'), dur: this.fmtDur(pc.mins), day: dl(days[i]), iso: this.isoFromOff(days[i] === null || days[i] === undefined ? 0 : days[i]), id: 'spr-' + i, moved: !!(sh.over && sh.over[i] !== undefined), onDay: (e) => { const o = this.offFromIso(e.target.value); if (o === null) return; const ov = Object.assign({}, this.state.sheet.over || {}); ov[i] = o; this.patchSheet({ over: ov }); } }))
+            spreadRows: pcs.map((pc, i) => ({ num: (i + 1) + ' of ' + pcs.length, title: pc.title, dur: this.fmtDur(pc.mins), day: dl(days[i]), iso: this.isoFromOff(days[i] === null || days[i] === undefined ? 0 : days[i]), id: 'spr-' + i, moved: !!(sh.over && sh.over[i] !== undefined), onDay: (e) => { const o = this.offFromIso(e.target.value); if (o === null) return; const ov = Object.assign({}, this.state.sheet.over || {}); ov[i] = o; this.patchSheet({ over: ov }); } }))
           };
         })(),
         onSheetName: (e) => this.patchSheet({ title: e.target.value }),
