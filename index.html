@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 12, 3:59 PM';</script>
+<script>window.__plannerBuild = 'Dec 12, 4:06 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -61,7 +61,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 .pile-pop{opacity:0;animation:pilePop .7s cubic-bezier(.3,.7,.4,1) 1.2s forwards}
 @keyframes pilePop{0%{opacity:0;transform:translateY(-70px) rotate(-90deg) scale(.8)}20%{opacity:1}75%{transform:translateY(6px) rotate(0) scale(1)}100%{opacity:0;transform:translateY(14px) scale(.9)}}
 @media (prefers-reduced-motion: reduce){.scene-drop{display:none}.pile-pop{display:none}.scene-ly,.scene-ly span{animation:none!important}.scene-visit,.scene-visit-drop{display:none}}
-.rte:empty:before{content:attr(data-ph);color:#A39882}.rtebar{display:none}.rtew:focus-within .rtebar{display:flex}.rte ul,.rte ol{margin:2px 0;padding-left:22px}.rte p{margin:0}.rte a{color:#6E2F43}.rte mark{background:#FCE9A6;color:inherit;border-radius:2px}</style>
+.rte:empty:before{content:attr(data-ph);color:#A39882}.rtebar{display:none}.rtew:focus-within .rtebar,.rtew-on .rtebar{display:flex}.rte ul,.rte ol{margin:2px 0;padding-left:22px}.rte p{margin:0}.rte a{color:#6E2F43}.rte mark{background:#FCE9A6;color:inherit;border-radius:2px}</style>
 </helmet>
 <div style="width: 100%; height: 100vh; height: 100dvh; min-height: 560px; box-sizing: border-box; padding: {{rootPad}}; padding-top: calc({{rootPadTop}} + env(safe-area-inset-top, 0px)); padding-bottom: calc({{rootPadTop}} + env(safe-area-inset-bottom, 0px)); background: {{bdDesk}}; font-family: {{TK.fBody}}; color: #2B2722; display: flex; flex-direction: column; gap: 10px">
 <sc-if value="{{showPageToggle}}" hint-placeholder-val="{{ false }}">
@@ -1160,7 +1160,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 
 <sc-if value="{{addOpen}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 24; background: rgba(31,42,51,0.22); border-radius: 10px 3px 3px 10px; display: flex; align-items: flex-start; justify-content: center; padding-top: 70px; box-sizing: border-box">
-<div role="dialog" aria-label="Add a task" style="width: min(520px, calc(100% - 32px)); box-sizing: border-box; background: {{popBg}}; border-radius: 14px; box-shadow: 0 14px 34px rgba(0,0,0,0.28); padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div role="dialog" aria-label="Add a task" style="width: min(520px, calc(100% - 32px)); max-height: calc(100% - 90px); overflow-y: auto; box-sizing: border-box; background: {{popBg}}; border-radius: 14px; box-shadow: 0 14px 34px rgba(0,0,0,0.28); padding: 16px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; align-items: center; gap: 8px">
 <span style="flex: 1; font-family: {{TK.fHead}}; font-size: calc(22px * {{fsK}}); font-weight: 600; color: #1F2A33">Add a task</span>
 <button onClick="{{closeAdd}}" aria-label="Close" style="width: 32px; height: 32px; border: 0; border-radius: 16px; background: #F3EDE0; color: #2B2722; display: flex; align-items: center; justify-content: center; padding: 0">
@@ -1199,7 +1199,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <span style="position: relative; display: inline-flex; align-items: center; height: 26px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; border: 1px solid #E2D8C4; border-radius: 13px; font-size: calc(12px * {{fsK}}); font-weight: 600; white-space: nowrap; background: {{addFlagBg}}; color: {{addFlagFg}}"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg><span>{{addFlagLabel}}</span><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#8A8174" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6 9l6 6 6-6"></path></svg><label for="add-flag" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Flag</label><select id="add-flag" value="{{addFlag}}" onChange="{{onAddFlag}}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; border: 0; padding: 0; margin: 0; cursor: pointer; font-size: 16px"><option value="">No flag</option><option value="important">Important</option><option value="urgent">Urgent</option></select></span>
 </div>
 <label for="add-note" style="font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722; margin: 10px 0 4px">Notes</label>
-<div class="rtew" style="display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto">
+<div class="rtew rtew-on" style="display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto">
 <div class="rtebar" role="toolbar" aria-label="Text formatting" style="align-items: center; gap: 2px; padding: 0 0 3px">
 <button onPointerDown="{{rteKeep}}" onClick="{{rteBold}}" aria-label="Bold" title="Bold (⌘B)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); font-weight: 800">B</button>
 <button onPointerDown="{{rteKeep}}" onClick="{{rteItalic}}" aria-label="Italic" title="Italic (⌘I)" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); font-style: italic; font-family: Georgia, serif">I</button>
@@ -1210,7 +1210,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <span style="flex: 1"></span>
 <button onPointerDown="{{rteKeep}}" onClick="{{rteClear}}" aria-label="Clear formatting" title="Clear formatting" style="width: 30px; height: 28px; flex: none; border: 0; border-radius: 7px; background: transparent; color: #4A443B; padding: 0; display: flex; align-items: center; justify-content: center; font-size: calc(13.5px * {{fsK}}); width: auto; padding: 0 6px; font-size: calc(11px * {{fsK}}); color: #8A8174">Clear</button>
 </div>
-<div id="add-note" data-rte="{{addRte}}" contentEditable="true" role="textbox" aria-multiline="true" data-ph="Details, links, addresses, confirmation numbers…" onInput="{{rteIn}}" onBlur="{{rteOut}}" onPaste="{{rtePaste}}" class="rte" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid #E8DFCC; border-radius: 8px; padding: 6px 9px; font: inherit; font-size: calc(13px * {{fsK}}); line-height: 1.4; color: #2B2722; background: #FFFDF7; min-height: 44px; max-height: 70vh; overflow-y: auto; white-space: pre-wrap; word-break: break-word; -webkit-user-select: text; user-select: text; resize: vertical"></div>
+<div id="add-note" data-rte="{{addRte}}" contentEditable="true" role="textbox" aria-multiline="true" data-ph="Details, links, addresses, confirmation numbers…" onInput="{{rteIn}}" onBlur="{{rteOut}}" onPaste="{{rtePaste}}" class="rte" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px solid #E8DFCC; border-radius: 8px; padding: 6px 9px; font: inherit; font-size: calc(13px * {{fsK}}); line-height: 1.4; color: #2B2722; background: #FFFDF7; min-height: 96px; max-height: 45vh; overflow-y: auto; white-space: pre-wrap; word-break: break-word; -webkit-user-select: text; user-select: text; resize: vertical"></div>
 </div>
 </div>
 <div style="display: flex; justify-content: flex-end; gap: 8px">
@@ -4844,6 +4844,12 @@ Salsa" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px
 <div role="radiogroup" aria-label="Status" style="display: flex; gap: 4px"><sc-for list="{{eyStatusChips}}" as="c" hint-placeholder-count="3"><button role="radio" aria-checked="{{c.on}}" onClick="{{c.pick}}" style="height: 28px; flex: none; padding: 0 10px; border: 1px solid {{c.bd}}; border-radius: 14px; background: {{c.bg}}; color: {{c.fg}}; font-size: calc(12.5px * {{fsK}}); font-weight: 700">{{c.label}}</button></sc-for></div>
 <label for="ev-when" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">When</label>
 <select id="ev-when" value="{{eyWhenVal}}" onChange="{{eyOnWhen}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722"><sc-for list="{{eyWhenOpts}}" as="wo" hint-placeholder-count="5"><option value="{{wo.v}}">{{wo.l}}</option></sc-for></select>
+<label for="ev-cat" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Category</label>
+<select id="ev-cat" value="{{eyCatF}}" onChange="{{eyOnCatF}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722; max-width: 150px"><option value="all">Any category</option><sc-for list="{{eyCatFOpts}}" as="o" hint-placeholder-count="4"><option value="{{o.v}}">{{o.l}}</option></sc-for><option value="none">No category</option></select>
+<label for="ev-flag" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Flag</label>
+<select id="ev-flag" value="{{eyFlagF}}" onChange="{{eyOnFlagF}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722"><option value="all">Any flag</option><option value="important">Important</option><option value="urgent">Urgent</option><option value="flagged">Any flag set</option><option value="none">No flag</option></select>
+<label for="ev-pri" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">List</label>
+<select id="ev-pri" value="{{eyPriF}}" onChange="{{eyOnPriF}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722"><option value="all">Any list</option><option value="A">Must</option><option value="B">Should</option><option value="C">Could</option></select>
 <label for="ev-sort" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Sort</label>
 <select id="ev-sort" value="{{eySortVal}}" onChange="{{eyOnSort}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722"><option value="date">By date</option><option value="recent">Recently changed</option></select>
 <label for="ev-q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search</label>
@@ -5512,7 +5518,7 @@ class Component extends DCLogic {
       const ref = t.done && typeof t.doneDay === 'number' ? t.doneDay : (key === null ? null : Math.floor(key));
       const chg = t.changedAt || 0;
       out.push({ key: 't:' + t.id, kind: 'task', id: t.id, title: t.title || 'Untitled task', type: 'Task', when: when, sort: key, ref: ref, noDay: d === null,
-        sec: d !== null || t.bucket === 'week' ? (SEC[t.pri] || '') : '', cat: cn(t.cat), done: !!t.done,
+        sec: d !== null || t.bucket === 'week' ? (SEC[t.pri] || '') : '', cat: cn(t.cat), catKey: t.cat || null, flag: t.flag || null, pri: t.pri || null, done: !!t.done,
         status: t.done ? 'Done' + (typeof t.doneDay === 'number' ? ' ' + fd(t.doneDay) : '') : '', chg: chg });
     });
     (s.allDay || []).forEach(a => {
@@ -12903,8 +12909,8 @@ class Component extends DCLogic {
           rtePaste: (e) => { try { const cd = e.clipboardData; if (!cd) return; const html = cd.getData('text/html'), txt = cd.getData('text/plain'); e.preventDefault(); const clean = html ? this.cleanHtml(html) : this.noteHtml(txt); document.execCommand('insertHTML', false, clean); } catch (er) {} } }; })(),
       showEveryBtn: s.view === 'day' || s.view === 'week',
       ...(() => {
-        if (!s.everyOn) return { eyOn: false, eyOpen: () => this.setState({ everyOn: true, everySel: {}, everyAsk: null, everyF: Object.assign({ type: 'all', status: 'all', when: 'all', q: '' }, this.state.everyF || {}, { sort: 'date' }) }),
-          eyOpenRecent: () => this.setState({ everyOn: true, everySel: {}, everyAsk: null, bellOpen: false, everyF: { type: 'task', status: 'all', when: 'all', q: '', sort: 'date' } }) };
+        if (!s.everyOn) return { eyOn: false, eyOpen: () => this.setState({ everyOn: true, everySel: {}, everyAsk: null, everyF: Object.assign({ type: 'all', status: 'all', when: 'all', q: '' }, this.state.everyF || {}, { sort: 'date', status: 'open' }) }),
+          eyOpenRecent: () => this.setState({ everyOn: true, everySel: {}, everyAsk: null, bellOpen: false, everyF: { type: 'task', status: 'open', when: 'all', q: '', sort: 'date' } }) };
         const F = s.everyF || { type: 'all', status: 'all', when: 'all', q: '' };
         const setF = (p) => this.setState({ everyF: Object.assign({}, this.state.everyF || F, p), everyAsk: null });
         const all = this.everyItems(s);
@@ -12917,6 +12923,9 @@ class Component extends DCLogic {
           if (F.when === 'past' && !(it.ref !== null && it.ref < 0)) return false;
           if (F.when === 'up' && !(it.ref !== null && it.ref >= 0)) return false;
           if (F.when === 'noday' && !it.noDay) return false;
+          if (F.cat && F.cat !== 'all') { if (F.cat === 'none' ? !!it.catKey : it.catKey !== F.cat) return false; }
+          if (F.flag && F.flag !== 'all') { if (it.kind !== 'task') return false; if (F.flag === 'none' ? !!it.flag : F.flag === 'flagged' ? !it.flag : it.flag !== F.flag) return false; }
+          if (F.pri && F.pri !== 'all') { if (it.kind !== 'task' || it.pri !== F.pri) return false; }
           if (F.when === 'old' && !(it.ref !== null && it.ref < -90)) return false;
           if (q && (it.title + ' ' + it.cat + ' ' + it.type).toLowerCase().indexOf(q) < 0) return false;
           return true;
@@ -12932,6 +12941,8 @@ class Component extends DCLogic {
         const ask = s.everyAsk === 'remove';
         return {
           eyOn: true, eyOpen: () => {}, eyOpenRecent: () => {},
+          eyCatF: F.cat || 'all', eyOnCatF: (e) => setF({ cat: e.target.value }), eyCatFOpts: this.CAT_ORDER.map(k => ({ v: k, l: this.CATS[k].name })),
+          eyFlagF: F.flag || 'all', eyOnFlagF: (e) => setF({ flag: e.target.value }), eyPriF: F.pri || 'all', eyOnPriF: (e) => setF({ pri: e.target.value }),
           eySortVal: F.sort === 'recent' ? 'recent' : 'date', eyOnSort: (e) => setF({ sort: e.target.value }),
           eyRecentNone: F.sort === 'recent' && !shown.length,
           eyClose: () => this.setState({ everyOn: false, everySel: {}, everyAsk: null }),
