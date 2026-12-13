@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 12, 8:41 PM';</script>
+<script>window.__plannerBuild = 'Dec 13, 6:37 AM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2218,9 +2218,9 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
 <div style="display: flex; align-items: center; gap: 10px; min-height: 18px">
 <div aria-hidden="true" style="flex: 1; min-width: 40px; height: 9px; border-radius: 5px; background: #EFE7D6; overflow: hidden; display: flex"><sc-for list="{{wc.bkSegs}}" as="bs" hint-placeholder-count="4"><div style="height: 100%; width: {{bs.w}}%; background: {{bs.bg}}; opacity: {{bs.op}}"></div></sc-for></div>
-<span style="flex: none; font-size: calc(12px * {{fsH}}); font-weight: 700; color: {{wc.capColor}}; white-space: nowrap">{{wc.openLabel}}</span>
+<sc-if value="{{wc.showCap}}" hint-placeholder-val="{{ true }}"><span style="flex: none; font-size: calc(12px * {{fsH}}); font-weight: 700; color: {{wc.capColor}}; white-space: nowrap">{{wc.openLabel}}</span></sc-if>
 </div>
-<div style="margin-top: -2px; font-size: calc(11.5px * {{fsK}}); color: {{g7A}}; line-height: 1.35">{{wc.bkText}}<sc-if value="{{wc.bkSep}}" hint-placeholder-val="{{ true }}"> · </sc-if><strong style="color: #3A342D">{{wc.bkOpen}}</strong></div>
+<sc-if value="{{wc.showBk}}" hint-placeholder-val="{{ true }}"><div style="margin-top: -2px; font-size: calc(11.5px * {{fsK}}); color: {{g7A}}; line-height: 1.35">{{wc.bkText}}<sc-if value="{{wc.bkSep}}" hint-placeholder-val="{{ true }}"> · </sc-if><strong style="color: #3A342D">{{wc.bkOpen}}</strong></div></sc-if>
 <sc-if value="{{wc.hasSpecial}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-wrap: wrap; gap: 4px">
 <sc-for list="{{wc.specials}}" as="sp" hint-placeholder-count="1">
@@ -8709,8 +8709,9 @@ class Component extends DCLogic {
     if (tot.past) parts.push('Already passed ' + this.fmtDur(tot.past));
     const tasks = (tot.tk || 0) + Math.max(0, anyM || 0);
     if (tasks) parts.push('Tasks ' + this.fmtDur(tasks));
+    const tasksText = tasks ? 'Tasks ' + this.fmtDur(tasks) : '';
     const openM = (tot.open || 0) - anyLeft;
-    return { segs: segs, text: parts.join(' · '), openText: openM > 0 ? 'Open ' + this.fmtDur(openM) : (anyLeft > 0 ? '' : 'Open 0h'), hasPast: !!tot.past, names: names, shade: shade, hasEv: !!tot.ev, hasOut: !!tot.out };
+    return { segs: segs, text: parts.join(' · '), tasksText: tasksText, openText: openM > 0 ? 'Open ' + this.fmtDur(openM) : (anyLeft > 0 ? '' : 'Open 0h'), hasPast: !!tot.past, names: names, shade: shade, hasEv: !!tot.ev, hasOut: !!tot.out };
   }
   dayStats(off) {
     const placed = this.dayItems(off);
@@ -10340,7 +10341,8 @@ class Component extends DCLogic {
       const bkd = this.dayBreakdown(off, anyM);
       bkd.names.forEach(nm => { if (!weekKeyNames.some(x => x.l === nm)) weekKeyNames.push({ l: nm, bg: bkd.shade(nm) }); }); if (bkd.hasEv) weekKeyEv = true; if (bkd.hasOut) weekKeyOut = true; if (bkd.hasPast) weekKeyPast = true;
       weekCols.push({
-        bkSegs: bkd.segs, bkText: bkd.text, bkOpen: bkd.openText, bkSep: !!bkd.text && !!bkd.openText,
+        // Under the bar: just Tasks and Open for today and later (the legend explains the colors); nothing for days that have passed.
+        bkSegs: bkd.segs, bkText: off < 0 ? '' : bkd.tasksText, bkOpen: off < 0 ? '' : bkd.openText, bkSep: off >= 0 && !!bkd.tasksText && !!bkd.openText, showBk: off >= 0 && !!(bkd.tasksText || bkd.openText), showCap: off >= 0,
         hasSpecial: wSp.length > 0, specials: wSp,
         hasTip: tipHere,
         tipTitle: tipHere ? tip.title : '',
@@ -10354,8 +10356,8 @@ class Component extends DCLogic {
         dayFg: off === 0 ? this.TK.t6E2F43 : (off < 0 ? '#A39882' : '#3A342D'),
         eventsText: s.commitments.filter(c => c.counts !== false).map(c => this.cSegs(c, off).filter(g => !g.skipped && g.part !== 'morn').map(g => (c.title || 'Fixed') + ' ' + this.fmtClock(g.st % 1440, true) + '–' + this.fmtClock(g.en % 1440, true))).reduce((a, x) => a.concat(x), [])
           .concat(this.dayItems(off).filter(b => b.fixed || b.taskId).sort((a, b) => a.start - b.start).map(b => this.fmtTime(b.start, false) + ' ' + (b.taskId ? ((taskById[b.taskId] || {}).title || 'Task') : b.title))).join('  ·  '),
-        hasEvents: this.dayItems(off).some(b => b.fixed || b.taskId) || s.commitments.some(c => c.counts !== false && this.cSegs(c, off).some(g => !g.skipped && g.part !== 'morn')),
-        noChips: !chips.length && !wSel,
+        hasEvents: off >= 0 && (this.dayItems(off).some(b => b.fixed || b.taskId) || s.commitments.some(c => c.counts !== false && this.cSegs(c, off).some(g => !g.skipped && g.part !== 'morn'))),
+        noChips: off >= 0 && !chips.length && !wSel,
         barTip: this.fmtDur(stt.fixed) + ' fixed · ' + this.fmtDur(stt.taskOnly + anyM) + ' of tasks · ' + this.fmtDur(Math.max(0, stt.open - anyM)) + ' open',
         headBg: off === 0 ? '#1E3A5F' : 'transparent', headFg: off === 0 ? '#FFFFFF' : (off < 0 ? '#8A8170' : '#1F2A33'),
         bars: bars,
