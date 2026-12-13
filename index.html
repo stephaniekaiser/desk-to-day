@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 12, 8:31 PM';</script>
+<script>window.__plannerBuild = 'Dec 12, 8:41 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -9225,6 +9225,9 @@ class Component extends DCLogic {
           r.title = gt + t.title;
           if (gt) r.tParts = [{ text: gt, bg: 'transparent' }].concat(r.tParts || []);
           rows.push(r);
+        } else if (t.groupId && isDay) {
+          // Day page: each piece is just a task row (its name already says "(2/4)"); no heading line.
+          rows.push(this.rowFor(t, false, false, sm));
         } else if (t.groupId) {
           if (seen[t.groupId]) return;
           seen[t.groupId] = true;
