@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 13, 6:49 AM';</script>
+<script>window.__plannerBuild = 'Dec 13, 6:54 AM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2210,7 +2210,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </sc-if>
 <div class="scrollbox" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding: 2px 4px 2px 2px">
 <sc-for list="{{weekCols}}" as="wc" hint-placeholder-count="7">
-<div onDragOver="{{allowDrop}}" onDrop="{{wc.drop}}" style="flex: none; display: flex; gap: 10px; min-height: 62px; box-sizing: border-box; padding: 8px 10px 8px 6px; border-radius: 10px; background: {{wc.bg}}; box-shadow: {{wc.ring}}">
+<div id="{{wc.rowId}}" onDragOver="{{allowDrop}}" onDrop="{{wc.drop}}" style="flex: none; display: flex; gap: 10px; min-height: 62px; box-sizing: border-box; padding: 8px 10px 8px 6px; border-radius: 10px; background: {{wc.bg}}; box-shadow: {{wc.ring}}">
 <button onClick="{{wc.open}}" aria-label="Open {{wc.full}}" title="Open this day" style="width: 44px; flex: none; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 1px; padding: 2px 0; color: {{wc.dayFg}}">
 <span style="font-size: calc(11px * {{fsH}}); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em">{{wc.dow}}</span>
 <span style="font-family: {{TK.fHead}}; font-size: calc(22px * {{fsH}}); font-weight: 600; line-height: 1">{{wc.date}}</span>
@@ -2241,6 +2241,8 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <sc-if value="{{wc.placingOn}}" hint-placeholder-val="{{ false }}">
 <button onClick="{{wc.assign}}" style="min-height: 26px; border: 1.5px dashed #C99A06; border-radius: 6px; background: #FCE9A6; color: #3B3010; font-size: calc(11px * {{fsK}}); font-weight: 700; padding: 0 10px">This day</button>
 </sc-if>
+<sc-if value="{{wc.moreOn}}" hint-placeholder-val="{{ false }}"><button onClick="{{wc.moreTap}}" aria-label="{{wc.moreAria}}" style="min-height: 26px; border: 1px solid #D8CDB6; border-radius: 13px; background: #FFFFFF; color: {{TK.t6E2F43}}; font-size: calc(12px * {{fsK}}); font-weight: 700; padding: 0 10px; white-space: nowrap">{{wc.moreLabel}}</button></sc-if>
+<sc-if value="{{wc.lessOn}}" hint-placeholder-val="{{ false }}"><button onClick="{{wc.moreTap}}" style="min-height: 26px; border: 1px solid #D8CDB6; border-radius: 13px; background: #FFFFFF; color: {{TK.t6E2F43}}; font-size: calc(12px * {{fsK}}); font-weight: 700; padding: 0 10px; white-space: nowrap">Show less</button></sc-if>
 <sc-if value="{{wc.noChips}}" hint-placeholder-val="{{ false }}">
 <span style="font-size: calc(11.5px * {{fsK}}); font-style: italic; color: #A39882">No tasks yet</span>
 </sc-if>
@@ -5533,6 +5535,17 @@ class Component extends DCLogic {
     }
     if (this.ready) { try { this.stampChanged(); } catch (er) {} try { this.repSweep(); } catch (er) {} }
     if (this._kbOn && this.kbApply) this.kbApply();
+    // Week page: open with today at the top of the list.
+    try {
+      const wt = this.state.view === 'week' ? document.getElementById('wk-today') : null;
+      if (!wt) this._wkTop = false;
+      else if (!this._wkTop) {
+        this._wkTop = true;
+        const go = () => { const el = document.getElementById('wk-today'); if (!el) return; let sc = el.parentElement; while (sc && sc !== document.body && !(sc.scrollHeight > sc.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+          if (sc && sc !== document.body) sc.scrollTop += el.getBoundingClientRect().top - sc.getBoundingClientRect().top - 2; };
+        requestAnimationFrame(() => { go(); setTimeout(go, 120); });
+      }
+    } catch (er) {}
     try { const ta = document.getElementById('sc-title'); if (ta) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; } } catch (er) {}
     try { const z = this.uiZoom(); if (z !== this._lastZoom) { this._lastZoom = z; if (this.onResize) setTimeout(() => this.onResize(), 0); } } catch (er) {}
     setTimeout(() => this.rteSync(), 0);
@@ -10370,7 +10383,20 @@ class Component extends DCLogic {
         capColor: off < 0 ? '#8A8170' : stt.open - anyM < 60 ? '#B0503C' : (off < 0 ? '#A39882' : '#3A342D'),
         fixedPct: Math.round(stt.fixed / WL * 100),
         planPct: Math.round(stt.taskOnly / WL * 100),
-        chips: chips,
+        ...(() => {
+          // Busy past days: one line of finished tasks, then "+N more" (tap to show them all).
+          if (off >= 0 || chips.length < 2) return { chips: chips, moreOn: false, lessOn: false };
+          const open = !!(s.wkMore && s.wkMore[off]);
+          const vw = s.vw || 1194, k = this.tK();
+          const rowW = vw < 900 ? vw - 190 : Math.max(260, (vw - 90) / 2 - 120);
+          const chipW = (c) => Math.min(rowW, String(c.label || '').length * 6.6 * k + 26 * k) + 4;
+          let used = 70 * k, n = 0;
+          for (; n < chips.length; n++) { const w = chipW(chips[n]); if (n > 0 && used + w > rowW) break; used += w; }
+          if (chips.length - n < 2) return { chips: chips, moreOn: false, lessOn: false };
+          const tog = () => this.setState(st => ({ wkMore: Object.assign({}, st.wkMore || {}, { [off]: !open }) }));
+          return open ? { chips: chips, moreOn: false, lessOn: true, moreTap: tog } : { chips: chips.slice(0, n), moreOn: true, lessOn: false, moreLabel: '+' + (chips.length - n) + ' more', moreAria: 'Show ' + (chips.length - n) + ' more finished tasks', moreTap: tog };
+        })(),
+        rowId: off === 0 ? 'wk-today' : '',
         habitLabel: hb ? (hPlanV ? kfmt(hDoneV) + '/' + kfmt(hPlanV) : 'no walks') : '',
         habitTitle: hb ? hDoneV.toLocaleString('en-US') + ' of ' + hPlanV.toLocaleString('en-US') + ' planned steps walked' : '',
         hDone: hDoneP,
