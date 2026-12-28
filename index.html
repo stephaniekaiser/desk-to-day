@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 11:04 AM';</script>
+<script>window.__plannerBuild = 'Dec 28, 11:14 AM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2538,7 +2538,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <label for="gtitle" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Intention</label>
 <div style="display: flex; align-items: center; gap: 10px; min-width: 0">
 <button onClick="{{iGoWhy}}" aria-label="My why" title="My why" style="width: 44px; height: 44px; flex: none; border: 2px solid #FFFFFF; border-radius: 22px; padding: 0; overflow: hidden; background: {{TK.tFBEDEE}}; box-shadow: 0 1px 4px rgba(0,0,0,0.18); cursor: pointer"><img src="{{iPhoto}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"></button>
-<input id="gtitle" value="{{gTitle}}" onChange="{{gOnTitle}}" style="flex: 1; min-width: 0; outline-color: {{TK.tA0526A}}; height: 46px; box-sizing: border-box; border: 0; border-bottom: 1px solid #E6DCC8; background: transparent; padding: 0 8px; font-family: {{TK.fBody}}; font-size: calc(32px * {{fsH}}); font-weight: 600; color: {{TK.t6E2F43}}; border-radius: 6px">
+<input id="gtitle" value="{{gTitle}}" onChange="{{gOnTitle}}" style="flex: 1; min-width: 0; outline-color: {{TK.tA0526A}}; height: 46px; box-sizing: border-box; border: 0; border-bottom: 1px solid #E6DCC8; background: transparent; padding: 0 8px; font-family: {{TK.fBody}}; font-size: calc({{iTitlePx}}px * {{fsH}}); font-weight: 600; color: {{TK.t6E2F43}}; border-radius: 6px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden">
 </div>
 </div>
 
@@ -2880,7 +2880,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <div style="padding: 18px 6px; font-size: calc(13px * {{fsK}}); color: {{g7A}}">Nothing linked yet. In Details, link the habits that help you get here, and they will show up with their numbers.</div>
 </sc-if>
 <sc-if value="{{iShowHelpers}}" hint-placeholder-val="{{ false }}">
-<section aria-label="What's helping" style="flex: none; display: flex; flex-direction: column; gap: 6px">
+<section aria-label="Helpers" style="flex: none; display: flex; flex-direction: column; gap: 6px">
 <sc-for list="{{iHelpers}}" as="hp" hint-placeholder-count="2">
 <button onClick="{{hp.open}}" style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 10px; border: 1px solid #EDE5D4; border-radius: 10px; background: #FFFFFF; text-align: left; color: #2B2722">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" style="flex: none; stroke: {{hp.color}}"><path d="{{hp.icon}}"></path></svg>
@@ -11274,6 +11274,7 @@ class Component extends DCLogic {
         this.setState({ iLinkDraft: '', iLink: false });
       };
       Object.assign(iVals, {
+        iTitlePx: (this.state.vw || 1194) < 1100 ? 27 : 32,
         iKindLabel: KIND[k].long + (k === 'reach' && g.measure !== 'number' ? ', step by step' : ''), iKindIcon: KIND[k].icon, iKindColor: '#6B6358',
         iColor: col.swatch, iTint: col.a, iUnit: g.unit || '',
         iHasPhoto: !!photo, iPhoto: photo || '', iCustomPhoto: !!custom, iIsDefaultPhoto: !custom,
@@ -11324,7 +11325,7 @@ class Component extends DCLogic {
           const n = this.state.goals.filter(x => x.onDay && x.status === 'active' && (x.kind === 'build' || x.kind === 'break') && x.id !== g.id).length;
           upd({ onDay: !g.onDay });
         },
-        iTabs: (k === 'reach' ? (g.measure === 'number' ? [['progress', 'How it\'s going'], ['helping', 'What\'s helping'], ['log', 'Log'], ['details', 'Details'], ['why', 'My why']] : [['progress', 'How it\'s going'], ['helping', 'What\'s helping'], ['details', 'Details'], ['why', 'My why']]) : [['progress', 'How it\'s going'], ['log', 'Log'], ['details', 'Details'], ['why', 'My why']]).map(o => {
+        iTabs: (k === 'reach' ? (g.measure === 'number' ? [['progress', 'How it\'s going'], ['helping', 'Helpers'], ['log', 'Log'], ['details', 'Details'], ['why', 'My why']] : [['progress', 'How it\'s going'], ['helping', 'Helpers'], ['details', 'Details'], ['why', 'My why']]) : [['progress', 'How it\'s going'], ['log', 'Log'], ['details', 'Details'], ['why', 'My why']]).map(o => {
           const on = tabNow === o[0];
           return { label: o[1], sel: on ? 'true' : 'false', fg: on ? this.TK.t6E2F43 : '#8A8174', line: on ? this.TK.tC9849A : 'transparent', pick: () => this.setState({ iTab: o[0] }) };
         }),
