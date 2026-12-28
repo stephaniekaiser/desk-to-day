@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 10:59 AM';</script>
+<script>window.__plannerBuild = 'Dec 28, 11:04 AM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -10537,7 +10537,7 @@ class Component extends DCLogic {
       const anyTop = tlOffset + weekTlH + 5 + 26 + 5 + 17;
       // Still to do on this day, then (today and past days) what was finished that day, grayed with a line through.
       const doneHere = off <= 0 ? s.tasks.filter(t => t.done && t.doneDay === off) : [];
-      const chips = s.tasks.filter(t => !t.done && !sm[t.id] && this.effDay(t, sm) === off).concat(doneHere).map((t, ci2) => {
+      const chips = s.tasks.filter(t => !t.done && (sm[t.id] ? sm[t.id].day === off : this.effDay(t, sm) === off)).sort((a, b) => (sm[a.id] ? 0 : 1) - (sm[b.id] ? 0 : 1) || (sm[a.id] && sm[b.id] ? sm[a.id].start - sm[b.id].start : 0)).concat(doneHere).map((t, ci2) => {
         const cc = this.catStyle(t.cat);
         const isS = !!(wSel && wSel.id === t.id);
         const tipOn = !!(tip && tip.off === off && tip.j === 'c' + ci2);
@@ -10591,8 +10591,8 @@ class Component extends DCLogic {
         ring: off === 0 ? ('0 0 0 1.5px ' + this.TK.t6E2F43) : 'inset 0 0 0 1px ' + this.PP.edge,
         dayFg: off === 0 ? this.TK.t6E2F43 : (off < 0 ? '#A39882' : '#3A342D'),
         eventsText: s.commitments.filter(c => c.counts !== false).map(c => this.cSegs(c, off).filter(g => !g.skipped && g.part !== 'morn').map(g => (c.title || 'Fixed') + ' ' + this.fmtClock(g.st % 1440, true) + '–' + this.fmtClock(g.en % 1440, true))).reduce((a, x) => a.concat(x), [])
-          .concat(this.dayItems(off).filter(b => b.fixed || b.taskId).sort((a, b) => a.start - b.start).map(b => this.fmtTime(b.start, false) + ' ' + (b.taskId ? ((taskById[b.taskId] || {}).title || 'Task') : b.title))).join('  ·  '),
-        hasEvents: off >= 0 && (this.dayItems(off).some(b => b.fixed || b.taskId) || s.commitments.some(c => c.counts !== false && this.cSegs(c, off).some(g => !g.skipped && g.part !== 'morn'))),
+          .concat(this.dayItems(off).filter(b => b.fixed).sort((a, b) => a.start - b.start).map(b => this.fmtTime(b.start, false) + ' ' + (b.taskId ? ((taskById[b.taskId] || {}).title || 'Task') : b.title))).join('  ·  '),
+        hasEvents: off >= 0 && (this.dayItems(off).some(b => b.fixed) || s.commitments.some(c => c.counts !== false && this.cSegs(c, off).some(g => !g.skipped && g.part !== 'morn'))),
         noChips: off >= 0 && !chips.length && !wSel,
         barTip: this.fmtDur(stt.fixed) + ' fixed · ' + this.fmtDur(stt.taskOnly + anyM) + ' of tasks · ' + this.fmtDur(Math.max(0, stt.open - anyM)) + ' open',
         headBg: off === 0 ? '#1E3A5F' : 'transparent', headFg: off === 0 ? '#FFFFFF' : (off < 0 ? '#8A8170' : '#1F2A33'),
