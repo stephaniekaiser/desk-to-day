@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 11:18 AM';</script>
+<script>window.__plannerBuild = 'Dec 28, 1:27 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2965,6 +2965,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <span style="font-size: calc(15px * {{fsK}}); font-weight: 700; color: #2B2722">{{iLgAddTitle}}</span>
 <div style="display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap">
 <div style="display: flex; flex-direction: column; gap: 3px"><label for="lg-date" style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}">Day</label><input id="lg-date" type="date" required max="{{iLgToday}}" value="{{iLgAddDate}}" onChange="{{iLgOnDate}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722"></div>
+<div style="display: flex; flex-direction: column; gap: 3px"><label for="lg-time" style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}">Time (optional)</label><input id="lg-time" type="time" value="{{iLgTime}}" onInput="{{iLgOnTime}}" onChange="{{iLgOnTime}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722"></div>
 <sc-if value="{{iLgHasLabels}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 3px"><label for="lg-label" style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}">Label</label><select id="lg-label" value="{{iLgLabelVal}}" onChange="{{iLgOnLabel}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722; padding: 0 6px"><sc-for list="{{iLgLabelOpts}}" as="lo" hint-placeholder-count="3"><option value="{{lo.v}}">{{lo.l}}</option></sc-for></select></div></sc-if>
 <sc-if value="{{iLgIsTrack}}" hint-placeholder-val="{{ false }}"><div style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 3px"><label for="lg-what" style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}">What (optional)</label><input id="lg-what" value="{{iLgWhat}}" onInput="{{iLgOnWhat}}" onChange="{{iLgOnWhat}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722"></div></sc-if>
 <div style="display: flex; flex-direction: column; gap: 3px"><label for="lg-amt" style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}">Amount</label><span style="display: flex; align-items: center; gap: 6px"><input id="lg-amt" type="number" inputmode="decimal" min="0" value="{{iLgAmt}}" onInput="{{iLgOnAmt}}" onChange="{{iLgOnAmt}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722; width: 100px"><span style="font-size: calc(12.5px * {{fsK}}); color: {{g6B}}">{{iLgUnit}}</span></span></div>
@@ -5623,6 +5624,7 @@ class Component extends DCLogic {
     this.setState({ courses: courses, tasks: tasks });
   }
   componentDidUpdate(prevProps, prevState) {
+    if (this.ready && this.state.goals !== this._hlGoals) { try { this.hlogSweep(); } catch (e) {} }
     if (this.ready && !this._stepsMoving && this.state.courses !== this._mcRef) { this._mcRef = this.state.courses; if ((this.state.courses || []).some(c => (c.assignments || []).some(a => (a.checklist || []).length))) { this._stepsMoving = true; setTimeout(() => this.migrateSteps(), 0); } }
     // (prevState is not always passed in this runtime, so never read it unguarded: an error here would skip saving below)
     try { const ps = prevState || {}; if (!prevState || ps.view !== this.state.view || ps.vw !== this.state.vw || ps.settings !== this.state.settings) { if (!this._mpT) this._mpT = setTimeout(() => { this._mpT = null; this.measurePages(); }, 60); } } catch (err) {}
@@ -7379,7 +7381,7 @@ class Component extends DCLogic {
     if (d.bandView) out.bandView = keys(d.bandView, x => { const i = x.lastIndexOf(':'); const v = +x.slice(i + 1); return i < 0 || isNaN(v) ? x : x.slice(0, i + 1) + (v - k); });
     if (d.series) out.series = d.series.map(x => Object.assign(fix(x, ['anchor', 'until']), { exceptions: keys(x.exceptions) }));
     if (d.commitments) out.commitments = d.commitments.map(c => Object.assign({}, c, { skips: (c.skips || []).map(n), over: keys(c.over) }));
-    if (d.goals) out.goals = d.goals.map(g => { const r = fix(g, ['target', 'startDay']); if (g.logs) r.logs = keys(g.logs); if (g.totals) r.totals = keys(g.totals); if (g.entries) r.entries = g.entries.map(e => Object.assign({}, e, { d: n(e.d) })); if (g.tlog) r.tlog = g.tlog.map(e => Object.assign({}, e, { d: n(e.d) })); return r; });
+    if (d.goals) out.goals = d.goals.map(g => { const r = fix(g, ['target', 'startDay']); if (g.logs) r.logs = keys(g.logs); if (g.totals) r.totals = keys(g.totals); if (g.entries) r.entries = g.entries.map(e => Object.assign({}, e, { d: n(e.d) })); if (g.tlog) r.tlog = g.tlog.map(e => Object.assign({}, e, { d: n(e.d) })); if (g.hlog) r.hlog = g.hlog.map(e => Object.assign({}, e, { d: n(e.d) })); return r; });
     if (d.notes) out.notes = d.notes.map(x => fix(x, ['day']));
     if (d.timeOff) out.timeOff = d.timeOff.map(x => fix(x, ['start', 'end']));
     if (d.allDay) out.allDay = d.allDay.map(a => fix(a, ['start', 'end']));
@@ -7878,6 +7880,31 @@ class Component extends DCLogic {
   goalHand(g, d) {
     if (this.goalHasTotal(g, d)) return Math.max(0, g.totals[d] - this.goalSess(g, d));
     return g && g.logs && typeof g.logs[d] === 'number' ? g.logs[d] : 0;
+  }
+  nowMin() { const t = new Date(); return t.getHours() * 60 + t.getMinutes(); }
+  // Timed entries for Build and Break: hlog [{id, d, v, t}] records each add. logs[d] stays the day total;
+  // when today's total goes up from anywhere (quick buttons, the Day page), the difference is stamped with the time now.
+  hlogSweep() {
+    const goals = this.state.goals || [], prev = this._hlGoals, day = this.Y0 + '-' + this.M0 + '-' + this.D0;
+    const sameDay = this._hlDay === day; this._hlGoals = goals; this._hlDay = day;
+    if (!prev || !sameDay) return;
+    const pm = {}; prev.forEach(g => { pm[g.id] = g; });
+    let n = this.state.nextId, changed = false;
+    const out = goals.map(g => {
+      const k = g.kind || 'reach'; if (k !== 'build' && k !== 'break') return g;
+      const T = (g.logs || {})[0], P = pm[g.id] ? (pm[g.id].logs || {})[0] : undefined;
+      const hl = g.hlog || [], today = hl.filter(e => e.d === 0), S = today.reduce((q, e) => q + (+e.v || 0), 0);
+      const tN = typeof T === 'number' ? T : 0;
+      if (S > tN + 1e-9) { // total went down: trim the latest entries
+        let over = S - tN; const keep = hl.slice();
+        for (let i = keep.length - 1; i >= 0 && over > 1e-9; i--) { if (keep[i].d !== 0) continue; const v = +keep[i].v || 0; if (v <= over) { over -= v; keep.splice(i, 1); } else { keep[i] = Object.assign({}, keep[i], { v: Math.round((v - over) * 100) / 100 }); over = 0; } }
+        changed = true; return Object.assign({}, g, { hlog: keep });
+      }
+      const pN = typeof P === 'number' ? P : 0;
+      if (tN > pN + 1e-9 && S < tN - 1e-9) { const delta = Math.round((tN - Math.max(S, pN)) * 100) / 100; if (delta > 0) { changed = true; return Object.assign({}, g, { hlog: hl.concat([{ id: 'hl' + (n++), d: 0, v: delta, t: this.nowMin() }]) }); } }
+      return g;
+    });
+    if (changed) { this._hlGoals = out; this.setState({ goals: out, nextId: n }); }
   }
   goalAddHand(g, d, q) {
     this.setState({ goals: this.state.goals.map(x => {
@@ -11049,8 +11076,8 @@ class Component extends DCLogic {
     };
     const selI = selG;
     // Logged today? Only for intentions that expect a log every day (Build, Break, Track) and are active.
-    const iDue = (g) => g.status === 'active' && ['build', 'break', 'track'].indexOf(kindOf(g)) >= 0;
-    const iLogged = (g) => { const k = kindOf(g); if (k === 'build') return buildVal(g, 0) > 0; if (k === 'break') return !!(g.logs && typeof g.logs[0] === 'number'); if (k === 'track') return (g.tlog || []).some(e => e.d === 0); return false; };
+    const iDue = (g) => g.status === 'active' && (['build', 'break', 'track'].indexOf(kindOf(g)) >= 0 || (kindOf(g) === 'reach' && g.measure === 'number'));
+    const iLogged = (g) => { const k = kindOf(g); if (k === 'build') return buildVal(g, 0) > 0; if (k === 'break') return !!(g.logs && typeof g.logs[0] === 'number'); if (k === 'track') return (g.tlog || []).some(e => e.d === 0); if (k === 'reach') return (g.entries || []).some(e => e.d === 0); return false; };
     const iCard = (g) => {
       const on = !!(selI && selI.id === g.id);
       const col = colOf(g).swatch;
@@ -11346,15 +11373,31 @@ class Component extends DCLogic {
         const days = {};
         const add = (d, row) => { if (d < lo || d > 0) return; (days[d] = days[d] || []).push(row); };
         const numIn = (val, fn) => ({ editable: true, amtVal: String(val), onAmt: (e) => { const v = parseFloat(String(e.target.value).replace(/,/g, '')); if (v >= 0) fn(v); } });
+        const tm = (e) => typeof e.t === 'number' ? this.fmtClock(e.t, false) : '';
+        const r2 = (q) => Math.round(q * 100) / 100;
+        // One row per timed entry, plus an "Earlier" row for any amount logged before entries had times.
+        const timedRows = (d, T, plain) => {
+          const es = (g.hlog || []).filter(e => e.d === d).slice().sort((a, b) => (typeof a.t === 'number' ? a.t : -1) - (typeof b.t === 'number' ? b.t : -1));
+          const S = es.reduce((q, e) => q + (+e.v || 0), 0);
+          const setDay = (x, nv) => { const lg = Object.assign({}, x.logs || {}); if (nv > 0) lg[d] = r2(nv); else delete lg[d]; return lg; };
+          const rest = r2(T - S);
+          if (rest > 0 || !es.length) add(d, Object.assign({ what: es.length ? 'Earlier' : plain, unit: unit, val: es.length ? rest : T, removeLbl: 'Clear',
+            remove: () => updG(x => es.length ? { logs: setDay(x, S) } : { logs: setDay(x, 0), hlog: (x.hlog || []).filter(y => y.d !== d) }) },
+            numIn(es.length ? rest : T, (n) => updG(x => ({ logs: setDay(x, S + n) })))));
+          es.forEach(e => add(d, Object.assign({ what: (tm(e) || 'No time') + (plain === 'Count' ? '' : ''), unit: unit, val: +e.v || 0, removeLbl: 'Delete',
+            remove: () => updG(x => ({ hlog: (x.hlog || []).filter(y => y.id !== e.id), logs: setDay(x, ((x.logs || {})[d] || 0) - (+e.v || 0)) })) },
+            numIn(e.v, (n) => updG(x => ({ hlog: (x.hlog || []).map(y => y.id === e.id ? Object.assign({}, y, { v: n }) : y), logs: setDay(x, ((x.logs || {})[d] || 0) + n - (+e.v || 0)) }))))));
+        };
         const hb = g.habitId ? (s.habits || []).find(h => h.id === g.habitId) : null;
         if (k === 'build') {
           const keys = {}; Object.keys(g.logs || {}).forEach(d => { keys[d] = 1; }); Object.keys(g.totals || {}).forEach(d => { keys[d] = 1; });
           Object.keys(keys).map(Number).forEach(d => {
             const hasT = this.goalHasTotal(g, d), v = hasT ? g.totals[d] : (g.logs || {})[d] || 0;
             if (!v && !hasT) return;
-            add(d, Object.assign({ what: hasT ? 'Day total from phone or watch' : 'Logged by hand', unit: unit, val: v,
-              remove: () => updG(x => { const lg = Object.assign({}, x.logs || {}), tt = Object.assign({}, x.totals || {}); delete lg[d]; delete tt[d]; return { logs: lg, totals: tt }; }), removeLbl: 'Clear' },
-              numIn(v, (n) => updG(x => hasT ? { totals: Object.assign({}, x.totals, { [d]: n }) } : { logs: Object.assign({}, x.logs, { [d]: n }) }))));
+            if (!hasT) { timedRows(d, v, 'Logged by hand'); return; }
+            add(d, Object.assign({ what: 'Day total from phone or watch', unit: unit, val: v,
+              remove: () => updG(x => { const lg = Object.assign({}, x.logs || {}), tt = Object.assign({}, x.totals || {}); delete lg[d]; delete tt[d]; return { logs: lg, totals: tt, hlog: (x.hlog || []).filter(y => y.d !== d) }; }), removeLbl: 'Clear' },
+              numIn(v, (n) => updG(x => ({ totals: Object.assign({}, x.totals, { [d]: n }) })))));
           });
           if (hb) Object.keys(s.placedByDay || {}).forEach(kk => { const d = Number(kk); (s.placedByDay[kk] || []).forEach(b => {
             if (b.habitId !== hb.id || !b.done) return;
@@ -11364,13 +11407,13 @@ class Component extends DCLogic {
           }); });
         } else if (k === 'break') {
           Object.keys(g.logs || {}).map(Number).forEach(d => { const v = g.logs[d]; if (typeof v !== 'number') return;
-            add(d, Object.assign({ what: 'Count', unit: unit, val: v, removeLbl: 'Clear', remove: () => updG(x => { const lg = Object.assign({}, x.logs || {}); delete lg[d]; return { logs: lg }; }) }, numIn(v, (n) => updG(x => ({ logs: Object.assign({}, x.logs, { [d]: n }) }))))); });
+            timedRows(d, v, 'Count'); });
         } else if (k === 'track') {
-          (g.tlog || []).forEach(e => add(e.d, Object.assign({ what: [e.l, e.w].filter(Boolean).join(' · ') || 'Entry', unit: unit === '$' ? '' : unit, pre: unit === '$' ? '$' : '', val: +e.v || 0, removeLbl: 'Delete',
+          (g.tlog || []).forEach(e => add(e.d, Object.assign({ what: [tm(e), e.l, e.w].filter(Boolean).join(' · ') || 'Entry', unit: unit === '$' ? '' : unit, pre: unit === '$' ? '$' : '', val: +e.v || 0, removeLbl: 'Delete',
             remove: () => updG(x => ({ tlog: (x.tlog || []).filter(y => y.id !== e.id) })) }, numIn(e.v, (n) => updG(x => ({ tlog: (x.tlog || []).map(y => y.id === e.id ? Object.assign({}, y, { v: n }) : y) }))))));
         } else {
-          (g.entries || []).forEach(e => add(e.d, Object.assign({ what: 'Check-in', unit: unit, val: e.v, removeLbl: 'Delete',
-            remove: () => updG(x => ({ entries: (x.entries || []).filter(y => y.d !== e.d) })) }, numIn(e.v, (n) => updG(x => ({ entries: (x.entries || []).map(y => y.d === e.d ? { d: e.d, v: n } : y) }))))));
+          (g.entries || []).forEach(e => add(e.d, Object.assign({ what: tm(e) ? 'Check-in · ' + tm(e) : 'Check-in', unit: unit, val: e.v, removeLbl: 'Delete',
+            remove: () => updG(x => ({ entries: (x.entries || []).filter(y => y.d !== e.d) })) }, numIn(e.v, (n) => updG(x => ({ entries: (x.entries || []).map(y => y.d === e.d ? Object.assign({}, y, { v: n }) : y) }))))));
         }
         const dl = Object.keys(days).map(Number).sort((a, b) => b - a).map(d => {
           const rows = days[d].map((r, ri) => Object.assign({ editable: false, amtTxt: '', pre: '', id: 'lg-' + g.id + '-' + d + '-' + ri }, r, { notEdit: !r.editable }));
@@ -11384,6 +11427,7 @@ class Component extends DCLogic {
           iLgRanges: [['4w', '4 weeks'], ['3m', '3 months'], ['all', 'All']].map(o => { const sel = R0 === o[0]; return { label: o[1], checked: sel ? 'true' : 'false', bg: sel ? '#FFFFFF' : 'transparent', fg: sel ? this.TK.t6E2F43 : '#6B6358', shadow: sel ? '0 1px 2px rgba(0,0,0,0.12)' : 'none', set: () => this.setState({ iLgRange: o[0] }) }; }),
           iLgDays: dl, iLgNone: !dl.length, iLgNoneTxt: 'Nothing logged ' + (R0 === 'all' ? 'yet.' : 'in this stretch.'),
           iLgAddDate: iso(Math.min(0, A.d)), iLgOnDate: (e) => { if (e.target.value) setA({ d: Math.min(0, fromIso(e.target.value)) }); }, iLgToday: iso(0),
+          iLgTime: A.tm || '', iLgOnTime: (e) => setA({ tm: e.target.value }),
           iLgAmt: A.amt, iLgOnAmt: (e) => setA({ amt: e.target.value }), iLgUnit: k === 'track' && unit === '$' ? '$' : unit,
           iLgIsTrack: k === 'track', iLgWhat: A.what, iLgOnWhat: (e) => setA({ what: e.target.value }),
           iLgLabelVal: A.l, iLgLabelOpts: [{ v: '', l: 'No label' }].concat((g.labels || []).map(lb => ({ v: lb.l, l: lb.l }))), iLgOnLabel: (e) => setA({ l: e.target.value }), iLgHasLabels: k === 'track' && (g.labels || []).length > 0,
@@ -11391,11 +11435,13 @@ class Component extends DCLogic {
             const a2 = (this.state.iLgAdd && this.state.iLgAdd.gid === g.id) ? this.state.iLgAdd : A;
             const v = parseFloat(String(a2.amt).replace(/,/g, '')); if (!(v >= 0) || String(a2.amt).trim() === '') { this.setError('Add an amount first.'); return; }
             const d = Math.min(0, a2.d || 0);
-            if (k === 'track') { const n5 = this.state.nextId; this.setState({ nextId: n5 + 1, iLgAdd: Object.assign({}, a2, { amt: '', what: '' }) }); updG(x => ({ trkSet: true, tlog: (x.tlog || []).concat([{ id: 'tl' + n5, d: d, v: v, w: String(a2.what || '').trim(), l: a2.l || '' }]) })); return; }
-            if (k === 'reach') updG(x => ({ entries: (x.entries || []).filter(y => y.d !== d).concat([{ d: d, v: v }]) }));
-            else if (k === 'break') updG(x => ({ logs: Object.assign({}, x.logs || {}, { [d]: ((x.logs || {})[d] || 0) + v }) }));
+            const tmv = /^(\d{1,2}):(\d{2})/.exec(a2.tm || ''); const tt = tmv ? (+tmv[1]) * 60 + (+tmv[2]) : null; const tO = tt === null ? {} : { t: tt };
+            if (k === 'track') { const n5 = this.state.nextId; this.setState({ nextId: n5 + 1, iLgAdd: Object.assign({}, a2, { amt: '', what: '', tm: '' }) }); updG(x => ({ trkSet: true, tlog: (x.tlog || []).concat([Object.assign({ id: 'tl' + n5, d: d, v: v, w: String(a2.what || '').trim(), l: a2.l || '' }, tO)]) })); return; }
+            if (k === 'reach') updG(x => ({ entries: (x.entries || []).filter(y => y.d !== d).concat([Object.assign({ d: d, v: v }, tO)]) }));
+            else if (k === 'break' || !this.goalHasTotal(g, d)) { const n5 = this.state.nextId; this.setState({ nextId: n5 + 1 });
+              updG(x => ({ logs: Object.assign({}, x.logs || {}, { [d]: r2(((x.logs || {})[d] || 0) + v) }), hlog: (x.hlog || []).concat([Object.assign({ id: 'hl' + n5, d: d, v: v }, tO)]) })); }
             else this.goalAddHand(g, d, v);
-            this.setState({ iLgAdd: Object.assign({}, a2, { amt: '' }) });
+            this.setState({ iLgAdd: Object.assign({}, a2, { amt: '', tm: '' }) });
           },
           iLgAddTitle: k === 'reach' ? 'Add a check-in' : k === 'break' ? 'Add to a day' : 'Add an entry'
         };
@@ -11551,7 +11597,7 @@ class Component extends DCLogic {
         const setDr = (p) => this.setState({ trkDraft: Object.assign({}, liveDr(), p) });
         const addEnt = (e) => {
           const n5 = this.state.nextId;
-          this.setState({ nextId: n5 + 1, goals: this.state.goals.map(x => x.id === g.id ? Object.assign({}, x, { trkSet: true, tlog: (x.tlog || []).concat([Object.assign({ id: 'tl' + n5, d: tD }, e)]) }) : x) });
+          this.setState({ nextId: n5 + 1, goals: this.state.goals.map(x => x.id === g.id ? Object.assign({}, x, { trkSet: true, tlog: (x.tlog || []).concat([Object.assign({ id: 'tl' + n5, d: tD }, tD === 0 ? { t: this.nowMin() } : {}, e)]) }) : x) });
         };
         const addNow = () => {
           const d2 = liveDr();
@@ -11666,7 +11712,7 @@ class Component extends DCLogic {
         const logNow = () => {
           const v = parseFloat(this.state.iLogDraft);
           if (!(v > 0)) return;
-          upd({ entries: (g.entries || []).filter(e => e.d !== 0).concat([{ d: 0, v: v }]) });
+          upd({ entries: (g.entries || []).filter(e => e.d !== 0).concat([{ d: 0, v: v, t: this.nowMin() }]) });
           this.setState({ iLogDraft: '' });
           this.setToast('Logged ' + v + ' ' + g.unit + ' for today.');
         };
@@ -11689,7 +11735,7 @@ class Component extends DCLogic {
           iLastV: String(last.v), iLogDraft: s.iLogDraft || '',
           iLogRows: (g.entries || []).slice().sort((a, b) => b.d - a.d).map(e => ({
             date: this.DSHORT[this.dowFor(e.d)] + ', ' + dayName(e.d), id: 'ilv' + e.d, value: String(e.v),
-            onVal: (ev) => { const v = parseFloat(ev.target.value); if (!(v > 0)) return; upd({ entries: (g.entries || []).map(x => x.d === e.d ? { d: e.d, v: v } : x) }); },
+            onVal: (ev) => { const v = parseFloat(ev.target.value); if (!(v > 0)) return; upd({ entries: (g.entries || []).map(x => x.d === e.d ? Object.assign({}, x, { v: v }) : x) }); },
             remove: () => upd({ entries: (g.entries || []).filter(x => x.d !== e.d) })
           })),
           iLogShowAll: !!s.iLogAll, iLogMaxH: s.iLogAll ? 600 : 132, iLogToggleLabel: s.iLogAll ? 'Show fewer' : 'Show all ' + (g.entries || []).length,
