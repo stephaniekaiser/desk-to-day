@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 27, 6:57 PM';</script>
+<script>window.__plannerBuild = 'Dec 27, 7:12 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -409,6 +409,9 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </sc-for>
 <sc-if value="{{deskDoneEmpty}}" hint-placeholder-val="{{ false }}">
 <div style="padding: 14px 4px; font-size: calc(13px * {{fsK}}); color: {{g7A}}">{{deskDoneEmptyMsg}}</div>
+</sc-if>
+<sc-if value="{{deskDoneMode}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; padding: 12px 4px 4px; font-size: calc(12.5px * {{fsK}}); color: {{g7A}}"><span>Showing this week. Older finished tasks are in</span><button onClick="{{eyOpenDone}}" style="min-height: 30px; border: 0; background: transparent; padding: 0 2px; color: {{TK.t6E2F43}}; font-size: calc(12.5px * {{fsK}}); font-weight: 700; text-decoration: underline">See everything</button></div>
 </sc-if>
 </div>
 </sc-if>
@@ -2296,7 +2299,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
 <sc-for list="{{dkB3}}" as="kb" hint-placeholder-count="3">
 <sc-if value="{{kb.filled}}" hint-placeholder-val="{{ false }}">
-<div onDragOver="{{kb.over}}" onDrop="{{kb.drop}}" style="min-width: 0; min-height: 40px; display: flex; align-items: center; gap: 4px; background: {{kb.bg}}; border-radius: 8px; padding: 4px 2px 4px 8px">
+<div draggable="true" onDragStart="{{kb.dragStart}}" onDragEnd="{{kb.dragEnd}}" title="Drag to move" onDragOver="{{kb.over}}" onDrop="{{kb.drop}}" style="min-width: 0; min-height: 40px; cursor: grab; display: flex; align-items: center; gap: 4px; background: {{kb.bg}}; border-radius: 8px; padding: 4px 2px 4px 8px">
 <span style="flex: none; font-family: {{TK.fHead}}; font-size: calc(16px * {{fsH}}); font-weight: 600; color: {{b3Accent}}">{{kb.num}}</span>
 <button onClick="{{kb.open}}" aria-label="Edit {{kb.title}}" title="Edit" style="flex: 1; min-width: 0; border: 0; background: transparent; padding: 0; font: inherit; text-align: left; cursor: pointer"><span style="font-size: calc(12.5px * {{fsK}}); line-height: 1.25; color: #2B2722; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-decoration: {{kb.strike}}">{{kb.title}}</span></button>
 <button onClick="{{kb.remove}}" aria-label="Remove {{kb.title}} from Week Makers" style="width: 26px; height: 26px; flex: none; border: 0; background: transparent; color: {{g8A}}; padding: 0">×</button>
@@ -5550,7 +5553,7 @@ class Component extends DCLogic {
       const old = this.lastRefs;
       if (!old || refs.some((r, i) => r !== old[i])) { this.lastRefs = refs; if (old) this.scheduleSave(); }
     }
-    if (this.ready) { try { this.stampChanged(); } catch (er) {} try { this.repSweep(); } catch (er) {} }
+    if (this.ready) { try { this.stampChanged(); } catch (er) {} try { this.repSweep(); } catch (er) {} try { this.planSweep(); } catch (er) {} }
     if (this._kbOn && this.kbApply) this.kbApply();
     // Week page: open with today at the top of the list.
     try {
@@ -8299,6 +8302,14 @@ class Component extends DCLogic {
       if (j >= 0) at = j;
     }
     tasks.splice(at, 0, t);
+    // Moving a task back to the Desk (or to a different day) takes it off the calendar, so it isn't in two places at once.
+    const sc = this.schedMap()[id];
+    const offCal = sc && (t.bucket === 'desk' || t.bucket === 'month' || (typeof t.dayAssign === 'number' && t.dayAssign !== sc.day) || (t.bucket === 'week' && t.dayAssign === null && Object.prototype.hasOwnProperty.call(opts, 'dayAssign')));
+    if (offCal) {
+      const pb = {}; Object.keys(this.state.placedByDay || {}).forEach(k => { pb[k] = (this.state.placedByDay[k] || []).filter(b => b.taskId !== id); });
+      this.setState({ tasks: tasks, placedByDay: pb, dropKey: null, sel: null });
+      return;
+    }
     this.setState({ tasks: tasks, dropKey: null, sel: null });
   }
   hover(key) { if (this.state.dropKey !== key) this.setState({ dropKey: key }); }
@@ -8338,6 +8349,28 @@ class Component extends DCLogic {
   weekStartOff(anchor) {
     const d = this.dowFor(anchor);
     return anchor - ((d - this.state.settings.weekStart + 7) % 7);
+  }
+  // Keep things where they really are:
+  //  - a task on the calendar belongs to that day (some ways of scheduling left it filed under "On my desk")
+  //  - a Week Maker that went back to the Desk or to another week leaves that week's Week Makers
+  planSweep() {
+    const s = this.state, sm = this.schedMap();
+    const fix = s.tasks.filter(t => sm[t.id] && t.bucket !== 'week');
+    const cur = this.weekStartOff(0), b3 = s.big3ByWeek || {}, byId = {};
+    s.tasks.forEach(t => { byId[t.id] = t; });
+    let b3c = null;
+    Object.keys(b3).forEach(ws => {
+      if (+ws < cur) return;
+      const arr = b3[ws] || [];
+      const nx = arr.map(id => { const t = id && byId[id]; if (!t || t.done) return id; const gone = t.bucket === 'desk' || (t.bucket === 'week' && this.effWeek(t) !== +ws && !sm[t.id]) || (sm[t.id] && this.weekStartOff(sm[t.id].day) !== +ws); return gone ? null : id; });
+      if (nx.some((x, i) => x !== arr[i])) { b3c = b3c || Object.assign({}, b3); b3c[ws] = nx; }
+    });
+    if (!fix.length && !b3c) return;
+    const ids = {}; fix.forEach(t => { ids[t.id] = sm[t.id].day; });
+    const patch = {};
+    if (fix.length) patch.tasks = s.tasks.map(t => ids[t.id] === undefined ? t : Object.assign({}, t, { bucket: 'week', dayAssign: ids[t.id], weekOf: this.weekStartOff(ids[t.id]) }));
+    if (b3c) patch.big3ByWeek = b3c;
+    this.setState(patch);
   }
   setBig3(ws, k, id) {
     const m = Object.assign({}, this.state.big3ByWeek);
@@ -9399,7 +9432,10 @@ class Component extends DCLogic {
     let deskDoneGroups = [], deskDoneEmpty = false, deskDoneEmptyMsg = '';
     if (doneMode) {
       const N = this.THEME.sec.N, byDay = {};
-      s.tasks.filter(t => t.done && (!deskQ || qWhy(t))).forEach(t => { const k = typeof t.doneDay === 'number' ? t.doneDay : 'x'; (byDay[k] = byDay[k] || []).push(t); });
+      // Only this week (your week start); older finished tasks are in See everything. Newest finished first within a day.
+      const wk0 = this.weekStartOff(0);
+      s.tasks.filter(t => t.done && typeof t.doneDay === 'number' && t.doneDay >= wk0 && (!deskQ || qWhy(t))).forEach(t => { const k = t.doneDay; (byDay[k] = byDay[k] || []).push(t); });
+      Object.keys(byDay).forEach(k => byDay[k].sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0)));
       const keys = Object.keys(byDay).filter(k => k !== 'x').map(Number).sort((a, b) => b - a);
       if (byDay.x) keys.push('x');
       const dayName = (d) => d === 'x' ? 'Earlier' : d === 0 ? 'Today' : d === -1 ? 'Yesterday' : d === 1 ? 'Tomorrow' : this.DSHORT[this.dowFor(d)] + ' ' + this.MONTHS[this.dateFor(d).getMonth()] + ' ' + this.dateFor(d).getDate();
@@ -9409,7 +9445,7 @@ class Component extends DCLogic {
           rows: list.map(t => { const w = deskQ ? qWhy(t) : ''; return { title: (t.groupId && s.groups[t.groupId] && String(t.title || '').indexOf(s.groups[t.groupId].title) !== 0 ? s.groups[t.groupId].title + ' · ' : '') + t.title, when: (w && w !== 'title' ? w + ' · ' : '') + this.fmtDur(t.mins || 0), undo: () => this.setTaskDone(t.id, false, null, true) }; }) };
       });
       deskDoneEmpty = !keys.length;
-      deskDoneEmptyMsg = deskQ ? 'No finished task matches "' + String(s.deskQ).trim() + '".' : 'Nothing finished yet. Tasks you check off will show up here.';
+      deskDoneEmptyMsg = deskQ ? 'No finished task matches "' + String(s.deskQ).trim() + '".' : 'Nothing finished yet this week. Tasks you check off will show up here.';
       sections = [];
       this._deskGroupIds = [];
     }
@@ -9982,9 +10018,11 @@ class Component extends DCLogic {
           dkB3Prompt: n === 0 ? 'If only three things get done ' + when + ', what should they be? Drag them here, or tap a star.' : (n < 3 ? 'Room for ' + (3 - n) + ' more.' : 'All three picked. Nice.'),
           dkB3: [0, 1, 2].map(k => {
             const t = live[k];
-            const drop = (e) => { e.preventDefault(); e.stopPropagation(); const d = this.drag; this.drag = null; if (d && d.kind === 'task') putIn(k, d.id); else this.setState({ dropKey: null }); };
+            const drop = (e) => { e.preventDefault(); e.stopPropagation(); const d = this.drag; this.drag = null;
+              if (d && d.kind === 'task' && d.fromB3 && d.fromB3.ws === deskWs) { const arr = (this.state.big3ByWeek[deskWs] || []).slice(0, 3); while (arr.length < 3) arr.push(null); const other = arr[k]; arr[k] = d.id; arr[d.fromB3.k] = d.fromB3.k === k ? d.id : other; this.setState({ big3ByWeek: Object.assign({}, this.state.big3ByWeek, { [deskWs]: arr }), dropKey: null }); return; }
+              if (d && d.kind === 'task') putIn(k, d.id); else this.setState({ dropKey: null }); };
             const key = 'dkb3:' + k, hot = s.dropKey === key;
-            return t ? { filled: true, empty: false, num: k + 1, title: t.title, strike: t.done ? 'line-through' : 'none', drop: drop, over: (e) => { e.preventDefault(); this.hover(key); }, bg: hot ? '#FCE9A6' : '#FFFFFF', remove: () => this.setBig3(deskWs, k, null), open: () => this.openTaskEdit(t.id) }
+            return t ? { filled: true, empty: false, num: k + 1, title: t.title, dragStart: (e) => { this.drag = { kind: 'task', id: t.id, fromB3: { ws: deskWs, k: k } }; try { e.dataTransfer.setData('text/plain', t.id); e.dataTransfer.effectAllowed = 'move'; } catch (er) {} }, dragEnd: () => { this.drag = null; if (this.state.dropKey) this.setState({ dropKey: null }); }, strike: t.done ? 'line-through' : 'none', drop: drop, over: (e) => { e.preventDefault(); this.hover(key); }, bg: hot ? '#FCE9A6' : '#FFFFFF', remove: () => this.setBig3(deskWs, k, null), open: () => this.openTaskEdit(t.id) }
               : { filled: false, empty: true, num: k + 1, drop: drop, over: (e) => { e.preventDefault(); this.hover(key); }, bg: hot ? '#FCE9A6' : 'transparent' };
           })
         };
@@ -13274,7 +13312,8 @@ class Component extends DCLogic {
       showEveryBtn: s.view === 'day' || s.view === 'week',
       ...(() => {
         if (!s.everyOn) return { eyOn: false, eyOpen: () => this.setState({ everyOn: true, everySel: {}, everyAsk: null, everyF: Object.assign({ type: 'all', status: 'all', when: 'all', q: '' }, this.state.everyF || {}, { sort: 'date', status: 'open' }) }),
-          eyOpenRecent: () => this.setState({ everyOn: true, everySel: {}, everyAsk: null, bellOpen: false, everyF: { type: 'task', status: 'open', when: 'all', q: '', sort: 'date' } }) };
+          eyOpenRecent: () => this.setState({ everyOn: true, everySel: {}, everyAsk: null, bellOpen: false, everyF: { type: 'task', status: 'open', when: 'all', q: '', sort: 'date' } }),
+          eyOpenDone: () => this.setState({ everyOn: true, everySel: {}, everyAsk: null, bellOpen: false, everyF: { type: 'task', status: 'done', when: 'all', q: '', sort: 'date' } }) };
         const F = s.everyF || { type: 'all', status: 'all', when: 'all', q: '' };
         const setF = (p) => this.setState({ everyF: Object.assign({}, this.state.everyF || F, p), everyAsk: null });
         const all = this.everyItems(s);
@@ -13304,7 +13343,7 @@ class Component extends DCLogic {
         const LIM = 400;
         const ask = s.everyAsk === 'remove';
         return {
-          eyOn: true, eyOpen: () => {}, eyOpenRecent: () => {},
+          eyOn: true, eyOpen: () => {}, eyOpenRecent: () => {}, eyOpenDone: () => {},
           eyCatF: F.cat || 'all', eyOnCatF: (e) => setF({ cat: e.target.value }), eyCatFOpts: this.CAT_ORDER.map(k => ({ v: k, l: this.CATS[k].name })),
           eyFlagF: F.flag || 'all', eyOnFlagF: (e) => setF({ flag: e.target.value }), eyPriF: F.pri || 'all', eyOnPriF: (e) => setF({ pri: e.target.value }),
           eySortVal: F.sort === 'recent' ? 'recent' : 'date', eyOnSort: (e) => setF({ sort: e.target.value }),
