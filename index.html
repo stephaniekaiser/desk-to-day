@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 10:12 AM';</script>
+<script>window.__plannerBuild = 'Dec 28, 10:23 AM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2316,14 +2316,27 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <div onDragOver="{{dz.over}}" onDrop="{{dz.drop}}" style="flex: {{dz.flex}}; min-height: 0; display: flex; flex-direction: column; gap: 4px; background: {{dz.bg}}; border: 1px solid {{dz.border}}; border-radius: 12px; padding: 10px 12px">
 <div style="display: flex; align-items: center; gap: 8px">
 <span style="font-size: calc(12px * {{fsH}}); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: {{TK.t6E2F43}}">{{dz.title}}</span>
+<label for="plan-group" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Group planned tasks by</label><select id="plan-group" value="{{dz.planGroupVal}}" onChange="{{dz.onPlanGroup}}" style="height: 28px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; color: #2B2722; font-family: inherit; font-size: calc(12px * {{fsH}}); font-weight: 700; padding: 0 6px"><option value="list">By list</option><option value="day">By day</option><option value="cat">By category</option></select>
 <span style="margin-left: auto; font-size: calc(12px * {{fsH}}); font-weight: 700; color: #4A443B">{{dz.total}}</span>
 </div>
 <div style="font-size: calc(12px * {{fsK}}); color: {{dz.noteColor}}">{{dz.note}}</div>
 <div class="scrollbox" style="flex: 1; min-height: 0; overflow-y: auto">
 <sc-for list="{{dz.rows}}" as="z" hint-placeholder-count="2">
+<sc-if value="{{z.isHead}}" hint-placeholder-val="{{ false }}">
+<div onDragOver="{{z.over}}" onDrop="{{z.drop}}" style="display: flex; align-items: center; gap: 6px; padding: 10px 0 4px; border-bottom: 1px solid #E8DFCC; background: {{z.headBg}}">
+<button onClick="{{z.toggle}}" aria-expanded="{{z.open}}" style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; min-height: 30px; border: 0; background: transparent; padding: 0; text-align: left">
+<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: {{g7A}}; transform: {{z.chev}}"><path d="M6 9l6 6l6-6"></path></svg>
+<sc-if value="{{z.dotOn}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 4px; flex: none; background: {{z.dot}}"></span></sc-if>
+<span style="font-size: calc(12px * {{fsH}}); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4A443B">{{z.name}}</span>
+<span style="margin-left: auto; font-size: calc(11.5px * {{fsH}}); color: {{g7A}}">{{z.meta}}</span>
+</button>
+</div>
+</sc-if>
+<sc-if value="{{z.isTask}}" hint-placeholder-val="{{ true }}">
 <div draggable="true" data-tid="{{z.id}}" onDragStart="{{z.dragStart}}" onDragEnd="{{dragEnd}}" onDragOver="{{z.over}}" onDrop="{{z.drop}}" style="display: flex; align-items: center; gap: 8px; min-height: calc(40px * {{rowK}}); border-bottom: 1px solid #EFE7D6; box-shadow: {{z.dropShadow}}; background: {{z.flashBg}}; transition: background 0.5s">
 <span aria-hidden="true" style="width: 14px; flex: none; display: flex; align-items: center; justify-content: center; color: #B9AF9C; cursor: grab"><svg width="8" height="14" viewBox="0 0 12 18" fill="currentColor"><circle cx="3" cy="3" r="1.6"></circle><circle cx="9" cy="3" r="1.6"></circle><circle cx="3" cy="9" r="1.6"></circle><circle cx="9" cy="9" r="1.6"></circle><circle cx="3" cy="15" r="1.6"></circle><circle cx="9" cy="15" r="1.6"></circle></svg></span>
 <button onClick="{{z.edit}}" aria-label="{{z.title}}, {{z.dur}}. Tap to edit" style="flex: 1; min-width: 0; align-self: stretch; display: flex; align-items: center; gap: 8px; border: 0; background: transparent; padding: 0; text-align: left; color: #2B2722">
+<sc-if value="{{z.hasCat}}" hint-placeholder-val="{{ false }}"><svg role="img" aria-label="{{z.catName}}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; stroke: {{z.catColor}}"><path d="{{z.catD}}"></path></svg></sc-if>
 <span style="flex: 1; min-width: 0; font-size: calc(14px * {{fsK}}); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{z.title}}</span>
 <span style="flex: none; font-size: calc(12px * {{fsH}}); font-weight: 700; color: {{g6B}}">{{z.dur}}</span>
 </button>
@@ -2332,6 +2345,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"></path><path d="M11 6l-6 6 6 6"></path></svg>
 </button>
 </div>
+</sc-if>
 </sc-for>
 <sc-if value="{{dz.isEmpty}}" hint-placeholder-val="{{ false }}">
 <div style="min-height: 40px; margin-top: 4px; border: 1px dashed #CFC4AE; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: calc(12px * {{fsK}}); color: {{g7A}}">{{dz.emptyText}}</div>
@@ -9989,6 +10003,40 @@ class Component extends DCLogic {
     laterZone.noteColor = '#6B6358';
     const deskWs = typeof s.deskWs === 'number' && s.deskWs >= curWs0 ? s.deskWs : curWs0;
     const deskZone = deskWs === curWs0 ? weekZone : zoneFor('week', deskWs);
+    // Plan ahead's planned list: group by List (Must/Should/Could), Day or Category. Dropping into a group gives the task that group's list, day or category.
+    (() => {
+      const gb = ['list', 'day', 'cat'].indexOf(s.settings.planGroup) >= 0 ? s.settings.planGroup : 'list';
+      const fold = s.planFold || {};
+      const ws = deskWs;
+      const live = s.tasks.map((t, i) => ({ t: t, i: i })).filter(x => x.t.bucket === 'week' && !x.t.done && this.effWeek(x.t) === ws);
+      const dl = (d) => d === 0 ? 'Today' : d === 1 ? 'Tomorrow' : this.DSHORT[this.dowFor(d)] + ' ' + this.MONTHS[this.dateFor(d).getMonth()] + ' ' + this.dateFor(d).getDate();
+      const catKeys = Object.keys(this.CATS || {});
+      const keyOf = (t) => gb === 'list' ? (t.pri || 'C') : gb === 'day' ? (this.effDay(t, sm) === null ? 'none' : String(this.effDay(t, sm))) : (t.cat && this.CATS[t.cat] ? t.cat : 'none');
+      let groups;
+      if (gb === 'list') groups = ['A', 'B', 'C'].map(k => ({ k: k, name: this.PRI[k].name, patch: { pri: k } }));
+      else if (gb === 'day') { groups = []; for (let d = ws; d < ws + 7; d++) groups.push({ k: String(d), name: dl(d), patch: { dayAssign: d } }); groups.push({ k: 'none', name: 'No day yet', patch: { dayAssign: null } }); }
+      else { groups = catKeys.map(k => ({ k: k, name: this.CATS[k].name, patch: { cat: k }, color: this.CATS[k].color })); groups.push({ k: 'none', name: 'No category', patch: { cat: null } }); }
+      const sorted = live.slice().sort((a, b) => order[a.t.pri] - order[b.t.pri] || a.i - b.i);
+      const apply = (id, g) => { const tk = this.state.tasks.find(x => x.id === id); if (!tk) return; if (gb === 'cat') { if ((tk.cat || null) !== (g.patch.cat || null)) this.setState(st => ({ tasks: st.tasks.map(x => x.id === id ? Object.assign({}, x, { cat: g.patch.cat || undefined }) : x) })); } };
+      const rows = [];
+      groups.forEach(g => {
+        const mine = sorted.filter(x => keyOf(x.t) === g.k);
+        if (!mine.length && (gb === 'cat' || (gb === 'day' && (g.k === 'none' || +g.k < 0)))) return;
+        const hotKey = 'pg:' + g.k, mins = mine.reduce((a, x) => a + (x.t.mins || 0), 0);
+        const base = { bucket: 'week', weekOf: ws };
+        const opts = (extra) => Object.assign({}, base, gb === 'cat' ? {} : g.patch, extra || {});
+        const dropIn = (e, before) => { const d0 = this.drag; this.dropTask(e, opts(before ? { before: before } : (gb === 'day' ? {} : {}))); if (d0 && d0.kind === 'task') setTimeout(() => apply(d0.id, g), 0); };
+        const open = !fold[gb + ':' + g.k];
+        rows.push({ isHead: true, isTask: false, name: g.name, meta: mine.length ? mine.length + (mine.length === 1 ? ' task' : ' tasks') + ' · ' + this.fmtDur(mins) : 'Drop here', open: open ? 'true' : 'false', chev: open ? 'rotate(0deg)' : 'rotate(-90deg)', dotOn: !!g.color, dot: g.color || 'transparent',
+          headBg: s.dropKey === hotKey ? '#FCF3D0' : 'transparent', over: (e) => { e.preventDefault(); e.stopPropagation(); this.hover(hotKey); }, drop: (e) => dropIn(e),
+          toggle: () => this.setState(st => ({ planFold: Object.assign({}, st.planFold || {}, { [gb + ':' + g.k]: open }) })) });
+        if (!open) return;
+        mine.forEach(x => { const r = this.rowFor(x.t, true, false, sm); r.isHead = false; r.isTask = true; r.drop = (e) => dropIn(e, x.t.id); rows.push(r); });
+      });
+      deskZone.rows = rows;
+      deskZone.planGroupVal = gb;
+      deskZone.onPlanGroup = (e) => this.setSetting({ planGroup: e.target.value || 'list' });
+    })();
     let deskOpen = 0;
     for (let d = Math.max(0, deskWs); d < deskWs + 7; d++) deskOpen += Math.max(0, this.dayStats(d).open - this.anyTimeMins(d, sm));
     const deskUsable = Math.round(deskOpen * s.settings.buffer / 100);
