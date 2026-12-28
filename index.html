@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 27, 7:12 PM';</script>
+<script>window.__plannerBuild = 'Dec 28, 9:58 AM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -440,7 +440,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </sc-if>
 <sc-if value="{{t.isTask}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; padding-left: {{t.indent}}">
-<div draggable="true" data-tid="{{t.id}}" onDragStart="{{t.dragStart}}" onDragEnd="{{dragEnd}}" onDragOver="{{t.over}}" onDrop="{{t.drop}}" style="display: flex; align-items: center; gap: 4px; min-height: {{t.rowH}}px; box-sizing: border-box; padding: calc(2px * {{rowK}}) 0; border-bottom: 1px solid #E8DFCC; background: {{t.rowBg}}; box-shadow: {{t.dropShadow}}">
+<div draggable="true" data-tid="{{t.id}}" onDragStart="{{t.dragStart}}" onDragEnd="{{dragEnd}}" onDragOver="{{t.over}}" onDrop="{{t.drop}}" style="display: flex; align-items: center; gap: 4px; min-height: {{t.rowH}}px; box-sizing: border-box; padding: calc(2px * {{rowK}}) 0; border-bottom: 1px solid #E8DFCC; background: {{t.rowBg}}; box-shadow: {{t.dropShadow}}; transition: background 0.5s">
 <sc-if value="{{t.noSel}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" title="Drag to reorder" style="width: 14px; flex: none; align-self: stretch; display: flex; align-items: center; justify-content: center; color: #B9AF9C; cursor: grab">
 <svg width="8" height="14" viewBox="0 0 12 18" fill="currentColor"><circle cx="3" cy="3" r="1.6"></circle><circle cx="9" cy="3" r="1.6"></circle><circle cx="3" cy="9" r="1.6"></circle><circle cx="9" cy="9" r="1.6"></circle><circle cx="3" cy="15" r="1.6"></circle><circle cx="9" cy="15" r="1.6"></circle></svg>
 </span></sc-if>
@@ -2321,7 +2321,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <div style="font-size: calc(12px * {{fsK}}); color: {{dz.noteColor}}">{{dz.note}}</div>
 <div class="scrollbox" style="flex: 1; min-height: 0; overflow-y: auto">
 <sc-for list="{{dz.rows}}" as="z" hint-placeholder-count="2">
-<div draggable="true" onDragStart="{{z.dragStart}}" onDragEnd="{{dragEnd}}" onDragOver="{{z.over}}" onDrop="{{z.drop}}" style="display: flex; align-items: center; gap: 8px; min-height: calc(40px * {{rowK}}); border-bottom: 1px solid #EFE7D6; box-shadow: {{z.dropShadow}}">
+<div draggable="true" data-tid="{{z.id}}" onDragStart="{{z.dragStart}}" onDragEnd="{{dragEnd}}" onDragOver="{{z.over}}" onDrop="{{z.drop}}" style="display: flex; align-items: center; gap: 8px; min-height: calc(40px * {{rowK}}); border-bottom: 1px solid #EFE7D6; box-shadow: {{z.dropShadow}}; background: {{z.flashBg}}; transition: background 0.5s">
 <span aria-hidden="true" style="width: 14px; flex: none; display: flex; align-items: center; justify-content: center; color: #B9AF9C; cursor: grab"><svg width="8" height="14" viewBox="0 0 12 18" fill="currentColor"><circle cx="3" cy="3" r="1.6"></circle><circle cx="9" cy="3" r="1.6"></circle><circle cx="3" cy="9" r="1.6"></circle><circle cx="9" cy="9" r="1.6"></circle><circle cx="3" cy="15" r="1.6"></circle><circle cx="9" cy="15" r="1.6"></circle></svg></span>
 <button onClick="{{z.edit}}" aria-label="{{z.title}}, {{z.dur}}. Tap to edit" style="flex: 1; min-width: 0; align-self: stretch; display: flex; align-items: center; gap: 8px; border: 0; background: transparent; padding: 0; text-align: left; color: #2B2722">
 <span style="flex: 1; min-width: 0; font-size: calc(14px * {{fsK}}); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{z.title}}</span>
@@ -5555,6 +5555,14 @@ class Component extends DCLogic {
     }
     if (this.ready) { try { this.stampChanged(); } catch (er) {} try { this.repSweep(); } catch (er) {} try { this.planSweep(); } catch (er) {} }
     if (this._kbOn && this.kbApply) this.kbApply();
+    try {
+      const fid = this.state.flashId;
+      if (fid && this._flashScrolled !== fid) {
+        this._flashScrolled = fid;
+        const goF = () => { document.querySelectorAll('[data-tid="' + fid + '"]').forEach(el => { let sc = el.parentElement; while (sc && sc !== document.body && !(sc.scrollHeight > sc.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement; if (!sc || sc === document.body) return; const r = el.getBoundingClientRect(), b = sc.getBoundingClientRect(); if (r.top < b.top + 4 || r.bottom > b.bottom - b.height * 0.3) sc.scrollTop += (r.top - b.top) - (b.height - r.height) / 2; }); };
+        requestAnimationFrame(goF); setTimeout(goF, 120);
+      }
+    } catch (er) {}
     // Week page: open with today at the top of the list.
     try {
       const wt = this.state.view === 'week' ? document.getElementById('wk-today') : null;
@@ -8617,6 +8625,8 @@ class Component extends DCLogic {
   }
 
   // ---------- capture ----------
+  // Briefly highlight a task in every list it's in, and scroll those lists to it.
+  flashTask(id) { clearTimeout(this._flashT); this._flashScrolled = null; this.setState({ flashId: id }); this._flashT = setTimeout(() => { if (this.state.flashId === id) this.setState({ flashId: null }); }, 2600); }
   addDraft(raw) {
     const text = (typeof raw === 'string' ? raw : (this.state.draft || '')).trim();
     if (!text) return;
@@ -8633,6 +8643,7 @@ class Component extends DCLogic {
       tasks2.splice(first < 0 ? tasks2.length : first, 0, nt);
     }
     this.setState({ tasks: tasks2, draft: '', nextId: s.nextId + 1 });
+    setTimeout(() => this.flashTask(id), 0);
     if (s.view === 'desk') { this.setToast('Added to the top of your desk. Drag it wherever it belongs.'); return; }
     if (s.view === 'day' && st.landing === 'week') {
       this.setToast('Added to ' + (s.listTab === 'week' ? 'this week' : 'this month') + '.');
@@ -8958,7 +8969,7 @@ class Component extends DCLogic {
       openEdit: () => { if (this.state.editing === t.id) { clearTimeout(this._edCommitT); commitDraft(); setTimeout(() => this.closeTaskEdit(t.id), 0); return; } this._editOrig = { id: t.id, task: Object.assign({}, t), placedByDay: this.state.placedByDay }; this.setState({ editing: t.id, editDraft: null, catMenu: null, sel: null, menuFor: null, missFor: null }); },
       dTitle: dv.title,
       editKey: (e) => { if (e.key === 'Enter') { const v = e.target.value; patchDraft({ title: v }); setTimeout(() => { commitDraft(); this.setState({ editing: null, catMenu: null, whereMenu: null }); }, 0); } else if (e.key === 'Escape') this.setState({ editing: null, editDraft: null, catMenu: null, whereMenu: null }); },
-      save: () => { clearTimeout(this._edCommitT); commitDraft(); setTimeout(() => this.closeTaskEdit(t.id), 0); },
+      save: () => { clearTimeout(this._edCommitT); commitDraft(); setTimeout(() => { this.closeTaskEdit(t.id); setTimeout(() => this.flashTask(t.id), 0); }, 0); },
       _edReg: s.editing === t.id ? (this._edSaveFn = { id: t.id, fn: () => { clearTimeout(this._edCommitT); commitDraft(); setTimeout(() => this.closeTaskEdit(t.id), 0); } }) && null : null,
       cancel: () => { clearTimeout(this._edCommitT); commitDraft(); setTimeout(() => this.closeTaskEdit(t.id), 0); },
       doneA: t.done ? 'true' : 'false', doneLabel: t.done ? 'Done' : 'Mark done', doneTip: t.done ? 'Done. Tap to mark it not done' : 'Mark this task done',
@@ -9075,7 +9086,7 @@ class Component extends DCLogic {
         this.setToast('Deleted "' + t.title + '".');
       },
       badgeW: piece ? 32 : 36,
-      rowBg: isSel ? '#FCE9A6' : (fadeOn ? this.TK.tF6EDEF : 'transparent'), fadeOp: fadeOn ? 0.55 : 1, fadeOn: fadeOn,
+      rowBg: (isSel || s.flashId === t.id) ? '#FCE9A6' : (fadeOn ? this.TK.tF6EDEF : 'transparent'), flashBg: s.flashId === t.id ? '#FCE9A6' : 'transparent', fadeOp: fadeOn ? 0.55 : 1, fadeOn: fadeOn,
       dropShadow: s.dropKey === key ? 'inset 0 3px 0 #F2B705' : 'none',
       badgeBg: p.bg, badgeFg: p.fg, badgeBorder: p.border,
       showPromote: t.bucket === 'desk' && s.view === 'desk',
@@ -10018,11 +10029,13 @@ class Component extends DCLogic {
           dkB3Prompt: n === 0 ? 'If only three things get done ' + when + ', what should they be? Drag them here, or tap a star.' : (n < 3 ? 'Room for ' + (3 - n) + ' more.' : 'All three picked. Nice.'),
           dkB3: [0, 1, 2].map(k => {
             const t = live[k];
-            const drop = (e) => { e.preventDefault(); e.stopPropagation(); const d = this.drag; this.drag = null;
+            const drop = (e) => { e.preventDefault(); e.stopPropagation(); const d = this.drag; this.drag = null; this._b3SlotDrop = true;
               if (d && d.kind === 'task' && d.fromB3 && d.fromB3.ws === deskWs) { const arr = (this.state.big3ByWeek[deskWs] || []).slice(0, 3); while (arr.length < 3) arr.push(null); const other = arr[k]; arr[k] = d.id; arr[d.fromB3.k] = d.fromB3.k === k ? d.id : other; this.setState({ big3ByWeek: Object.assign({}, this.state.big3ByWeek, { [deskWs]: arr }), dropKey: null }); return; }
               if (d && d.kind === 'task') putIn(k, d.id); else this.setState({ dropKey: null }); };
             const key = 'dkb3:' + k, hot = s.dropKey === key;
-            return t ? { filled: true, empty: false, num: k + 1, title: t.title, dragStart: (e) => { this.drag = { kind: 'task', id: t.id, fromB3: { ws: deskWs, k: k } }; try { e.dataTransfer.setData('text/plain', t.id); e.dataTransfer.effectAllowed = 'move'; } catch (er) {} }, dragEnd: () => { this.drag = null; if (this.state.dropKey) this.setState({ dropKey: null }); }, strike: t.done ? 'line-through' : 'none', drop: drop, over: (e) => { e.preventDefault(); this.hover(key); }, bg: hot ? '#FCE9A6' : '#FFFFFF', remove: () => this.setBig3(deskWs, k, null), open: () => this.openTaskEdit(t.id) }
+            return t ? { filled: true, empty: false, num: k + 1, title: t.title, dragStart: (e) => { this._b3SlotDrop = false; this.drag = { kind: 'task', id: t.id, fromB3: { ws: deskWs, k: k } }; try { e.dataTransfer.setData('text/plain', t.id); e.dataTransfer.effectAllowed = 'move'; } catch (er) {} },
+              // Dropped anywhere except another Week Maker slot: it's no longer a Week Maker (it stays wherever it was dropped).
+              dragEnd: () => { const dropped = !this.drag; this.drag = null; if (dropped && !this._b3SlotDrop) setTimeout(() => { const arr = (this.state.big3ByWeek[deskWs] || []); const at = arr.indexOf(t.id); if (at >= 0) this.setBig3(deskWs, at, null); }, 0); else if (this.state.dropKey) this.setState({ dropKey: null }); }, strike: t.done ? 'line-through' : 'none', drop: drop, over: (e) => { e.preventDefault(); this.hover(key); }, bg: hot ? '#FCE9A6' : '#FFFFFF', remove: () => this.setBig3(deskWs, k, null), open: () => this.openTaskEdit(t.id) }
               : { filled: false, empty: true, num: k + 1, drop: drop, over: (e) => { e.preventDefault(); this.hover(key); }, bg: hot ? '#FCE9A6' : 'transparent' };
           })
         };
