@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 10:33 AM';</script>
+<script>window.__plannerBuild = 'Dec 28, 10:44 AM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -196,48 +196,37 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <sc-if value="{{isWeek}}" hint-placeholder-val="{{ false }}">
 <header style="display: flex; flex-direction: column; gap: 4px">
 <div style="font-size: calc(12px * {{fsH}}); letter-spacing: 0.14em; text-transform: uppercase; color: {{g6B}}; font-weight: 700; margin-bottom: 4px">Week of {{weekShort}}</div>
-<h1 style="margin: 0; font-family: {{TK.fHead}}; font-weight: 600; font-size: calc(32px * {{fsH}}); line-height: 1.1; color: {{TK.t6E2F43}}">Plan the week</h1>
-<p style="margin: 0; font-size: calc(14px * {{fsK}}); color: {{g6B}}">Drop tasks on a day now. Pick the exact time later, on the day page.</p>
+<h1 style="margin: 0; padding-right: 172px; font-family: {{TK.fHead}}; font-weight: 600; font-size: calc(32px * {{fsH}}); line-height: 1.1; color: {{TK.t6E2F43}}">My week so far</h1>
+<p style="margin: 0; font-size: calc(14px * {{fsK}}); color: {{g6B}}">Plan on the Desk; this page shows how the week is shaping up.</p>
 </header>
-<div style="display: flex; justify-content: space-between; align-items: baseline; font-size: calc(13px * {{fsK}}); color: {{statFg}}; padding: 2px 2px 0">
-<span><strong style="color: {{statInk}}">{{statANum}}</strong> {{statAText}}</span>
-<span><strong style="color: {{statInk}}">{{statBNum}}</strong> {{statBText}}</span>
-</div>
-<div style="background: {{b3Bg}}; border: 1px solid {{b3Line}}; border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px">
-<div style="display: flex; align-items: baseline; gap: 8px">
-<span style="font-size: calc(12px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{b3Ink}}">Week Makers</span>
-<span style="font-size: calc(12px * {{fsK}}); color: {{b3Muted}}; flex: 1">If only three things get done, make it these.</span>
-<span style="font-size: calc(12px * {{fsK}}); font-weight: 600; color: {{b3Ink}}; white-space: nowrap">{{weekB3Score}}</span>
-</div>
-<sc-for list="{{big3}}" as="bg" hint-placeholder-count="3">
-<sc-if value="{{bg.filled}}" hint-placeholder-val="{{ true }}">
-<div onDragOver="{{allowDrop}}" onDrop="{{bg.drop}}" style="display: flex; align-items: center; gap: 8px; height: 40px; background: #FFFFFF; border-radius: 8px; padding: 0 2px 0 10px">
-<span style="font-family: {{TK.fHead}}; font-size: calc(18px * {{fsH}}); font-weight: 600; color: {{b3Accent}}; width: 16px">{{bg.num}}</span>
-<button onClick="{{bg.open}}" aria-label="Edit {{bg.title}}" title="Edit" style="flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 8px; border: 0; background: transparent; padding: 0; font: inherit; text-align: left; cursor: pointer">
-<span style="flex: 1; min-width: 0; font-size: calc(14px * {{fsK}}); font-weight: 400; color: #2B2722; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: {{bg.strike}}">{{bg.title}}</span>
-<span style="flex: none; font-size: calc(11px * {{fsH}}); color: {{g6B}}">{{bg.when}}</span>
-</button>
-<button onClick="{{bg.remove}}" aria-label="Remove {{bg.title}} from Week Makers" style="width: 36px; height: 36px; flex: none; border: 0; border-radius: 18px; background: transparent; color: {{g6B}}; display: flex; align-items: center; justify-content: center">
-<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
-</button>
-</div>
-</sc-if>
-<sc-if value="{{bg.empty}}" hint-placeholder-val="{{ false }}">
-<button onClick="{{bg.fill}}" onDragOver="{{allowDrop}}" onDrop="{{bg.drop}}" style="height: 40px; border: 1.5px dashed {{b3Line}}; border-radius: 8px; background: {{bg.bg}}; font-size: calc(13px * {{fsK}}); color: {{b3Muted}}; text-align: left; padding: 0 10px">{{bg.num}}. {{bg.hint}}</button>
-<sc-if value="{{bg.picking}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; max-height: 240px; overflow-y: auto; background: #FFFFFF; border: 1px solid {{b3Line}}; border-radius: 8px; margin-top: -2px">
-<sc-for list="{{bg.cands}}" as="bc" hint-placeholder-count="3">
-<button onClick="{{bc.pick}}" style="flex: none; display: flex; align-items: center; gap: 8px; min-height: 40px; border: 0; border-bottom: 1px solid #F1EBDD; background: transparent; padding: 0 10px; text-align: left; font: inherit">
-<span style="flex: 1; min-width: 0; font-size: calc(14px * {{fsK}}); color: #2B2722; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{bc.title}}</span>
-<span style="flex: none; font-size: calc(12px * {{fsH}}); color: {{bc.whenFg}}">{{bc.when}}</span>
+<div class="scrollbox" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 2px 2px 8px">
+<div style="background: #FFFFFF; border: 1px solid #E6DCC8; border-radius: 12px; padding: 10px 12px">
+<div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px"><span style="font-size: calc(11.5px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4A443B">Week Makers</span><span style="margin-left: auto; font-size: calc(12px * {{fsH}}); color: {{g7A}}">{{wrB3Head}}</span></div>
+<sc-for list="{{wrB3}}" as="wb" hint-placeholder-count="3">
+<button onClick="{{wb.open}}" style="width: 100%; display: flex; align-items: center; gap: 10px; min-height: 36px; border: 0; border-top: 1px solid #F1EBDD; background: transparent; padding: 2px 0; text-align: left">
+<sc-if value="{{wb.done}}" hint-placeholder-val="{{ false }}"><span aria-label="Done" style="width: 18px; height: 18px; flex: none; border-radius: 9px; background: #2F7A4A; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l9-10"></path></svg></span></sc-if>
+<sc-if value="{{wb.notDone}}" hint-placeholder-val="{{ true }}"><span aria-label="Not done yet" style="width: 18px; height: 18px; flex: none; box-sizing: border-box; border-radius: 9px; border: 2px solid #B9AF9C"></span></sc-if>
+<span style="flex: 1; min-width: 0; font-size: calc(14px * {{fsK}}); color: {{wb.fg}}; text-decoration: {{wb.deco}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{wb.title}}</span>
+<span style="flex: none; font-size: calc(12px * {{fsH}}); color: {{g7A}}">{{wb.when}}</span>
 </button>
 </sc-for>
-<sc-if value="{{bg.noCands}}" hint-placeholder-val="{{ false }}"><span style="padding: 10px; font-size: calc(13px * {{fsK}}); color: {{g7A}}">Nothing else is planned for this week yet.</span></sc-if>
-<button onClick="{{bg.closePick}}" style="flex: none; align-self: flex-end; height: 32px; border: 0; background: transparent; padding: 0 10px; font-size: calc(12.5px * {{fsH}}); font-weight: 700; color: {{b3Accent}}">Close</button>
+<sc-if value="{{wrB3None}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: calc(13px * {{fsK}}); color: {{g7A}}">No Week Makers picked. Star up to three on the Desk.</p></sc-if>
 </div>
+<div style="background: #FFFFFF; border: 1px solid #E6DCC8; border-radius: 12px; padding: 10px 12px">
+<div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px"><span style="font-size: calc(11.5px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4A443B">Finished this week</span><span style="margin-left: auto; font-size: calc(12px * {{fsH}}); color: {{g7A}}">{{wrDoneHead}}</span></div>
+<div role="img" aria-label="Tasks finished each day this week" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; align-items: end; height: 64px">
+<sc-for list="{{wrDays}}" as="wd" hint-placeholder-count="7"><div title="{{wd.tip}}" style="height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px"><span style="font-size: 10.5px; color: {{g7A}}">{{wd.n}}</span><div style="width: 100%; height: {{wd.h}}; background: #C9A0AC; border-radius: 4px 4px 0 0"></div></div></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 4px"><sc-for list="{{wrDays}}" as="wd" hint-placeholder-count="7"><span style="text-align: center; font-size: calc(11px * {{fsH}}); font-weight: 700; color: {{wd.today}}">{{wd.lbl}}</span></sc-for></div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E6DCC8; border-radius: 12px; padding: 10px 12px">
+<div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px"><span style="font-size: calc(11.5px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4A443B">Where my time went</span><span style="margin-left: auto; font-size: calc(12px * {{fsH}}); color: {{g7A}}">Done + planned</span></div>
+<sc-if value="{{wrCatsOn}}" hint-placeholder-val="{{ true }}">
+<div role="img" aria-label="Time by category this week" style="display: flex; height: 12px; border-radius: 6px; overflow: hidden; margin-bottom: 8px"><sc-for list="{{wrSegs}}" as="sg" hint-placeholder-count="4"><span style="width: {{sg.w}}; background: {{sg.color}}"></span></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 12px"><sc-for list="{{wrSegs}}" as="sg" hint-placeholder-count="4"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: calc(12px * {{fsK}}); color: #4A443B"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 2px; background: {{sg.color}}"></span>{{sg.label}}</span></sc-for></div>
 </sc-if>
-</sc-if>
-</sc-for>
+<sc-if value="{{wrCatsNone}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: calc(13px * {{fsK}}); color: {{g7A}}">Nothing planned or finished this week yet.</p></sc-if>
+</div>
 </div>
 </sc-if>
 
@@ -385,6 +374,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 </sc-if>
 </sc-if>
+<sc-if value="{{notWeekReview}}" hint-placeholder-val="{{ true }}">
 <div class="scrollbox" style="flex: {{listFlex}}; min-height: {{listMin}}; overflow-y: auto; padding-right: 4px; margin-top: 8px">
 <sc-if value="{{deskDoneMode}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 18px; margin-bottom: 20px">
@@ -1096,6 +1086,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 </sc-if>
 </div>
+</sc-if>
 <sc-if value="{{showTrayDay}}" hint-placeholder-val="{{ true }}">
 <div onDragOver="{{trayOver}}" onDrop="{{trayDrop}}" style="flex: {{trayFlex}}; min-height: {{trayMin}}; display: flex; flex-direction: column; background: {{trayHot}}; border: 1px solid {{trayBorder}}; border-radius: 10px; overflow: hidden">
 <button onClick="{{toggleTray}}" aria-expanded="{{trayExpanded}}" style="flex: none; min-height: 34px; display: flex; align-items: center; gap: 8px; border: 0; background: transparent; padding: 0 10px; text-align: left; color: #4A443B">
@@ -10063,6 +10054,32 @@ class Component extends DCLogic {
       deskPrev: () => { if (deskWs > curWs0) this.setState({ deskWs: deskWs - 7 }); },
       deskNext: () => this.setState({ deskWs: deskWs + 7 }),
       deskThis: () => this.setState({ deskWs: curWs0 }),
+      // Week tab, left page: a review of the week (planning lives on the Desk).
+      ...(() => {
+        if (!isWeek) return { weekReview: false, notWeekReview: true };
+        const ws = listWs, byId = {}; s.tasks.forEach(t => { byId[t.id] = t; });
+        const dl = (d) => d === null || d === undefined ? '' : d === 0 ? 'Today' : d === 1 ? 'Tomorrow' : this.DSHORT[this.dowFor(d)] + (sm[d] ? '' : '');
+        const b3 = (s.big3ByWeek[ws] || []).slice(0, 3).map(id => id && byId[id]).filter(Boolean);
+        const b3Rows = b3.map((t, i) => { const d = t.done ? t.doneDay : this.effDay(t, sm); return { num: i + 1, title: t.title, done: !!t.done, notDone: !t.done, deco: t.done ? 'line-through' : 'none', fg: t.done ? '#8A8170' : '#2B2722', when: (d === null || d === undefined) ? '' : (t.done ? 'Done ' : '') + dl(d), open: () => this.openTaskEdit(t.id) }; });
+        const doneW = s.tasks.filter(t => t.done && typeof t.doneDay === 'number' && t.doneDay >= ws && t.doneDay < ws + 7);
+        const perDay = [0, 1, 2, 3, 4, 5, 6].map(k => doneW.filter(t => t.doneDay === ws + k).length);
+        const mx = Math.max(1, ...perDay);
+        const doneMins = doneW.reduce((a, t) => a + (t.mins || 0), 0);
+        const inWeek = s.tasks.filter(t => (t.done ? (typeof t.doneDay === 'number' && t.doneDay >= ws && t.doneDay < ws + 7) : (t.bucket === 'week' && this.effWeek(t) === ws)));
+        const byCat = {}; inWeek.forEach(t => { const k = t.cat && this.CATS[t.cat] ? t.cat : '_'; byCat[k] = (byCat[k] || 0) + (t.mins || 0); });
+        const tot = Object.values(byCat).reduce((a, b) => a + b, 0);
+        let cats = Object.keys(byCat).filter(k => k !== '_').sort((a, b) => byCat[b] - byCat[a]);
+        let other = byCat._ || 0; if (cats.length > 4) { cats.slice(4).forEach(k => { other += byCat[k]; }); cats = cats.slice(0, 4); }
+        const segs = cats.map(k => ({ w: tot ? (100 * byCat[k] / tot).toFixed(1) + '%' : '0%', color: this.CATS[k].color, label: this.CATS[k].name + ' ' + this.fmtDur(byCat[k]) }));
+        if (other) segs.push({ w: (100 * other / tot).toFixed(1) + '%', color: '#B9AF9C', label: (cats.length ? 'Other ' : 'No category ') + this.fmtDur(other) });
+        return {
+          weekReview: true, notWeekReview: false,
+          wrB3: b3Rows, wrB3Has: b3Rows.length > 0, wrB3None: !b3Rows.length, wrB3Head: b3Rows.length ? b3Rows.filter(r => r.done).length + ' of ' + b3Rows.length + ' done' : '',
+          wrDoneHead: doneW.length ? doneW.length + (doneW.length === 1 ? ' task' : ' tasks') + ' · ' + this.fmtDur(doneMins) : 'Nothing yet',
+          wrDays: perDay.map((n, k) => ({ h: n ? Math.max(8, Math.round(100 * n / mx)) + '%' : '0%', lbl: this.DSHORT[this.dowFor(ws + k)].charAt(0), tip: this.DSHORT[this.dowFor(ws + k)] + ': ' + n + ' done', n: n ? String(n) : '', today: ws + k === 0 ? '#6E2F43' : '#7A7064' })),
+          wrCatsOn: tot > 0, wrCatsNone: tot === 0, wrSegs: segs
+        };
+      })(),
       ...(() => {
         const ids = (s.big3ByWeek[deskWs] || []).slice(0, 3);
         const byId = {}; s.tasks.forEach(t => { byId[t.id] = t; });
@@ -14026,7 +14043,7 @@ class Component extends DCLogic {
     };
     return Object.assign({}, specialVals, dataVals, catVals, schoolVals, partVals, journalVals, themeVals2, mealVals, dayTabVals, {
       isDay: isDay, isDesk: isDesk,
-      leftLabel: isDesk ? 'My Desk' : (isWeek ? 'Plan the week' : (s.day === 0 ? 'Today\'s list' : this.DAYS[this.dowFor(s.day)] + '\'s list')),
+      leftLabel: isDesk ? 'My Desk' : (isWeek ? 'My week' : (s.day === 0 ? 'Today\'s list' : this.DAYS[this.dowFor(s.day)] + '\'s list')),
       trayRows: trayList, trayHas: trayList.length > 0, trayEmpty: !trayList.length,
       trayOpen: isWeek ? !!s.trayOpenWeek : !!s.trayOpen, trayExpanded: (isWeek ? s.trayOpenWeek : s.trayOpen) ? 'true' : 'false',
       trayCount: trayList.length + (trayList.length === 1 ? ' task' : ' tasks'),
@@ -14167,7 +14184,7 @@ class Component extends DCLogic {
       openMonth: () => this.setState({ view: 'month', showSetup: false, sel: null, menuFor: null, missFor: null, evEdit: null, sheet: null, editing: null }),
       monthNavBg: isMonth ? '#FBF7EE' : '#D3E2D9',
       monthTabCurrent: isMonth ? 'page' : 'false',
-      mLeftLabel: ({ day: 'Tasks', week: 'Plan the week', month: 'Month', desk: 'Desk', settings: 'Sections', goals: 'Goals', notes: 'All notes', school: 'Courses', meals: 'Meal plan', journal: 'Entries' })[s.view] || 'Tasks',
+      mLeftLabel: ({ day: 'Tasks', week: 'My week', month: 'Month', desk: 'Desk', settings: 'Sections', goals: 'Goals', notes: 'All notes', school: 'Courses', meals: 'Meal plan', journal: 'Entries' })[s.view] || 'Tasks',
       mRightLabel: (s.editPeek && s.editing === s.editPeek && (s.vw || 1194) < 900) ? (s.mobilePage === 'right' ? 'Details' : 'Details •') : ({ day: 'Calendar', week: 'This week', month: 'Day details', desk: 'This week', settings: 'Options', goals: 'Details', notes: 'Page', school: 'Course', meals: 'Meal list', journal: 'Entry' })[s.view] || 'Calendar',
       mLeftSel: s.mobilePage === 'left' ? 'true' : 'false',
       mRightSel: s.mobilePage === 'right' ? 'true' : 'false',
