@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 13, 6:56 AM';</script>
+<script>window.__plannerBuild = 'Dec 27, 6:42 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -1448,6 +1448,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </sc-for>
 </div>
 </sc-if>
+<sc-if value="{{iLogSumOn}}" hint-placeholder-val="{{ true }}"><div role="status" style="flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 0 4px 8px; font-size: calc(13px * {{fsK}}); color: {{g6B}}"><span style="margin-right: 2px">{{iLogSumText}}</span><sc-for list="{{iLogDots}}" as="ld" hint-placeholder-count="4"><span title="{{ld.tip}}" aria-hidden="true" style="width: 10px; height: 10px; box-sizing: border-box; border-radius: 5px; border: 1.5px solid {{ld.bd}}; background: {{ld.bg}}"></span></sc-for></div></sc-if>
 <div class="scrollbox" style="flex: 1; min-height: 0; overflow-y: auto; padding-right: 4px; display: flex; flex-direction: column; gap: 24px">
 <sc-for list="{{iGroups}}" as="ig" hint-placeholder-count="3">
 <div style="display: flex; flex-direction: column; gap: 2px">
@@ -1456,10 +1457,10 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <div draggable="true" onDragStart="{{ic.dragStart}}" onDragEnd="{{ic.dragEnd}}" onDragOver="{{ic.over}}" onDrop="{{ic.drop}}" style="flex: none; display: flex; align-items: stretch; gap: 2px; border-radius: 10px; box-shadow: {{ic.dropShadow}}">
 <span aria-hidden="true" title="Drag to reorder" style="width: 14px; flex: none; align-self: stretch; display: flex; align-items: center; justify-content: center; color: {{TK.tC9849A}}; cursor: grab"><svg width="8" height="14" viewBox="0 0 12 18" fill="currentColor"><circle cx="3" cy="3" r="1.6"></circle><circle cx="9" cy="3" r="1.6"></circle><circle cx="3" cy="9" r="1.6"></circle><circle cx="9" cy="9" r="1.6"></circle><circle cx="3" cy="15" r="1.6"></circle><circle cx="9" cy="15" r="1.6"></circle></svg></span>
 <button onClick="{{ic.select}}" aria-current="{{ic.current}}" style="opacity: {{ic.op}}; flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 6px 10px; border: 1px solid {{ic.rowBorder}}; border-radius: 10px; background: {{ic.rowBg}}; text-align: left; color: #2B2722">
-<span aria-hidden="true" style="width: 34px; height: 34px; flex: none; border-radius: 17px; background: {{TK.tFBEDEE}}; color: {{TK.t6E2F43}}; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{ic.icon}}"></path></svg></span>
+<span aria-hidden="true" style="width: 34px; height: 34px; flex: none; border-radius: 17px; background: {{TK.tFBEDEE}}; color: {{TK.t6E2F43}}; display: flex; align-items: center; justify-content: center; position: relative"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{ic.icon}}"></path></svg><sc-if value="{{ic.loggedOn}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; right: -4px; bottom: -4px; width: 17px; height: 17px; box-sizing: border-box; border-radius: 9px; background: #2F7A4A; border: 2px solid #FFFFFF; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l9-10"></path></svg></span></sc-if><sc-if value="{{ic.notLoggedOn}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; right: -4px; bottom: -4px; width: 17px; height: 17px; box-sizing: border-box; border-radius: 9px; background: #FFFFFF; border: 2px solid #B9AF9C"></span></sc-if></span>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
 <span style="display: flex; align-items: center; gap: 6px; min-width: 0"><span style="font-size: calc(15px * {{fsK}}); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ic.title}}</span><sc-if value="{{ic.hasTag}}" hint-placeholder-val="{{ false }}"><span style="flex: none; font-size: calc(11px * {{fsH}}); color: {{g7A}}">· {{ic.tag}}</span></sc-if></span>
-<span style="font-size: calc(12px * {{fsK}}); color: {{g7A}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ic.headline}}</span>
+<span style="font-size: calc(12px * {{fsK}}); color: {{g7A}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ic.headline}}</span><sc-if value="{{ic.dueOn}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{ic.logSr}}</span></sc-if>
 <sc-if value="{{ic.hasWeek}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="display: flex; gap: 3px; margin-top: 1px"><sc-for list="{{ic.week}}" as="wd" hint-placeholder-count="7"><span title="{{wd.tip}}" style="flex: 1; height: 7px; box-sizing: border-box; border-radius: 2px; border: {{wd.bd}}; background: {{wd.bg}}; opacity: {{wd.op}}"></span></sc-for></span></sc-if>
 <sc-if value="{{ic.hasBar2}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="height: 4px; border-radius: 2px; background: #EFE7D6; overflow: hidden; margin-top: 2px"><span style="display: block; height: 100%; width: {{ic.barPct}}%; background: {{ic.color}}"></span></span></sc-if>
 </span>
@@ -10830,6 +10831,9 @@ class Component extends DCLogic {
       return [];
     };
     const selI = selG;
+    // Logged today? Only for intentions that expect a log every day (Build, Break, Track) and are active.
+    const iDue = (g) => g.status === 'active' && ['build', 'break', 'track'].indexOf(kindOf(g)) >= 0;
+    const iLogged = (g) => { const k = kindOf(g); if (k === 'build') return buildVal(g, 0) > 0; if (k === 'break') return !!(g.logs && typeof g.logs[0] === 'number'); if (k === 'track') return (g.tlog || []).some(e => e.d === 0); return false; };
     const iCard = (g) => {
       const on = !!(selI && selI.id === g.id);
       const col = colOf(g).swatch;
@@ -10839,6 +10843,7 @@ class Component extends DCLogic {
       const gi = k === 'reach' && !isNum ? goalInfo(g) : null;
       return {
         title: g.title || 'Untitled', headline: headlineOf(g), color: col, icon: KIND[k].icon, fw: on ? 600 : 500,
+        dueOn: iDue(g), loggedOn: iDue(g) && iLogged(g), notLoggedOn: iDue(g) && !iLogged(g), logSr: iLogged(g) ? 'Logged today' : 'Not logged yet today',
         rowBg: on ? this.TK.tFBEDEE : 'transparent', rowBorder: on ? this.TK.tE2B9C4 : 'transparent', current: on ? 'true' : 'false',
         hasWeek: k === 'build' || k === 'break',
         week: (k === 'build' || k === 'break') ? (() => { const w0 = this.weekStartOff(0), mn = Math.max(1, g.minimum || 1), out = []; for (let d = w0; d < w0 + 7; d++) { const fut = d > 0; const good = !fut && (k === 'build' ? buildVal(g, d) >= mn : !brkVal(g, d)); const part = !fut && k === 'build' && !good && buildVal(g, d) > 0; out.push({ bg: fut ? 'transparent' : (good ? col : (part ? col : '#E8DFCC')), op: part ? 0.35 : 1, bd: fut ? '1px solid #E8DFCC' : '1px solid transparent', tip: this.DSHORT[this.dowFor(d)] }); } return out; })() : [],
@@ -10872,6 +10877,9 @@ class Component extends DCLogic {
       name: KIND[k].group, icon: KIND[k].icon, hint: KIND[k].hint,
       cards: goals.filter(g => kindOf(g) === k && g.status === 'active').map(iCard), count: String(goals.filter(g => kindOf(g) === k && g.status === 'active').length)
     })).filter(x => x.cards.length);
+    const iDueList = goals.filter(iDue);
+    const iLogDone = iDueList.filter(iLogged).length;
+    const iLogSum = { on: iDueList.length > 0, text: iDueList.length && iLogDone === iDueList.length ? 'All logged today' : iLogDone + ' of ' + iDueList.length + ' logged today', dots: iDueList.map(g => ({ on: iLogged(g), bg: iLogged(g) ? '#2F7A4A' : 'transparent', bd: iLogged(g) ? '#2F7A4A' : '#B9AF9C', tip: (g.title || 'Untitled') + (iLogged(g) ? ': logged' : ': not logged yet') })) };
     const restI = goals.filter(g => g.status !== 'active');
     if (restI.length) iGroups.push({ name: 'Someday, paused & done', icon: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7v5l3 2', hint: '', count: String(restI.length), cards: restI.map(iCard) });
     const newI = (k) => {
@@ -11026,7 +11034,7 @@ class Component extends DCLogic {
       showIntentRow: intentRings.length > 0 && !s.sel && !isDay,
       intentRings: intentRings,
       ringPopOpen: !!ringPop, ringPop: ringPop || { name: '', title: '', line: '', left: '0px', isBuild: false, isBreak: false, quick: [], chunk: '', today: '0', close: () => {}, minus: () => {}, plus: () => {}, open: () => {} },
-      iGroups: iGroups, iNewOpen: !!s.iNew, iNewOpenA: s.iNew ? 'true' : 'false',
+      iGroups: iGroups, iLogSumOn: iLogSum.on, iLogSumText: iLogSum.text, iLogDots: iLogSum.dots, iNewOpen: !!s.iNew, iNewOpenA: s.iNew ? 'true' : 'false',
       iToggleNew: () => this.setState({ iNew: !this.state.iNew }),
       iNewKinds: ['build', 'break', 'track', 'reach'].map(k => ({ label: KIND[k].label, hint: KIND[k].hint, icon: KIND[k].icon, add: () => newI(k) })),
       iRepOn: false, iTrModes: [], iTrStep: false, iTrCustom: false, iTrStats: [], iTrBars: [], iTrChecks: [], iTrLabels: [], iTrLegend: [], iTrHasLine: false, iTrHasMin: false, iWeekTxt: '', iIsTrack: false, iTkShowStart: false, iTkStarters: [], iTkChips: [], iTkHasChips: false, iTkEntries: [], iTkRecent: [], iTkHasRecent: false, iTkStats: [], iTkBars: [], iTkLabels: [], iTkHasGoal: false, iTkNoEntries: false, iIsBuild: false, iIsBreak: false, iIsNumber: false, iIsTasks: false, iShowHelpers: false, iShowSteps: false, iShowWins: false, iShowNotes: false, iHelpingEmpty: false, iTabHelping: false, iHasHelpers: false, iHasHelperChips: false, iHelperChips: [], iHasPhoto: false
