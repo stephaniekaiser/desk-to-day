@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 27, 6:50 PM';</script>
+<script>window.__plannerBuild = 'Dec 27, 6:57 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -241,8 +241,9 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 </sc-if>
 
-<sc-if value="{{clConfirmOn}}" hint-placeholder-val="{{ false }}">
-<div role="alertdialog" aria-label="Checklist not finished" style="position: absolute; left: 28px; right: 28px; bottom: 18px; z-index: 41; display: flex; flex-direction: column; gap: 8px; background: {{popBg}}; border: 1px solid {{TK.tE2B9C4}}; border-radius: 12px; padding: 12px 14px; box-shadow: 0 10px 26px rgba(60,40,20,0.18)">
+<sc-if value="{{clConfirmPop}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 390; background: rgba(20,30,28,0.3)" onClick="{{clConfirmNo}}"></div>
+<div role="alertdialog" aria-label="Checklist not finished" style="position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(420px, calc(100vw - 40px)); box-sizing: border-box; z-index: 400; display: flex; flex-direction: column; gap: 8px; background: {{popBg}}; border: 1px solid {{TK.tE2B9C4}}; border-radius: 12px; padding: 12px 14px; box-shadow: 0 10px 26px rgba(60,40,20,0.18)">
 <span style="font-size: calc(14px * {{fsK}}); color: #2B2722">{{clConfirmText}}</span>
 <div style="display: flex; gap: 8px; flex-wrap: wrap">
 <button onClick="{{clConfirmYes}}" style="height: 34px; padding: 0 14px; border: 0; border-radius: 9px; background: {{TK.t6E2F43}}; color: #FFFFFF; font-size: calc(13px * {{fsK}}); font-weight: 700">Mark done anyway</button>
@@ -527,9 +528,17 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div></sc-if>
 <label for="{{t.editId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Task name</label>
 <div style="display: flex; align-items: center; gap: 8px">
+<button role="checkbox" aria-checked="{{t.doneA}}" onClick="{{t.markDone}}" aria-label="{{t.doneTip}}" title="{{t.doneTip}}" style="width: 28px; height: 28px; flex: none; border: 2px solid #3F7A5A; border-radius: 14px; background: {{t.doneBg}}; color: #FFFFFF; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button>
 <input id="{{t.editId}}" value="{{t.dTitle}}" onChange="{{t.onTitle}}" onKeyDown="{{t.editKey}}" style="flex: 1; min-width: 0; height: {{tIn}}px; box-sizing: border-box; border: 0; border-bottom: 1.5px solid {{TK.tE2B9C4}}; padding: 0 8px; font-family: {{TK.fBody}}; font-size: calc(19px * {{fsH}}); font-weight: 600; color: {{TK.t6E2F43}}; background: transparent; outline-color: {{TK.tA0526A}}; outline-offset: 2px; border-radius: 6px">
 <button onClick="{{t.save}}" aria-label="Close" title="Close (your changes are kept)" style="width: 32px; height: 32px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 16px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 </div>
+<sc-if value="{{clConfirmInCard}}" hint-placeholder-val="{{ false }}">
+<div role="alertdialog" aria-label="Checklist not finished" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #FBF4E6; border: 1px solid #E8D6B0; border-radius: 10px; padding: 8px 10px">
+<span style="flex: 1 1 180px; min-width: 0; font-size: calc(13.5px * {{fsK}}); color: #5A4A2E; font-weight: 600">{{clConfirmText}}</span>
+<button onClick="{{clConfirmNo}}" style="min-height: 34px; padding: 0 12px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 9px; background: #FFFFFF; color: {{TK.t6E2F43}}; font-size: calc(13px * {{fsK}}); font-weight: 700">Not yet</button>
+<button onClick="{{clConfirmYes}}" style="min-height: 34px; padding: 0 14px; border: 0; border-radius: 9px; background: {{TK.t6E2F43}}; color: #FFFFFF; font-size: calc(13px * {{fsK}}); font-weight: 700">Mark done anyway</button>
+</div>
+</sc-if>
 <sc-if value="{{t.inGroup}}" hint-placeholder-val="{{ false }}">
 <div style="border: 1px solid {{TK.tEBC3CD}}; background: {{TK.tF6EDEF}}; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px">
 <div style="display: flex; align-items: center; gap: 8px">
@@ -4000,6 +4009,13 @@ Salsa" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px
 <button role="checkbox" aria-checked="{{t.doneA}}" onClick="{{t.markDone}}" aria-label="{{t.doneTip}}" title="{{t.doneTip}}" style="width: 28px; height: 28px; flex: none; border: 2px solid #3F7A5A; border-radius: 14px; background: {{t.doneBg}}; color: #FFFFFF; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button>
 <input id="{{t.editId}}-r" value="{{t.dTitle}}" onChange="{{t.onTitle}}" onKeyDown="{{t.editKey}}" style="flex: 1; min-width: 0; height: {{tIn}}px; box-sizing: border-box; border: 0; border-bottom: 1.5px solid {{TK.tE2B9C4}}; padding: 0 8px; font-family: {{TK.fBody}}; font-size: calc(19px * {{fsH}}); font-weight: 600; color: {{TK.t6E2F43}}; background: transparent; outline-color: {{TK.tA0526A}}; outline-offset: 2px; border-radius: 6px">
 </div>
+<sc-if value="{{clConfirmInCard}}" hint-placeholder-val="{{ false }}">
+<div role="alertdialog" aria-label="Checklist not finished" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #FBF4E6; border: 1px solid #E8D6B0; border-radius: 10px; padding: 8px 10px">
+<span style="flex: 1 1 180px; min-width: 0; font-size: calc(13.5px * {{fsK}}); color: #5A4A2E; font-weight: 600">{{clConfirmText}}</span>
+<button onClick="{{clConfirmNo}}" style="min-height: 34px; padding: 0 12px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 9px; background: #FFFFFF; color: {{TK.t6E2F43}}; font-size: calc(13px * {{fsK}}); font-weight: 700">Not yet</button>
+<button onClick="{{clConfirmYes}}" style="min-height: 34px; padding: 0 14px; border: 0; border-radius: 9px; background: {{TK.t6E2F43}}; color: #FFFFFF; font-size: calc(13px * {{fsK}}); font-weight: 700">Mark done anyway</button>
+</div>
+</sc-if>
 <sc-if value="{{t.inGroup}}" hint-placeholder-val="{{ false }}">
 <div style="border: 1px solid {{TK.tEBC3CD}}; background: {{TK.tF6EDEF}}; border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px">
 <div style="display: flex; align-items: center; gap: 8px">
@@ -13380,9 +13396,12 @@ class Component extends DCLogic {
       restoreBackupFirst: () => this.downloadBackup(),
       restoreGo: () => { const o = this.state.restorePending; if (!o) return; this.setState(Object.assign(this.applyStored(o.data), { dataConfirm: false, restorePending: null })); },
       clConfirmOn: !!(s.clConfirm && s.tasks.some(x => x.id === s.clConfirm.id)),
+      // From task details: ask inside the card. From a list row: a pop-up in the middle of the screen.
+      clConfirmInCard: !!(s.clConfirm && s.tasks.some(x => x.id === s.clConfirm.id) && s.editing === s.clConfirm.id),
+      clConfirmPop: !!(s.clConfirm && s.tasks.some(x => x.id === s.clConfirm.id) && s.editing !== s.clConfirm.id),
       clConfirmText: (() => { const c0 = s.clConfirm, tt = c0 ? s.tasks.find(x => x.id === c0.id) : null; if (!tt) return ''; const open = (tt.checklist || []).filter(it => !this.clItemDone(it)).length; return open + (open === 1 ? ' checklist item is' : ' checklist items are') + ' still open on ' + tt.title + '.'; })(),
-      clConfirmYes: () => { const c0 = this.state.clConfirm; this.setState({ clConfirm: null }); if (c0) this.setTaskDone(c0.id, true, c0.day, true); },
-      clConfirmNo: () => { const c0 = this.state.clConfirm; this.setState({ clConfirm: null, clOpen: c0 ? c0.id : null }); },
+      clConfirmYes: () => { const c0 = this.state.clConfirm; const inCard = !!(c0 && this.state.editing === c0.id); this.setState({ clConfirm: null }); if (c0) this.setTaskDone(c0.id, true, c0.day, true); if (inCard) setTimeout(() => this.setState({ editing: null, editDraft: null }), 0); },
+      clConfirmNo: () => { const c0 = this.state.clConfirm; const inCard = !!(c0 && this.state.editing === c0.id); this.setState(inCard ? { clConfirm: null } : { clConfirm: null, clOpen: c0 ? c0.id : null }); },
       pasteBoxOn: !!s.pasteBox, pasteText: s.pasteBox ? s.pasteBox.text : '',
       onPasteText: (e) => this.setState({ pasteBox: { text: e.target.value } }),
       pasteRestore: () => this.restoreFromText(this.state.pasteBox ? this.state.pasteBox.text : ''),
