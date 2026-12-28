@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 11:14 AM';</script>
+<script>window.__plannerBuild = 'Dec 28, 11:18 AM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2570,9 +2570,9 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 </sc-if>
 
-<div role="tablist" aria-label="Intention views" style="flex: none; display: flex; gap: 18px; border-bottom: 1px solid #E6DCC8; padding: 0 2px; margin-bottom: -4px">
+<div role="tablist" aria-label="Intention views" style="flex: none; display: flex; gap: {{iTabGap}}px; border-bottom: 1px solid #E6DCC8; padding: 0 2px; margin-bottom: -4px">
 <sc-for list="{{iTabs}}" as="it" hint-placeholder-count="2">
-<button role="tab" aria-selected="{{it.sel}}" onClick="{{it.pick}}" style="height: 30px; padding: 0 2px; margin-bottom: -1px; border: 0; border-bottom: 2px solid {{it.line}}; background: transparent; color: {{it.fg}}; font-size: calc(12px * {{fsTab}}); font-weight: 700; letter-spacing: {{tabLS}}; text-transform: {{tabTT}}">{{it.label}}</button>
+<button role="tab" aria-selected="{{it.sel}}" onClick="{{it.pick}}" style="height: 30px; padding: 0 2px; margin-bottom: -1px; border: 0; border-bottom: 2px solid {{it.line}}; background: transparent; color: {{it.fg}}; font-size: calc(12px * {{fsTab}}); font-weight: 700; letter-spacing: {{tabLS}}; text-transform: {{tabTT}}; white-space: nowrap; flex: none">{{it.label}}</button>
 </sc-for>
 </div>
 <sc-if value="{{iTabWhy}}" hint-placeholder-val="{{ false }}">
@@ -11275,6 +11275,7 @@ class Component extends DCLogic {
       };
       Object.assign(iVals, {
         iTitlePx: (this.state.vw || 1194) < 1100 ? 27 : 32,
+        iTabGap: (this.state.vw || 1194) < 1100 ? 14 : 18,
         iKindLabel: KIND[k].long + (k === 'reach' && g.measure !== 'number' ? ', step by step' : ''), iKindIcon: KIND[k].icon, iKindColor: '#6B6358',
         iColor: col.swatch, iTint: col.a, iUnit: g.unit || '',
         iHasPhoto: !!photo, iPhoto: photo || '', iCustomPhoto: !!custom, iIsDefaultPhoto: !custom,
@@ -11325,7 +11326,7 @@ class Component extends DCLogic {
           const n = this.state.goals.filter(x => x.onDay && x.status === 'active' && (x.kind === 'build' || x.kind === 'break') && x.id !== g.id).length;
           upd({ onDay: !g.onDay });
         },
-        iTabs: (k === 'reach' ? (g.measure === 'number' ? [['progress', 'How it\'s going'], ['helping', 'Helpers'], ['log', 'Log'], ['details', 'Details'], ['why', 'My why']] : [['progress', 'How it\'s going'], ['helping', 'Helpers'], ['details', 'Details'], ['why', 'My why']]) : [['progress', 'How it\'s going'], ['log', 'Log'], ['details', 'Details'], ['why', 'My why']]).map(o => {
+        iTabs: (k === 'reach' ? (g.measure === 'number' ? [['progress', 'Progress'], ['helping', 'Helpers'], ['log', 'Log'], ['details', 'Details'], ['why', 'My why']] : [['progress', 'Progress'], ['helping', 'Helpers'], ['details', 'Details'], ['why', 'My why']]) : [['progress', 'Progress'], ['log', 'Log'], ['details', 'Details'], ['why', 'My why']]).map(o => {
           const on = tabNow === o[0];
           return { label: o[1], sel: on ? 'true' : 'false', fg: on ? this.TK.t6E2F43 : '#8A8174', line: on ? this.TK.tC9849A : 'transparent', pick: () => this.setState({ iTab: o[0] }) };
         }),
