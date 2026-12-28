@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 10:48 AM';</script>
+<script>window.__plannerBuild = 'Dec 28, 10:59 AM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -1911,8 +1911,8 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </button>
 </sc-for>
 <sc-for list="{{offBands}}" as="o" hint-placeholder-count="0">
-<button onClick="{{o.undo}}" aria-label="{{o.label}} is off this day. Tap to put it back" style="position: absolute; left: 60px; width: 28px; top: {{o.top}}px; height: {{o.h}}px; box-sizing: border-box; border: 1.5px dashed #AEB8BF; border-radius: 7px 0 0 7px; background: #FBF7EE; color: #55626B; padding: 8px 0; display: flex; align-items: flex-start; justify-content: center; pointer-events: {{bandPe}}; overflow: hidden">
-<span style="writing-mode: vertical-rl; font-size: calc(12px * {{fsCal}}); font-weight: 600; white-space: nowrap">{{o.label}} (off)</span>
+<button onClick="{{o.undo}}" aria-label="{{o.aria}}" style="position: absolute; left: 60px; width: 28px; top: {{o.top}}px; height: {{o.h}}px; box-sizing: border-box; border: 1.5px dashed #AEB8BF; border-radius: 7px 0 0 7px; background: #FBF7EE; color: #55626B; padding: 8px 0; display: flex; align-items: flex-start; justify-content: center; pointer-events: {{bandPe}}; overflow: hidden">
+<span style="writing-mode: vertical-rl; font-size: calc(12px * {{fsCal}}); font-weight: 600; white-space: nowrap">{{o.label}}{{o.tail}}</span>
 </button>
 </sc-for>
 
@@ -4472,6 +4472,75 @@ Salsa" style="outline-color: {{TK.tA0526A}}; box-sizing: border-box; border: 1px
 </div>
 </div>
 </sc-if>
+<sc-if value="{{showTimeOff}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 10; box-sizing: border-box; background: {{pageBg}}; border-radius: 3px 10px 10px 3px; padding: 22px 24px 18px 40px; display: flex; flex-direction: column; gap: 10px">
+<header>
+<div style="font-size: calc(12px * {{fsH}}); letter-spacing: 0.14em; text-transform: uppercase; color: {{g6B}}; font-weight: 700; margin-bottom: 6px">Time off</div>
+<h2 style="margin: 0; font-family: {{TK.fHead}}; font-weight: 600; font-size: calc(32px * {{fsH}}); line-height: 1.1; color: {{TK.t6E2F43}}">Days I'm away</h2>
+</header>
+<p style="margin: 0; font-size: calc(13px * {{fsK}}); color: {{g6B}}">Vacations and days off. Pick what to pause, like Work, and it steps aside for those days. Tasks you've already put on the calendar stay where they are.</p>
+<div role="radiogroup" aria-label="Show" style="align-self: flex-start; display: flex; gap: 2px; background: #EFE7D6; border-radius: 8px; padding: 2px">
+<sc-for list="{{alwaysBtns}}" as="ab" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{ab.checked}}" onClick="{{ab.set}}" style="height: 30px; padding: 0 14px; border: 0; border-radius: 6px; background: {{ab.bg}}; color: {{ab.fg}}; box-shadow: {{ab.shadow}}; font-size: calc(13px * {{fsK}}); font-weight: 700">{{ab.label}}</button>
+</sc-for>
+</div>
+<div class="scrollbox" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px">
+<sc-if value="{{toEmpty}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 6px 4px; font-size: calc(13px * {{fsK}}); color: {{g6B}}">No time off yet.</div>
+</sc-if>
+<sc-for list="{{toList}}" as="t" hint-placeholder-count="2">
+<sc-if value="{{t.hasHead}}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9A8F7C; margin: 8px 4px 0">{{t.head}}</div>
+</sc-if>
+<div style="flex: none; background: #FFFFFF; border: 1px solid #E6DCC8; border-radius: 10px; display: flex; flex-direction: column; opacity: {{t.op}}">
+<button onClick="{{t.toggleOpen}}" aria-expanded="{{t.openA}}" style="display: flex; align-items: center; gap: 10px; min-height: 48px; border: 0; background: transparent; padding: 6px 12px; text-align: left; color: #2B2722">
+<span aria-hidden="true" style="width: 28px; height: 28px; flex: none; border-radius: 14px; background: #F5F1E8; color: #6B6358; display: flex; align-items: center; justify-content: center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M12 21V9M12 9c-3-3-7-3-9-1 3 0 5 1 9 1zM12 9c3-3 7-3 9-1-3 0-5 1-9 1zM12 9c-1-3-3-5-6-6 1 2 3 4 6 6zM12 9c1-3 3-5 6-6-1 2-3 4-6 6z"></path></svg></span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-size: calc(14.5px * {{fsK}}); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.name}}<sc-if value="{{t.now}}" hint-placeholder-val="{{ false }}"><span style="font-size: calc(12px * {{fsK}}); font-weight: 700; color: {{TK.t6E2F43}}"> · Now</span></sc-if></span>
+<span style="font-size: calc(12px * {{fsK}}); color: {{g7A}}">{{t.line}}</span>
+</span>
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A8174" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; transform: {{t.chev}}"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<sc-if value="{{t.open}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 4px 12px 12px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #F1EBDD">
+<div style="display: flex; align-items: center; gap: 6px; margin-top: 6px">
+<label for="{{t.nameId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Name</label>
+<input id="{{t.nameId}}" value="{{t.title}}" onChange="{{t.onTitle}}" placeholder="Name it, like Vacation" style="outline-color: {{TK.tA0526A}}; flex: 1; min-width: 0; height: 34px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; padding: 0 8px; font: inherit; font-size: calc(14px * {{fsK}}); font-weight: 600; color: #2B2722; background: #FFFFFF">
+<button onClick="{{t.remove}}" aria-label="{{t.delAria}}" title="Remove" style="height: 32px; min-width: 32px; flex: none; border: 0; border-radius: 16px; background: {{t.delBg}}; color: #9A4A3A; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 0 {{t.delPad}}px; font-size: calc(12px * {{fsK}}); font-weight: 700">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg>{{t.delText}}</button>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 140px">
+<label for="{{t.fromId}}" style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}">From</label>
+<input id="{{t.fromId}}" type="date" value="{{t.fromVal}}" onChange="{{t.onFrom}}" style="outline-color: {{TK.tA0526A}}; height: 34px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; padding: 0 8px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722; background: #FFFFFF; min-width: 0">
+</div>
+<div style="display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 140px">
+<label for="{{t.toId}}" style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}">Through</label>
+<input id="{{t.toId}}" type="date" value="{{t.toVal}}" min="{{t.fromVal}}" onChange="{{t.onTo}}" style="outline-color: {{TK.tA0526A}}; height: 34px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; padding: 0 8px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722; background: #FFFFFF; min-width: 0">
+</div>
+</div>
+<div role="group" aria-label="Pause these while I'm off" style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}; margin-bottom: 2px">Pause these while I'm off</div>
+<sc-if value="{{toNoFixed}}" hint-placeholder-val="{{ false }}">
+<div style="font-size: calc(12.5px * {{fsK}}); color: {{g6B}}">You don't have anything fixed yet.</div>
+</sc-if>
+<sc-for list="{{t.picks}}" as="pk" hint-placeholder-count="2">
+<button role="checkbox" aria-checked="{{pk.checked}}" onClick="{{pk.toggle}}" style="display: flex; align-items: center; gap: 8px; min-height: 34px; border: 0; background: transparent; padding: 0 2px; text-align: left; color: #2B2722">
+<span aria-hidden="true" style="width: 18px; height: 18px; flex: none; box-sizing: border-box; border-radius: 4px; border: 1.5px solid {{pk.boxBorder}}; background: {{pk.boxBg}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="visibility: {{pk.tickVis}}"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<span style="font-size: calc(13.5px * {{fsK}}); font-weight: 600">{{pk.name}}</span>
+<span style="font-size: calc(12px * {{fsK}}); color: {{g7A}}">{{pk.sub}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<button onClick="{{toAdd}}" style="flex: none; align-self: flex-start; height: 34px; margin-top: 4px; border: 0; background: transparent; padding: 0 4px; display: flex; align-items: center; gap: 6px; font-size: calc(13px * {{fsH}}); font-weight: 700; color: {{TK.t6E2F43}}">
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Add time off</button>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{showSpecial}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 10; box-sizing: border-box; background: {{pageBg}}; border-radius: 3px 10px 10px 3px; padding: 22px 24px 18px 40px; display: flex; flex-direction: column; gap: 10px">
 <header>
@@ -5353,7 +5422,7 @@ class Component extends DCLogic {
     };
     this.SYNC_FILE = 'desk-to-day-planner.json';
     this.MEALS_ON = false; // Meals add-on is parked (Parked Ideas). Data is kept; set true to bring it back.
-    this.DK = ['cats', 'courses', 'journal', 'meals', 'mealPlan', 'mealGroc', 'tasks', 'groups', 'habits', 'placedByDay', 'specials', 'allDay', 'commitments', 'series', 'goals', 'notes', 'big3ByWeek', 'bandView', 'nudgeOff', 'bellOff'];
+    this.DK = ['cats', 'courses', 'journal', 'meals', 'mealPlan', 'mealGroc', 'tasks', 'groups', 'habits', 'placedByDay', 'specials', 'allDay', 'commitments', 'series', 'goals', 'notes', 'big3ByWeek', 'bandView', 'nudgeOff', 'bellOff', 'timeOff'];
     // Keep the built-in demo (days are relative to today) for "Fill with sample data" in the claude.ai copy.
     try { const dm = {}; this.DK.forEach(k => { if (this.state[k] !== undefined) dm[k] = this.state[k]; }); this._demo = JSON.stringify(dm); } catch (e) { this._demo = '{}'; }
     Object.assign(this.state, this.blankData(), { selNote: null, storeMode: 'local', dataConfirm: false });
@@ -7295,7 +7364,7 @@ class Component extends DCLogic {
 
   // ---------- saving ----------
   blankData() {
-    return { cats: this.defaultCats(), courses: [], journal: [], meals: [], mealPlan: {}, mealGroc: {}, tasks: [], groups: {}, habits: [], placedByDay: {}, specials: [], allDay: [], commitments: [], series: [], goals: [], notes: [], big3ByWeek: {}, bandView: {}, nudgeOff: {}, bellOff: {}, nextId: 100 };
+    return { cats: this.defaultCats(), courses: [], journal: [], meals: [], mealPlan: {}, mealGroc: {}, tasks: [], groups: {}, habits: [], placedByDay: {}, specials: [], allDay: [], commitments: [], series: [], goals: [], notes: [], big3ByWeek: {}, bandView: {}, nudgeOff: {}, bellOff: {}, timeOff: [], nextId: 100 };
   }
   todayAbs() { return Math.round(Date.UTC(this.Y0, this.M0, this.D0) / 86400000); }
   // Day numbers in the app are relative to today. Stored data uses absolute day numbers, so it stays right on later days.
@@ -7312,6 +7381,7 @@ class Component extends DCLogic {
     if (d.commitments) out.commitments = d.commitments.map(c => Object.assign({}, c, { skips: (c.skips || []).map(n), over: keys(c.over) }));
     if (d.goals) out.goals = d.goals.map(g => { const r = fix(g, ['target', 'startDay']); if (g.logs) r.logs = keys(g.logs); if (g.totals) r.totals = keys(g.totals); if (g.entries) r.entries = g.entries.map(e => Object.assign({}, e, { d: n(e.d) })); if (g.tlog) r.tlog = g.tlog.map(e => Object.assign({}, e, { d: n(e.d) })); return r; });
     if (d.notes) out.notes = d.notes.map(x => fix(x, ['day']));
+    if (d.timeOff) out.timeOff = d.timeOff.map(x => fix(x, ['start', 'end']));
     if (d.allDay) out.allDay = d.allDay.map(a => fix(a, ['start', 'end']));
     if (d.courses) out.courses = d.courses.map(c => { const c2 = fix(c, ['finish', 'planStart', 'startDay', 'endDay']); if (Array.isArray(c2.assignments)) c2.assignments = c2.assignments.map(a => fix(a, ['due', 'doneDay'])); return c2; });
     if (d.journal) out.journal = d.journal.map(j => fix(j, ['key']));
@@ -8676,6 +8746,9 @@ class Component extends DCLogic {
     this.updC(id, c => ({ skips: c.skips.concat(offs.filter(o => c.skips.indexOf(o) < 0)) }));
     this.setState({ menuFor: null });
   }
+  // Time off: one entry covers a range of days and pauses the fixed items it lists.
+  toFor(off) { return (this.state.timeOff || []).filter(t => off >= t.start && off <= t.end); }
+  cOffTo(c, off) { return (this.state.timeOff || []).find(t => off >= t.start && off <= t.end && (t.cids || []).indexOf(c.id) >= 0) || null; }
   unskip(id, off) { this.updC(id, c => ({ skips: c.skips.filter(o => o !== off) })); }
   isThin(c, day) { const v = (this.state.bandView || {})[c.id + ':' + day]; return v ? v === 'thin' : !!c.thin; }
   setBandView(id, day, v) {
@@ -8691,7 +8764,7 @@ class Component extends DCLogic {
   }
   cSegs(c, off) {
     const has = (o) => c.days.indexOf(this.dowFor(o)) >= 0;
-    const sk = (o) => c.skips.indexOf(o) >= 0;
+    const sk = (o) => c.skips.indexOf(o) >= 0 || !!this.cOffTo(c, o);
     const out = [];
     if (has(off - 1)) {
       const p = this.occ(c, off - 1);
@@ -9651,7 +9724,8 @@ class Component extends DCLogic {
       const top = Math.round(yOf(a)) + 1;
       const h = Math.max(Math.round(yOf(b) - yOf(a)) - 2, 28);
       if (g.skipped) {
-        offBands.push({ top: top, h: h, label: label, undo: () => this.unskip(c.id, g.own) });
+        const tof = this.cOffTo(c, g.own);
+        offBands.push({ top: top, h: h, label: label, tail: tof ? ' (off · ' + (tof.title || 'Time off') + ')' : ' (off)', aria: tof ? label + ' is paused for ' + (tof.title || 'time off') + '. Tap to change your time off' : label + ' is off this day. Tap to put it back', undo: tof ? () => this.setState({ view: 'settings', setSec: 'always', alwaysTab: 'off', toOpen: tof.id }) : () => this.unskip(c.id, g.own) });
         return;
       }
       const col = this.COLORS[c.color] || this.COLORS.gray;
@@ -9679,7 +9753,7 @@ class Component extends DCLogic {
         for (let k = 1; k <= 14 && range.length < 4; k++) {
           const off = s.day + k;
           const d = this.dowFor(off);
-          if (c.days.indexOf(d) < 0 || c.skips.indexOf(off) >= 0) continue;
+          if (c.days.indexOf(d) < 0 || c.skips.indexOf(off) >= 0 || this.cOffTo(c, off)) continue;
           const date = this.dateFor(off);
           const target = off;
           range.push({
@@ -10499,7 +10573,7 @@ class Component extends DCLogic {
       const tipHere = !!(tip && tip.off === off);
       const nearEnd = ci >= shownOffs.length - 2 && shownOffs.length > 2;
       const anyM = this.anyTimeMins(off, sm);
-      const wSp = this.specialsFor(off).filter(x => x.kind !== 'heads').map(x => { const st = this.spStyle(x); return { label: x.label, icon: st.icon, bg: st.bg, fg: st.fg, border: st.border }; });
+      const wSp = this.toFor(off).map(t => ({ label: 'Off · ' + (t.title || 'Time off'), icon: 'M3 21h18M12 21V9M12 9c-3-3-7-3-9-1 3 0 5 1 9 1zM12 9c3-3 7-3 9-1-3 0-5 1-9 1zM12 9c-1-3-3-5-6-6 1 2 3 4 6 6zM12 9c1-3 3-5 6-6-1 2-3 4-6 6z', bg: '#F5F1E8', fg: '#4A443B', border: '1px solid #D8CDB6' })).concat(this.specialsFor(off).filter(x => x.kind !== 'heads').map(x => { const st = this.spStyle(x); return { label: x.label, icon: st.icon, bg: st.bg, fg: st.fg, border: st.border }; }));
       const bkd = this.dayBreakdown(off, anyM);
       bkd.names.forEach(nm => { if (!weekKeyNames.some(x => x.l === nm)) weekKeyNames.push({ l: nm, bg: bkd.shade(nm) }); }); if (bkd.hasEv) weekKeyEv = true; if (bkd.hasOut) weekKeyOut = true; if (bkd.hasPast) weekKeyPast = true;
       weekCols.push({
@@ -10687,7 +10761,7 @@ class Component extends DCLogic {
           s.tasks.filter(t => t.dayAssign === off && !sm[t.id]).forEach(t => {
             items.push({ label: t.title, bg: 'transparent', fg: t.cat ? this.catStyle(t.cat).color : '#4A443B', strike: t.done ? 'line-through' : 'none', open: stop(() => { this.setState({ view: 'day', day: off }); this.openTaskEdit(t.id); }) });
           });
-          const band = s.commitments.find(cm => cm.days.indexOf(dw) >= 0 && cm.skips.indexOf(off) < 0);
+          const band = s.commitments.find(cm => cm.days.indexOf(dw) >= 0 && cm.skips.indexOf(off) < 0 && !this.cOffTo(cm, off));
           const bandCol = band ? (this.COLORS[band.color] || this.COLORS.gray).labelBg : 'transparent';
           const shown = items.slice(0, maxItems);
           const walk = s.habits[0] ? this.dayItems(off).filter(b => b.habitId === s.habits[0].id).length : 0;
@@ -12253,8 +12327,46 @@ class Component extends DCLogic {
       };
       return {
         showSpecial: isSettings && ({ fixed: 'always', special: 'always' }[s.setSec] || s.setSec) === 'always' && (s.setSec === 'special' || (s.setSec !== 'fixed' && s.alwaysTab === 'special')),
+        showTimeOff: isSettings && ({ fixed: 'always', special: 'always' }[s.setSec] || s.setSec) === 'always' && s.setSec === 'always' && s.alwaysTab === 'off',
+        ...(() => {
+          const tos = (s.timeOff || []).slice().sort((a, b) => a.start - b.start);
+          const updT = (id, fn) => this.setState({ timeOff: (this.state.timeOff || []).map(x => x.id === id ? Object.assign({}, x, fn(x)) : x) });
+          const iso = (off) => { const d = this.dateFor(off); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+          const fromIso = (v) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? Math.round((Date.UTC(+m[1], +m[2] - 1, +m[3]) - Date.UTC(this.Y0, this.M0, this.D0)) / 86400000) : null; };
+          const nice = (off) => { const d = this.dateFor(off); return this.DSHORT[d.getDay()] + ' ' + this.MONTHS[d.getMonth()].slice(0, 3) + ' ' + d.getDate(); };
+          const cms = s.commitments || [];
+          let lastHead = null;
+          const list = tos.map(t => {
+            const open = s.toOpen === t.id, past = t.end < 0, now = t.start <= 0 && t.end >= 0;
+            const head = past ? 'Past' : null; const hasHead = !!head && head !== lastHead; if (head) lastHead = head;
+            const names = cms.filter(c => (t.cids || []).indexOf(c.id) >= 0).map(c => c.title || 'Untitled');
+            const n = t.end - t.start + 1, ask = s.toAskDel === t.id;
+            return {
+              name: t.title || 'Time off', now: now, op: past ? 0.7 : 1, hasHead: hasHead, head: head || '',
+              line: (t.start === t.end ? nice(t.start) : nice(t.start) + ' – ' + nice(t.end)) + ' · ' + n + (n === 1 ? ' day' : ' days') + ' · ' + (names.length ? 'Pauses ' + names.join(', ') : 'Pauses nothing yet'),
+              open: open, openA: open ? 'true' : 'false', chev: open ? 'rotate(180deg)' : 'none',
+              toggleOpen: () => this.setState({ toOpen: open ? null : t.id, toAskDel: null }),
+              title: t.title || '', nameId: 'to-n-' + t.id, fromId: 'to-f-' + t.id, toId: 'to-t-' + t.id,
+              onTitle: (e) => updT(t.id, () => ({ title: String(e.target.value || '').trim() })),
+              fromVal: iso(t.start), toVal: iso(t.end),
+              onFrom: (e) => { const v = fromIso(e.target.value); if (v === null) return; updT(t.id, x => ({ start: v, end: Math.max(v, x.end + (v - x.start)) })); },
+              onTo: (e) => { const v = fromIso(e.target.value); if (v === null) return; updT(t.id, x => ({ end: Math.max(v, x.start) })); },
+              remove: () => { if (!ask) { this.setState({ toAskDel: t.id }); return; } this.setState({ timeOff: (this.state.timeOff || []).filter(x => x.id !== t.id), toAskDel: null, toOpen: null }); },
+              delText: ask ? 'Tap again to remove' : '', delPad: ask ? 10 : 0, delBg: ask ? '#FBEDEA' : 'transparent', delAria: ask ? 'Tap again to remove this time off' : 'Remove this time off',
+              picks: cms.map(c => { const on = (t.cids || []).indexOf(c.id) >= 0; return {
+                name: c.title || 'Untitled', sub: this.daysSummary(c.days) + ' · ' + this.fmtClock(c.start, true) + '–' + this.fmtClock(c.end, true),
+                checked: on ? 'true' : 'false', boxBg: on ? this.TK.t6E2F43 : '#FFFFFF', boxBorder: on ? this.TK.t6E2F43 : '#B9AF9C', tickVis: on ? 'visible' : 'hidden',
+                toggle: () => updT(t.id, x => ({ cids: on ? (x.cids || []).filter(k => k !== c.id) : (x.cids || []).concat([c.id]) })) }; })
+            };
+          });
+          const past = list.filter(x => x.op < 1), cur = list.filter(x => x.op === 1);
+          return { toList: cur.concat(past), toEmpty: !list.length, toNoFixed: !cms.length,
+            toAdd: () => { const n = this.state.nextId; const work = cms.filter(c => /work|job|shift|office/i.test(c.title || '')); const pick = (work.length ? work : cms.slice(0, 1)).map(c => c.id);
+              this.setState({ timeOff: (this.state.timeOff || []).concat([{ id: 'to' + n, title: '', start: 0, end: 6, cids: pick }]), nextId: n + 1, toOpen: 'to' + n, toAskDel: null });
+              setTimeout(() => { try { const el = document.getElementById('to-n-to' + n); if (el) el.focus(); } catch (er) {} }, 60); } };
+        })(),
         alwaysSwitchOn: isSettings && ({ fixed: 'always', special: 'always' }[s.setSec] || s.setSec) === 'always',
-        alwaysBtns: [['fixed', 'Fixed schedule'], ['special', 'Special days']].map(o => { const on = (s.setSec === 'special' ? 'special' : (s.setSec === 'fixed' ? 'fixed' : (s.alwaysTab || 'fixed'))) === o[0]; return { label: o[1], checked: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? this.TK.t6E2F43 : '#6B6358', shadow: on ? '0 1px 2px rgba(0,0,0,0.12)' : 'none', set: () => this.setState({ setSec: 'always', alwaysTab: o[0] }) }; }),
+        alwaysBtns: [['fixed', 'Fixed schedule'], ['special', 'Special days'], ['off', 'Time off']].map(o => { const on = (s.setSec === 'special' ? 'special' : (s.setSec === 'fixed' ? 'fixed' : (s.alwaysTab || 'fixed'))) === o[0]; return { label: o[1], checked: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? this.TK.t6E2F43 : '#6B6358', shadow: on ? '0 1px 2px rgba(0,0,0,0.12)' : 'none', set: () => this.setState({ setSec: 'always', alwaysTab: o[0] }) }; }),
         sdRows: sdRows, sdEmpty: !sdRows.length,
         ...(() => {
           const soonRows = sdRows.filter(r => r.nextOffV <= 30).sort((a, b) => a.nextOffV - b.nextOffV);
