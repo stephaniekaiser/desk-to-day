@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 10:31 AM';</script>
+<script>window.__plannerBuild = 'Dec 28, 10:33 AM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2336,6 +2336,9 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <sc-if value="{{z.isTask}}" hint-placeholder-val="{{ true }}">
 <div draggable="true" data-tid="{{z.id}}" onDragStart="{{z.dragStart}}" onDragEnd="{{dragEnd}}" onDragOver="{{z.over}}" onDrop="{{z.drop}}" style="display: flex; align-items: center; gap: 8px; min-height: calc(40px * {{rowK}}); border-bottom: 1px solid #EFE7D6; box-shadow: {{z.dropShadow}}; background: {{z.flashBg}}; transition: background 0.5s">
 <span aria-hidden="true" style="width: 14px; flex: none; display: flex; align-items: center; justify-content: center; color: #B9AF9C; cursor: grab"><svg width="8" height="14" viewBox="0 0 12 18" fill="currentColor"><circle cx="3" cy="3" r="1.6"></circle><circle cx="9" cy="3" r="1.6"></circle><circle cx="3" cy="9" r="1.6"></circle><circle cx="9" cy="9" r="1.6"></circle><circle cx="3" cy="15" r="1.6"></circle><circle cx="9" cy="15" r="1.6"></circle></svg></span>
+<button onClick="{{z.toggleDone}}" aria-label="Mark {{z.title}} done" style="width: calc(32px * {{rowK}}); height: calc(32px * {{rowK}}); flex: none; border: 0; border-radius: 16px; background: transparent; color: #3F7A5A; display: flex; align-items: center; justify-content: center; padding: 0">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle></svg>
+</button>
 <button onClick="{{z.edit}}" aria-label="{{z.title}}, {{z.dur}}. Tap to edit" style="flex: 1; min-width: 0; align-self: stretch; display: flex; align-items: center; gap: 8px; border: 0; background: transparent; padding: 0; text-align: left; color: #2B2722">
 <sc-if value="{{z.hasCat}}" hint-placeholder-val="{{ false }}"><svg role="img" aria-label="{{z.catName}}" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; stroke: {{z.catColor}}"><path d="{{z.catD}}"></path></svg></sc-if>
 <span style="flex: 1; min-width: 0; font-size: calc(14px * {{fsK}}); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{z.title}}</span>
