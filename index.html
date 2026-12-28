@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 9:58 AM';</script>
+<script>window.__plannerBuild = 'Dec 28, 10:12 AM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -5497,6 +5497,7 @@ class Component extends DCLogic {
         const id = this.state.editing; if (!id) return;
         const tg = e.target; if (!tg || !tg.closest || !tg.isConnected) return;
         if (tg.closest('[data-taskedit]')) return;
+        if (this.state.editPeek === id && (tg.closest('[role=tab]') || tg.id === 'deskQuick')) return; // switching pages or adding the next task keeps the new task's details
         const r = this._edSaveFn; if (r && r.id === id) r.fn(); else setTimeout(() => this.closeTaskEdit(id), 0);
       } catch (err) {}
     };
@@ -7619,7 +7620,7 @@ class Component extends DCLogic {
   }
   openTaskEdit(id) {
     const narrow = (this.state.vw || 1194) < 900;
-    this.setState({ editing: id, editDraft: null, catMenu: null, whereMenu: null, menuFor: null, missFor: null, sel: null, mobilePage: narrow ? 'right' : this.state.mobilePage });
+    this.setState({ editing: id, editDraft: null, editPeek: null, catMenu: null, whereMenu: null, menuFor: null, missFor: null, sel: null, mobilePage: narrow ? 'right' : this.state.mobilePage });
   }
   openAllDay(id) {
     const a = (this.state.allDay || []).find(x => x.id === id);
@@ -8115,7 +8116,7 @@ class Component extends DCLogic {
     const t = s.tasks.find(x => x.id === id);
     const tasks = t && t.title !== String(t.title || '').trim() ? s.tasks.map(x => x.id === id ? Object.assign({}, x, { title: String(x.title).trim() || o && o.task.title || x.title }) : x) : s.tasks;
     if (s.editing !== id) { if (tasks !== s.tasks) this.setState({ tasks: tasks }); return; }
-    this.setState({ tasks: tasks, editing: null, editDraft: null, catMenu: null, whereMenu: null });
+    this.setState({ tasks: tasks, editing: null, editDraft: null, editPeek: null, catMenu: null, whereMenu: null });
   }
   trkSum(g, d) { return (g.tlog || []).reduce((a, e) => a + (e.d === d ? (+e.v || 0) : 0), 0); }
   trkNum(v, money) { const x = +v || 0; if (money) { const c = Math.round(x * 100) / 100; return c % 1 ? c.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : c.toLocaleString('en-US'); } return (Math.round(x * 10) / 10).toLocaleString('en-US'); }
@@ -8643,7 +8644,7 @@ class Component extends DCLogic {
       tasks2.splice(first < 0 ? tasks2.length : first, 0, nt);
     }
     this.setState({ tasks: tasks2, draft: '', nextId: s.nextId + 1 });
-    setTimeout(() => this.flashTask(id), 0);
+    setTimeout(() => { this.flashTask(id); this.setState({ editing: id, editDraft: null, editPeek: id, catMenu: null, whereMenu: null, menuFor: null, missFor: null, sel: null }); setTimeout(() => { try { const q = document.getElementById('deskQuick') || document.activeElement; if (q && q.focus) q.focus({ preventScroll: true }); } catch (e) {} }, 30); }, 0);
     if (s.view === 'desk') { this.setToast('Added to the top of your desk. Drag it wherever it belongs.'); return; }
     if (s.view === 'day' && st.landing === 'week') {
       this.setToast('Added to ' + (s.listTab === 'week' ? 'this week' : 'this month') + '.');
@@ -8966,7 +8967,7 @@ class Component extends DCLogic {
       rowH: s.settings.dense ? (piece ? 28 : 30) : (piece ? 42 : 46),
       editExpanded: s.editing === t.id ? 'true' : 'false',
       editId: 'edit-' + t.id, moveId: 'move-' + t.id,
-      openEdit: () => { if (this.state.editing === t.id) { clearTimeout(this._edCommitT); commitDraft(); setTimeout(() => this.closeTaskEdit(t.id), 0); return; } this._editOrig = { id: t.id, task: Object.assign({}, t), placedByDay: this.state.placedByDay }; this.setState({ editing: t.id, editDraft: null, catMenu: null, sel: null, menuFor: null, missFor: null }); },
+      openEdit: () => { if (this.state.editing === t.id) { clearTimeout(this._edCommitT); commitDraft(); setTimeout(() => this.closeTaskEdit(t.id), 0); return; } this._editOrig = { id: t.id, task: Object.assign({}, t), placedByDay: this.state.placedByDay }; this.setState({ editing: t.id, editDraft: null, editPeek: null, catMenu: null, sel: null, menuFor: null, missFor: null }); },
       dTitle: dv.title,
       editKey: (e) => { if (e.key === 'Enter') { const v = e.target.value; patchDraft({ title: v }); setTimeout(() => { commitDraft(); this.setState({ editing: null, catMenu: null, whereMenu: null }); }, 0); } else if (e.key === 'Escape') this.setState({ editing: null, editDraft: null, catMenu: null, whereMenu: null }); },
       save: () => { clearTimeout(this._edCommitT); commitDraft(); setTimeout(() => { this.closeTaskEdit(t.id); setTimeout(() => this.flashTask(t.id), 0); }, 0); },
@@ -9105,7 +9106,7 @@ class Component extends DCLogic {
       },
       split: () => { if (this.state.editing === t.id) thenDo(() => { this.setState({ editing: null }); this.openBreak(this.state.tasks.find(x => x.id === t.id) || t); }); else this.openBreak(t); },
       editing: s.editing === t.id,
-      editInline: s.editing === t.id && (s.vw || 1194) < 900,
+      editInline: s.editing === t.id && (s.vw || 1194) < 900 && s.editPeek !== t.id,
       toEvent: () => this.taskToEvent(t.id),
       noteId: 'tn-' + t.id, noteVal: dv.note !== undefined ? dv.note : (t.note || ''),
       onNote: (e) => patchDraft({ note: e.target.value }),
@@ -10023,7 +10024,7 @@ class Component extends DCLogic {
           if (free < 0) { this.setError('You already have three Week Makers for ' + when + '. Remove one first.'); return; }
           putIn(free, id);
         };
-        (deskZone.rows || []).forEach(r => { const on = ids.indexOf(r.id) >= 0; r.dStar = () => starFor(r.id); r.edit = () => this.setState({ editing: r.id, editDraft: null, sel: null, catMenu: null, menuFor: null }); r.dStarFill = on ? '#E9C44A' : 'none'; r.dStarOn = on ? 'true' : 'false'; r.dStarLabel = on ? 'Week Maker (tap to remove)' : 'Make it a Week Maker'; });
+        (deskZone.rows || []).forEach(r => { const on = ids.indexOf(r.id) >= 0; r.dStar = () => starFor(r.id); r.edit = () => this.setState({ editing: r.id, editDraft: null, editPeek: null, sel: null, catMenu: null, menuFor: null }); r.dStarFill = on ? '#E9C44A' : 'none'; r.dStarOn = on ? 'true' : 'false'; r.dStarLabel = on ? 'Week Maker (tap to remove)' : 'Make it a Week Maker'; });
         return {
           dkB3Head: n ? n + ' of 3 picked' : '',
           dkB3Prompt: n === 0 ? 'If only three things get done ' + when + ', what should they be? Drag them here, or tap a star.' : (n < 3 ? 'Room for ' + (3 - n) + ' more.' : 'All three picked. Nice.'),
@@ -10405,7 +10406,7 @@ class Component extends DCLogic {
           press: () => { clearTimeout(this.tipT); this.chipLp = false; this.tipT = setTimeout(() => { this.chipLp = true; show(); }, 350); },
           pick: () => {
             if (this.chipLp) { this.chipLp = false; return; }
-            this.setState({ editing: t.id, editDraft: null, sel: null, weekTip: null });
+            this.setState({ editing: t.id, editDraft: null, editPeek: null, sel: null, weekTip: null });
           },
           dragStart: (e) => {
             this.drag = { kind: 'task', id: t.id };
@@ -13673,7 +13674,7 @@ class Component extends DCLogic {
       let hit = null;
       sections.forEach(sec => (sec.rows || []).forEach(r => { if (r.isTask && r.editing && !hit) hit = r; }));
       const wide = (s.vw || 1194) >= 900;
-      if (hit && wide) return [hit];
+      if (hit && (wide || s.editPeek === s.editing)) return [hit];
       if (hit) { sections.forEach(sec => (sec.rows || []).forEach(r => { if (r.isTask && r.editing) r.editInline = true; })); return []; }
       const et = s.tasks.find(x => x.id === s.editing);
       return et ? [this.rowFor(et, false, false, sm)] : [];
@@ -14109,7 +14110,7 @@ class Component extends DCLogic {
       monthNavBg: isMonth ? '#FBF7EE' : '#D3E2D9',
       monthTabCurrent: isMonth ? 'page' : 'false',
       mLeftLabel: ({ day: 'Tasks', week: 'Plan the week', month: 'Month', desk: 'Desk', settings: 'Sections', goals: 'Goals', notes: 'All notes', school: 'Courses', meals: 'Meal plan', journal: 'Entries' })[s.view] || 'Tasks',
-      mRightLabel: ({ day: 'Calendar', week: 'This week', month: 'Day details', desk: 'This week', settings: 'Options', goals: 'Details', notes: 'Page', school: 'Course', meals: 'Meal list', journal: 'Entry' })[s.view] || 'Calendar',
+      mRightLabel: (s.editPeek && s.editing === s.editPeek && (s.vw || 1194) < 900) ? (s.mobilePage === 'right' ? 'Details' : 'Details •') : ({ day: 'Calendar', week: 'This week', month: 'Day details', desk: 'This week', settings: 'Options', goals: 'Details', notes: 'Page', school: 'Course', meals: 'Meal list', journal: 'Entry' })[s.view] || 'Calendar',
       mLeftSel: s.mobilePage === 'left' ? 'true' : 'false',
       mRightSel: s.mobilePage === 'right' ? 'true' : 'false',
       // Storybook themes: a paper switch with the theme's own color for the open page
