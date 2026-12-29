@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 10:30 PM';</script>
+<script>window.__plannerBuild = 'Dec 28, 10:37 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -345,11 +345,11 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <div role="group" aria-label="Quick add" style="display: flex; align-items: center; gap: 8px; margin: 4px 0 0; padding: 0 2px 3px; border-bottom: 1px solid #E6DCC8">
 <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A8174" stroke-width="2.2" stroke-linecap="round" style="flex: none"><path d="M12 5v14M5 12h14"></path></svg>
 <label for="deskQuick" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Quick add a task</label>
-<input id="deskQuick" value="{{draft}}" onChange="{{onDraft}}" onInput="{{onDraft}}" onKeyDown="{{quickKey}}" placeholder="Quick add a task and press Enter" autocomplete="off" style="outline-color: {{TK.tA0526A}}; flex: 1; min-width: 0; height: {{qaH}}px; border: 0; background: transparent; font: inherit; font-size: calc({{tFs}}px * {{fsH}}); color: #2B2722; padding: 0 8px; border-radius: 6px">
+<input id="deskQuick" value="{{draft}}" onChange="{{onDraft}}" onInput="{{onDraft}}" onKeyDown="{{quickKey}}" placeholder="Quick add a task" autocomplete="off" style="outline-color: {{TK.tA0526A}}; flex: 1; min-width: 0; height: {{qaH}}px; border: 0; background: transparent; font: inherit; font-size: calc({{tFs}}px * {{fsH}}); color: #2B2722; padding: 0 8px; border-radius: 6px">
 <div style="position: relative; flex: none; display: flex; align-items: center">
 <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{{qaCatFg}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 8px; pointer-events: none"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"></path><circle cx="8" cy="8" r="1.4"></circle></svg>
 <label for="deskQuickCat" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Category for new tasks</label>
-<select id="deskQuickCat" value="{{qaCatVal}}" onChange="{{onQaCat}}" title="Category for new tasks" style="outline-color: {{TK.tA0526A}}; max-width: 140px; height: 28px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 14px; background: #FFFFFF; padding: 0 6px 0 25px; font: inherit; font-size: calc(12.5px * {{fsK}}); font-weight: 600; color: {{qaCatFg}}"><sc-for list="{{qaCatOpts}}" as="qo" hint-placeholder-count="4"><option value="{{qo.v}}">{{qo.l}}</option></sc-for></select>
+<select id="deskQuickCat" value="{{qaCatVal}}" onChange="{{onQaCat}}" title="Category for new tasks" style="outline-color: {{TK.tA0526A}}; max-width: 136px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; height: 28px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 14px; background: #FFFFFF; padding: 0 6px 0 25px; font: inherit; font-size: calc(12.5px * {{fsK}}); font-weight: 600; color: {{qaCatFg}}"><sc-for list="{{qaCatOpts}}" as="qo" hint-placeholder-count="4"><option value="{{qo.v}}">{{qo.l}}</option></sc-for></select>
 </div>
 <sc-if value="{{hasDraft}}" hint-placeholder-val="{{ false }}">
 <button type="button" onClick="{{quickAdd}}" style="height: 30px; flex: none; padding: 0 12px; border: 0; border-radius: 8px; background: {{TK.t6E2F43}}; color: #FFFFFF; font-size: calc(12px * {{fsH}}); font-weight: 700">Add</button>
@@ -14581,7 +14581,7 @@ class Component extends DCLogic {
       weekCols: weekCols, weekTlH: weekTlH, weekTitle: weekTitle,
       weekN: Math.max(1, weekCols.length),
       weekNoDays: isWeek && !weekCols.length,
-      weekShowBtns: [['all', 'Whole week'], ['weekdays', 'Weekdays'], ['left', 'Days left']].map(o => {
+      weekShowBtns: [['all', 'All'], ['left', 'Days left']].map(o => {
         const on = showMode === o[0];
         return {
           label: o[1], checked: on ? 'true' : 'false',
@@ -14745,7 +14745,7 @@ class Component extends DCLogic {
       qaH: s.touch ? 38 : 30,
       qaCatVal: (s.settings.quickCat && this.CATS[s.settings.quickCat]) ? s.settings.quickCat : '',
       qaCatFg: (s.settings.quickCat && this.CATS[s.settings.quickCat]) ? this.CATS[s.settings.quickCat].color : '#8A8174',
-      qaCatOpts: [{ v: '', l: 'No category' }].concat(this.CAT_ORDER.map(k => ({ v: k, l: this.CATS[k].name }))),
+      qaCatOpts: [{ v: '', l: 'No category' }].concat(this.CAT_ORDER.map(k => { const n = String(this.CATS[k].name || ''); return { v: k, l: n.length > 14 ? n.slice(0, 13).trim() + '…' : n }; })),
       onQaCat: (e) => this.setSetting({ quickCat: e.target.value || '' }),
       deskQKey: (e) => { if (e.key === 'Escape') this.setState({ deskQ: '' }); },
       deskElse: deskElsewhere, deskHasElse: deskElsewhere.length > 0, deskDoneMode: doneMode, deskDoneGroupVal: s.settings.deskDoneGroup === 'cat' ? 'cat' : 'day', onDeskDoneGroup: (e) => this.setSetting({ deskDoneGroup: e.target.value === 'cat' ? 'cat' : 'day' }), deskDoneGroups: deskDoneGroups, deskDoneEmpty: doneMode && deskDoneEmpty, deskDoneEmptyMsg: deskDoneEmptyMsg,
