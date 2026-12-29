@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 11:25 PM';</script>
+<script>window.__plannerBuild = 'Dec 28, 11:32 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -203,9 +203,9 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <sc-if value="{{isWeek}}" hint-placeholder-val="{{ false }}">
 <header style="display: flex; flex-direction: column; gap: 4px">
 <div style="font-size: calc(12px * {{fsH}}); letter-spacing: 0.14em; text-transform: uppercase; color: {{g6B}}; font-weight: 700; margin-bottom: 4px">Week of {{weekShort}}</div>
-<div style="display: flex; align-items: flex-end; gap: 8px; margin-top: 18px"><h1 style="margin: 0; flex: 1; min-width: 0; font-family: {{TK.fHead}}; font-weight: 600; font-size: calc(32px * {{fsH}}); line-height: 1.1; color: {{TK.t6E2F43}}">My week so far</h1><span style="flex: none; display: flex; align-items: center; gap: 6px; padding-bottom: 2px"><button onClick="{{wrPrev}}" aria-label="Previous week" style="width: 28px; height: 28px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 14px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button><span style="font-size: calc(14px * {{fsK}}); font-weight: 700; color: #4A443B; white-space: nowrap">{{wrWeekName}}</span><button onClick="{{wrNext}}" aria-label="Next week" style="width: 28px; height: 28px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 14px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></span></div>
+<div style="display: flex; align-items: flex-end; gap: 8px; margin-top: 30px; margin-bottom: 14px"><h1 style="margin: 0; flex: 1; min-width: 0; font-family: {{TK.fHead}}; font-weight: 600; font-size: calc(32px * {{fsH}}); line-height: 1.1; color: {{TK.t6E2F43}}">My week so far</h1><span style="flex: none; display: flex; align-items: center; gap: 6px; padding-bottom: 2px"><button onClick="{{wrPrev}}" aria-label="Previous week" style="width: 28px; height: 28px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 14px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button><span style="font-size: calc(14px * {{fsK}}); font-weight: 700; color: #4A443B; white-space: nowrap">{{wrWeekName}}</span><button onClick="{{wrNext}}" aria-label="Next week" style="width: 28px; height: 28px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 14px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></span></div>
 </header>
-<div class="scrollbox" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 2px 2px 8px">
+<div class="scrollbox" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 2px 2px 8px">
 <div style="background: #FFFFFF; border: 1px solid #E6DCC8; border-radius: 12px; padding: 10px 12px">
 <div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px"><span style="font-size: calc(11.5px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4A443B">Week Makers</span><span style="margin-left: auto; font-size: calc(12px * {{fsH}}); color: {{g7A}}">{{wrB3Head}}</span></div>
 <sc-for list="{{wrB3}}" as="wb" hint-placeholder-count="3">
@@ -2194,20 +2194,20 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 
 <sc-if value="{{isWeek}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; box-sizing: border-box; padding: 22px 18px 16px; display: flex; flex-direction: column; gap: 10px">
-<header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 10px">
+<header style="display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 4px">
 <div style="min-width: 0">
-<div style="font-size: calc(12px * {{fsH}}); letter-spacing: 0.14em; text-transform: uppercase; color: {{g6B}}; font-weight: 700; margin-bottom: 6px">Week at a glance</div>
-<h2 style="margin: 0; font-family: {{TK.fHead}}; font-weight: 600; font-size: calc(32px * {{fsH}}); line-height: 1.1; color: {{TK.t6E2F43}}; white-space: nowrap"><button onClick="{{jumpWeek}}" aria-label="{{weekTitle}}. Jump to another week" title="Jump to a date" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; display: inline-flex; align-items: center; gap: 6px; max-width: 100%; cursor: pointer"><span>{{weekTitle}}</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none; opacity: 0.55"><path d="M6 9l6 6 6-6"></path></svg></button></h2>
+<div style="font-size: calc(12px * {{fsH}}); letter-spacing: 0.14em; text-transform: uppercase; color: {{g6B}}; font-weight: 700; margin-bottom: 10px">Week at a glance</div>
+<h2 style="margin: 0; font-family: {{TK.fHead}}; font-weight: 600; font-size: calc(30px * {{fsH}}); line-height: 1.1; color: {{TK.t6E2F43}}; white-space: nowrap"><button onClick="{{jumpWeek}}" aria-label="{{weekTitle}}. Jump to another week" title="Jump to a date" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; display: inline-flex; align-items: center; gap: 6px; max-width: 100%; cursor: pointer"><span>{{weekTitle}}</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none; opacity: 0.55"><path d="M6 9l6 6 6-6"></path></svg></button></h2>
 </div>
 <div style="display: flex; align-items: center; gap: 6px">
 <sc-if value="{{weekNotCurrent}}" hint-placeholder-val="{{ false }}">
 <button onClick="{{weekThis}}" style="white-space: nowrap; flex: none; height: 32px; padding: 0 10px; border-radius: 16px; border: 1.5px solid {{TK.t6E2F43}}; background: transparent; color: {{TK.t6E2F43}}; font-size: calc(12px * {{fsH}}); font-weight: 700">This week</button>
 </sc-if>
-<button onClick="{{weekPrev}}" aria-label="Previous week" style="width: calc(44px * {{navK}}); height: calc(44px * {{navK}}); flex: none; border-radius: 50%; border: 1.5px solid {{TK.t6E2F43}}; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; box-shadow: 0 1px 3px rgba(60,40,20,0.15); display: flex; align-items: center; justify-content: center">
-<svg aria-hidden="true" width="{{navIco}}" height="{{navIco}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
+<button onClick="{{weekPrev}}" aria-label="Previous week" style="width: 36px; height: 36px; flex: none; border-radius: 50%; border: 1.5px solid {{TK.t6E2F43}}; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; box-shadow: 0 1px 3px rgba(60,40,20,0.15); display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
 </button>
-<button onClick="{{weekNext}}" aria-label="Next week" style="width: calc(44px * {{navK}}); height: calc(44px * {{navK}}); flex: none; border-radius: 50%; border: 1.5px solid {{TK.t6E2F43}}; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; box-shadow: 0 1px 3px rgba(60,40,20,0.15); display: flex; align-items: center; justify-content: center">
-<svg aria-hidden="true" width="{{navIco}}" height="{{navIco}}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg>
+<button onClick="{{weekNext}}" aria-label="Next week" style="width: 36px; height: 36px; flex: none; border-radius: 50%; border: 1.5px solid {{TK.t6E2F43}}; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; box-shadow: 0 1px 3px rgba(60,40,20,0.15); display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg>
 </button>
 </div>
 </header>
@@ -2222,8 +2222,8 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 </sc-if>
 <sc-if value="{{weekNotPlacing}}" hint-placeholder-val="{{ true }}">
-<div style="flex: none; display: flex; align-items: center; gap: 10px">
-<span style="flex: 1 1 0; min-width: 110px; font-family: {{TK.fHead}}; font-style: italic; font-size: calc(20px * {{fsH}}); color: {{TK.t6E2F43}}; line-height: 1.2">Which days have room for my tasks?</span>
+<div style="flex: none; display: flex; align-items: center; gap: 10px; margin-bottom: 6px">
+<span style="flex: 1 1 0; min-width: 110px; font-family: {{TK.fHead}}; font-size: calc(20px * {{fsH}}); font-weight: 700; color: {{TK.t6E2F43}}; line-height: 1.2">Which days have room for my tasks?</span>
 <div role="radiogroup" aria-label="Days to show" style="display: flex; flex: none; gap: 2px; background: #EFE7D6; border-radius: 8px; padding: 2px">
 <sc-for list="{{weekShowBtns}}" as="wb" hint-placeholder-count="3">
 <button role="radio" aria-checked="{{wb.checked}}" onClick="{{wb.set}}" style="min-height: 26px; padding: 3px 9px; border: 0; border-radius: 6px; background: {{wb.bg}}; color: {{wb.fg}}; font-size: calc(11px * {{fsH}}); font-weight: 700; box-shadow: {{wb.shadow}}; white-space: nowrap">{{wb.label}}</button>
@@ -2234,7 +2234,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <sc-if value="{{weekNoDays}}" hint-placeholder-val="{{ false }}">
 <div style="padding: 24px; text-align: center; font-size: calc(14px * {{fsK}}); color: {{g6B}}; background: #FFFDF7; border-radius: 10px">No days left in this week. Use the arrow to look at next week, or show the whole week.</div>
 </sc-if>
-<div class="scrollbox" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; padding: 2px 4px 2px 2px">
+<div class="scrollbox" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 7px; padding: 2px 4px 2px 2px">
 <sc-for list="{{weekCols}}" as="wc" hint-placeholder-count="7">
 <div id="{{wc.rowId}}" onDragOver="{{allowDrop}}" onDrop="{{wc.drop}}" style="flex: none; display: flex; gap: 10px; min-height: 52px; box-sizing: border-box; padding: 6px 10px 6px 6px; border-radius: 10px; background: {{wc.bg}}; box-shadow: {{wc.ring}}">
 <button onClick="{{wc.open}}" aria-label="Open {{wc.full}}" title="Open this day" style="width: 44px; flex: none; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 1px; padding: 2px 0; color: {{wc.dayFg}}">
