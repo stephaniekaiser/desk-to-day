@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 6:07 PM';</script>
+<script>window.__plannerBuild = 'Dec 28, 6:19 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2651,12 +2651,9 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <div style="display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
 <div role="radiogroup" aria-label="Time frame" style="display: flex; gap: 2px; background: {{TK.tF6EDEF}}; border-radius: 8px; padding: 2px">
-<sc-for list="{{iTrModes}}" as="tm" hint-placeholder-count="4"><button role="radio" aria-checked="{{tm.on}}" onClick="{{tm.set}}" style="height: 26px; padding: 0 9px; border: 0; border-radius: 6px; background: {{tm.bg}}; color: {{tm.fg}}; box-shadow: {{tm.shadow}}; font-size: calc(12px * {{fsK}}); font-weight: 700; white-space: nowrap">{{tm.label}}</button></sc-for>
+<sc-for list="{{iTrModes}}" as="tm" hint-placeholder-count="5"><button role="radio" aria-checked="{{tm.on}}" onClick="{{tm.set}}" style="height: 26px; padding: 0 9px; border: 0; border-radius: 6px; background: {{tm.bg}}; color: {{tm.fg}}; box-shadow: {{tm.shadow}}; font-size: calc(12px * {{fsK}}); font-weight: 700; white-space: nowrap">{{tm.label}}</button></sc-for>
 </div>
-<sc-if value="{{iTrStep}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 4px; margin-left: auto">
-<button onClick="{{iTrPrev}}" disabled="{{iTrPrevDis}}" aria-label="Earlier" style="width: 28px; height: 28px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 14px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
-<button onClick="{{iTrNext}}" disabled="{{iTrNextDis}}" aria-label="Later" style="width: 28px; height: 28px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 14px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
-</div></sc-if>
+
 </div>
 <sc-if value="{{iTrCustom}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
 <label for="itr-from" style="font-size: calc(12px * {{fsK}}); color: #4A443B">From</label>
@@ -2664,7 +2661,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <label for="itr-to" style="font-size: calc(12px * {{fsK}}); color: #4A443B">To</label>
 <input id="itr-to" type="date" required min="{{iTrMin}}" max="{{iTrMax}}" value="{{iTrTo}}" onChange="{{iTrOnTo}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722; background: #FFFFFF">
 </div></sc-if>
-<span style="font-size: calc(12px * {{fsK}}); color: {{g6B}}">{{iTrRange}} · {{iTrStartTxt}}</span>
+<div style="display: flex; align-items: center; gap: 6px"><sc-if value="{{iTrStep}}" hint-placeholder-val="{{ false }}"><button onClick="{{iTrPrev}}" disabled="{{iTrPrevDis}}" aria-label="Earlier" style="width: 28px; height: 28px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 14px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button></sc-if><span style="flex: 1; min-width: 0; font-size: calc(12px * {{fsK}}); color: {{g6B}}">{{iTrRange}}</span><sc-if value="{{iTrStep}}" hint-placeholder-val="{{ false }}"><button onClick="{{iTrNext}}" disabled="{{iTrNextDis}}" aria-label="Later" style="width: 28px; height: 28px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 14px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></sc-if></div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
 <sc-for list="{{iTrStats}}" as="ts" hint-placeholder-count="4"><div style="background: {{TK.tF6EDEF}}; border-radius: 8px; padding: 6px 9px; display: flex; flex-direction: column"><span style="font-family: {{TK.fHead}}; font-size: calc(17px * {{fsK}}); font-weight: 600; color: {{TK.t6E2F43}}; line-height: 1.15">{{ts.big}}</span><span style="font-size: calc(10.5px * {{fsK}}); color: {{g7A}}; line-height: 1.25">{{ts.small}}</span></div></sc-for>
 </div>
@@ -2698,12 +2695,9 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <div style="display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
 <div role="radiogroup" aria-label="Time frame" style="display: flex; gap: 2px; background: {{TK.tF6EDEF}}; border-radius: 8px; padding: 2px">
-<sc-for list="{{iTrModes}}" as="tm" hint-placeholder-count="4"><button role="radio" aria-checked="{{tm.on}}" onClick="{{tm.set}}" style="height: 26px; padding: 0 9px; border: 0; border-radius: 6px; background: {{tm.bg}}; color: {{tm.fg}}; box-shadow: {{tm.shadow}}; font-size: calc(12px * {{fsK}}); font-weight: 700; white-space: nowrap">{{tm.label}}</button></sc-for>
+<sc-for list="{{iTrModes}}" as="tm" hint-placeholder-count="5"><button role="radio" aria-checked="{{tm.on}}" onClick="{{tm.set}}" style="height: 26px; padding: 0 9px; border: 0; border-radius: 6px; background: {{tm.bg}}; color: {{tm.fg}}; box-shadow: {{tm.shadow}}; font-size: calc(12px * {{fsK}}); font-weight: 700; white-space: nowrap">{{tm.label}}</button></sc-for>
 </div>
-<sc-if value="{{iTrStep}}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 4px; margin-left: auto">
-<button onClick="{{iTrPrev}}" disabled="{{iTrPrevDis}}" aria-label="Earlier" style="width: 28px; height: 28px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 14px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
-<button onClick="{{iTrNext}}" disabled="{{iTrNextDis}}" aria-label="Later" style="width: 28px; height: 28px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 14px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
-</div></sc-if>
+
 </div>
 <sc-if value="{{iTrCustom}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
 <label for="itr-from" style="font-size: calc(12px * {{fsK}}); color: #4A443B">From</label>
@@ -2711,7 +2705,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <label for="itr-to" style="font-size: calc(12px * {{fsK}}); color: #4A443B">To</label>
 <input id="itr-to" type="date" required min="{{iTrMin}}" max="{{iTrMax}}" value="{{iTrTo}}" onChange="{{iTrOnTo}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722; background: #FFFFFF">
 </div></sc-if>
-<span style="font-size: calc(12px * {{fsK}}); color: {{g6B}}">{{iTrRange}} · {{iTrStartTxt}}</span>
+<div style="display: flex; align-items: center; gap: 6px"><sc-if value="{{iTrStep}}" hint-placeholder-val="{{ false }}"><button onClick="{{iTrPrev}}" disabled="{{iTrPrevDis}}" aria-label="Earlier" style="width: 28px; height: 28px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 14px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button></sc-if><span style="flex: 1; min-width: 0; font-size: calc(12px * {{fsK}}); color: {{g6B}}">{{iTrRange}}</span><sc-if value="{{iTrStep}}" hint-placeholder-val="{{ false }}"><button onClick="{{iTrNext}}" disabled="{{iTrNextDis}}" aria-label="Later" style="width: 28px; height: 28px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 14px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></sc-if></div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
 <sc-for list="{{iTrStats}}" as="ts" hint-placeholder-count="4"><div style="background: {{TK.tF6EDEF}}; border-radius: 8px; padding: 6px 9px; display: flex; flex-direction: column"><span style="font-family: {{TK.fHead}}; font-size: calc(17px * {{fsK}}); font-weight: 600; color: {{TK.t6E2F43}}; line-height: 1.15">{{ts.big}}</span><span style="font-size: calc(10.5px * {{fsK}}); color: {{g7A}}; line-height: 1.25">{{ts.small}}</span></div></sc-for>
 </div>
@@ -5291,7 +5285,7 @@ class Component extends DCLogic {
     this.DL = 1440;
     this.DEFAULTS = {
       fadeScheduled: true, dayStart: 360, dayEnd: 1260, weekStart: 0, defaultZoom: 'whole',
-      defaultMins: 30, defaultPri: 'B', schoolWorkPri: 'B', landing: 'ask', breakAt: 60,
+      growRange: 'week', defaultMins: 30, defaultPri: 'B', schoolWorkPri: 'B', landing: 'ask', breakAt: 60,
       missCheck: true, goalNudge: false, overbook: true, buffer: 100, cheer: 'normal', cleanupDay: 0, showDoneFor: 'week', rollover: 'tomorrow',
       remindBefore: 10, morningNudge: true, eveningNudge: true, weeklyNudge: true,
       dense: false, clock12: true, textSize: 'normal'
@@ -11488,10 +11482,15 @@ class Component extends DCLogic {
       const fromISO = (v) => { const q = v.split('-'); const dt = new Date(+q[0], +q[1] - 1, +q[2]); const base = this.dateFor(0); base.setHours(0, 0, 0, 0); return Math.round((dt - base) / 86400000); };
       const trend = (isB) => {
         const st0 = typeof g.startDay === 'number' ? Math.min(0, g.startDay) : 0;
-        const R = Object.assign({ mode: 'start', shift: 0, from: null, to: null }, (s.iRng || {})[g.id] || {});
+        const R = Object.assign({ mode: (s.settings && s.settings.growRange) || 'week', shift: 0, from: null, to: null }, (s.iRng || {})[g.id] || {});
+        if (['week', 'month', 'year', 'start', 'custom'].indexOf(R.mode) < 0) { R.mode = (s.settings && s.settings.growRange) || 'week'; R.shift = 0; }
         const setR = (p) => this.setState({ iRng: Object.assign({}, this.state.iRng || {}, { [g.id]: Object.assign({}, R, p) }) });
         let from, to;
-        if (R.mode === '4w' || R.mode === '3m') { const len = R.mode === '4w' ? 28 : 91; to = 0 - R.shift * len; from = to - len + 1; }
+        const t0 = this.dateFor(0); t0.setHours(0, 0, 0, 0);
+        const offOfDate = (dt) => Math.round((dt - t0) / 86400000);
+        if (R.mode === 'week') { from = this.weekStartOff(0) - R.shift * 7; to = Math.min(0, from + 6); }
+        else if (R.mode === 'month') { const a = new Date(t0.getFullYear(), t0.getMonth() - R.shift, 1), b = new Date(t0.getFullYear(), t0.getMonth() - R.shift + 1, 0); from = offOfDate(a); to = Math.min(0, offOfDate(b)); }
+        else if (R.mode === 'year') { const a = new Date(t0.getFullYear() - R.shift, 0, 1), b = new Date(t0.getFullYear() - R.shift, 11, 31); from = offOfDate(a); to = Math.min(0, offOfDate(b)); }
         else if (R.mode === 'custom') { from = typeof R.from === 'number' ? R.from : st0; to = typeof R.to === 'number' ? R.to : 0; if (to > 0) to = 0; if (from > to) { const x = from; from = to; to = x; } }
         else { from = st0; to = 0; }
         if (from < st0) from = st0; if (to < st0) to = st0;
@@ -11537,14 +11536,18 @@ class Component extends DCLogic {
           if (mode !== 'free') { const wk = {}; days.forEach(x => { const w = this.weekStartOff(x.d); wk[w] = (wk[w] || 0) + x.v; }); const ks = Object.keys(wk); stats.push({ big: ks.filter(k3 => wk[k3] <= lim).length + ' of ' + ks.length, small: 'weeks at or under your limit (' + lim + ')' }); }
           stats.push({ big: best + (best === 1 ? ' day' : ' days'), small: 'longest free stretch' });
         }
-        const modeBtns = [['start', 'Since start'], ['4w', '4 weeks'], ['3m', '3 months'], ['custom', 'Custom']].map(o => { const on = R.mode === o[0]; return { label: o[1], on: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? this.TK.t6E2F43 : '#6B6358', shadow: on ? '0 1px 3px rgba(0,0,0,0.12)' : 'none', set: () => setR(o[0] === 'custom' ? { mode: 'custom', from: from, to: to, shift: 0 } : { mode: o[0], shift: 0 }) }; });
-        const canStep = R.mode === '4w' || R.mode === '3m';
+        const modeBtns = [['week', 'Week'], ['month', 'Month'], ['year', 'Year'], ['start', 'All'], ['custom', 'Custom']].map(o => { const on = R.mode === o[0]; return { label: o[1], on: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? this.TK.t6E2F43 : '#6B6358', shadow: on ? '0 1px 3px rgba(0,0,0,0.12)' : 'none', set: () => setR(o[0] === 'custom' ? { mode: 'custom', from: from, to: to, shift: 0 } : { mode: o[0], shift: 0 }) }; });
+        const canStep = R.mode === 'week' || R.mode === 'month' || R.mode === 'year';
+        const perNm = { week: 'week', month: 'month', year: 'year' }[R.mode];
+        const perTxt = !perNm ? (R.mode === 'start' ? 'Since start' : '') : R.shift === 0 ? 'This ' + perNm : R.shift === 1 ? 'Last ' + perNm
+          : R.mode === 'month' ? this.MONTHS[new Date(t0.getFullYear(), t0.getMonth() - R.shift, 1).getMonth()] + ' ' + new Date(t0.getFullYear(), t0.getMonth() - R.shift, 1).getFullYear()
+          : R.mode === 'year' ? String(t0.getFullYear() - R.shift) : R.shift + ' weeks ago';
         const legend = isB ? [{ bg: this.TK.tA0526A, bt: 'none', h: '8px', label: 'Reached goal' }, { bg: this.TK.tE2B9C4, bt: 'none', h: '8px', label: 'Showed up' }, { bg: 'transparent', bt: '1.5px dashed ' + this.TK.tA0526A, h: '0', label: 'Goal' + (weekly ? ' (bars = avg a day)' : '') }]
           : [{ bg: this.TK.tC9849A, bt: 'none', h: '8px', label: (g.unit || 'Amount') + (weekly ? ' that week' : ' that day') }].concat(weekly && mode !== 'free' ? [{ bg: this.TK.t6E2F43, bt: 'none', h: '8px', label: 'Over your limit' }] : []).concat([, { bg: 'transparent', bt: 'none', h: '0', label: '✓ = free ' + (weekly ? 'week' : 'day'), isCheck: true }]).concat(weekly && mode !== 'free' ? [{ bg: 'transparent', bt: '1.5px dashed ' + this.TK.t6E2F43, h: '0', label: 'Weekly limit' }] : []);
         return {
           iTrModes: modeBtns, iTrStep: canStep, iTrPrev: () => setR({ shift: R.shift + 1 }), iTrNext: () => setR({ shift: Math.max(0, R.shift - 1) }),
           iTrNextDis: R.shift === 0, iTrPrevDis: from <= st0,
-          iTrRange: dayName(from) + ' – ' + (to === 0 ? 'today' : dayName(to)) + ' · ' + N + (N === 1 ? ' day' : ' days') + (weekly ? ' · by week' : ''),
+          iTrRange: (perTxt ? perTxt + ' · ' : '') + dayName(from) + ' – ' + (to === 0 ? 'today' : dayName(to)) + ' · ' + N + (N === 1 ? ' day' : ' days') + (weekly ? ' · by week' : '') + (canStep ? '' : ' · Started ' + dayName(st0) + (st0 === 0 ? ' (today)' : '')),
           iTrCustom: R.mode === 'custom', iTrFrom: toISO(from), iTrTo: toISO(to), iTrMin: toISO(st0), iTrMax: toISO(0),
           iTrOnFrom: (e) => { if (e.target.value) setR({ from: fromISO(e.target.value) }); }, iTrOnTo: (e) => { if (e.target.value) setR({ to: fromISO(e.target.value) }); },
           iTrStats: stats, iTrBars: bars, iTrChecks: checks, iTrLabels: labels,
@@ -12305,6 +12308,9 @@ class Component extends DCLogic {
         seg('School work days land in', 'schoolWorkPri', [['A', 'Must do'], ['B', 'Should do'], ['C', 'Could do']], 'Where an assignment shows up on the days you pick to work on it.'),
         seg('Offer "Break it up" over', 'breakAt', [[30, '30m'], [60, '1h'], [90, '1h 30m'], [120, '2h']], 'Tasks longer than this get the button.')
         ], '', 'new'),
+        G('Grow', [
+        seg('Progress shows', 'growRange', [['week', 'This week'], ['month', 'This month'], ['year', 'This year'], ['start', 'Since start']], 'Where each intention\'s Progress tab starts. You can switch it there anytime.')
+        ], '', 'grow'),
         G('When things don\'t get done', [
         seg('Unfinished day tasks', 'rollover', [['tomorrow', 'Roll to tomorrow'], ['week', 'Back to this week']], 'What happens to tasks you did not get to.'),
         tog('"Didn\'t happen?" check-ins', 'missCheck', 'Gently asks about blocks whose time has passed.'),
