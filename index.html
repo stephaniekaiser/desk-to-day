@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 10:04 PM';</script>
+<script>window.__plannerBuild = 'Dec 28, 10:08 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -3128,6 +3128,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <button onClick="{{hc.remove}}" aria-label="Unlink {{hc.title}}" title="Unlink" style="width: 22px; height: 22px; border: 0; border-radius: 11px; background: transparent; color: {{TK.tA0526A}}; display: flex; align-items: center; justify-content: center; padding: 0"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
 </span>
 </sc-for>
+<sc-if value="{{iHelpCanAdd}}" hint-placeholder-val="{{ true }}"><label for="i-help-add" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Add a habit that helps</label><select id="i-help-add" value="" onChange="{{iHelpAdd}}" style="outline-color: {{TK.tA0526A}}; height: 28px; box-sizing: border-box; border: 1px dashed {{TK.tE2B9C4}}; border-radius: 14px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(12px * {{fsK}}); font-weight: 600; color: {{TK.t6E2F43}}"><sc-for list="{{iHelpAddOpts}}" as="ho" hint-placeholder-count="3"><option value="{{ho.v}}">{{ho.l}}</option></sc-for></select></sc-if>
 </div>
 </div>
 </sc-if>
@@ -11438,7 +11439,7 @@ class Component extends DCLogic {
       iGroups: iGroups, iLogSumOn: iLogSum.on, iLogSumText: iLogSum.text, iLogDots: iLogSum.dots, iNewOpen: !!s.iNew, iNewOpenA: s.iNew ? 'true' : 'false',
       iToggleNew: () => this.setState({ iNew: !this.state.iNew }),
       iNewKinds: ['build', 'break', 'track', 'reach'].map(k => ({ label: KIND[k].label, hint: KIND[k].hint, icon: KIND[k].icon, add: () => newI(k) })),
-      iRepOn: false, iTrModes: [], iTrStep: false, iTrCustom: false, iTrStats: [], iTrBars: [], iTrChecks: [], iTrLabels: [], iTrLegend: [], iTrHasLine: false, iTrHasMin: false, iWeekTxt: '', iIsTrack: false, iTkShowStart: false, iTkStarters: [], iTkChips: [], iTkHasChips: false, iTkEntries: [], iTkRecent: [], iTkHasRecent: false, iTkStats: [], iTkBars: [], iTkLabels: [], iTkHasGoal: false, iTkNoEntries: false, iIsBuild: false, iIsBreak: false, iIsNumber: false, iIsTasks: false, iShowHelpers: false, iShowSteps: false, iShowWins: false, iShowNotes: false, iHelpingEmpty: false, iTabHelping: false, iHasHelpers: false, iHasHelperChips: false, iHelperChips: [], iHasPhoto: false
+      iRepOn: false, iTrModes: [], iTrStep: false, iTrCustom: false, iTrStats: [], iTrBars: [], iTrChecks: [], iTrLabels: [], iTrLegend: [], iTrHasLine: false, iTrHasMin: false, iWeekTxt: '', iIsTrack: false, iTkShowStart: false, iTkStarters: [], iTkChips: [], iTkHasChips: false, iTkEntries: [], iTkRecent: [], iTkHasRecent: false, iTkStats: [], iTkBars: [], iTkLabels: [], iTkHasGoal: false, iTkNoEntries: false, iIsBuild: false, iIsBreak: false, iIsNumber: false, iIsTasks: false, iShowHelpers: false, iShowSteps: false, iShowWins: false, iShowNotes: false, iHelpingEmpty: false, iTabHelping: false, iHasHelpers: false, iHasHelperChips: false, iHelperChips: [], iHelpCanAdd: false, iHelpAddOpts: [], iHelpAdd: () => {}, iHasPhoto: false
     };
     if (selI) {
       const g = selI;
@@ -12171,7 +12172,11 @@ class Component extends DCLogic {
         iVals.iHelperChips = helpers.map(x => ({ title: x.title, icon: KIND[kindOf(x)].icon, remove: () => upd({ helpers: helperIds.filter(id => id !== x.id) }) }));
         iVals.iHelpers = helpers.map(x => ({ title: x.title, headline: headlineOf(x), icon: KIND[kindOf(x)].icon, color: colOf(x).swatch, open: () => this.setState({ selGoal: x.id, iSetup: false }) }));
         const cand = goals.filter(x => x.id !== g.id && kindOf(x) !== 'reach');
-        if (cand.length && iVals.iFields) iVals.iFields.push(sel2('help', helperIds.length ? 'Link another habit' : 'Link a habit that helps', '', [['', 'Choose…']].concat(cand.filter(x => helperIds.indexOf(x.id) < 0).map(x => [x.id, x.title])), (v) => { if (v) upd({ helpers: helperIds.concat([v]) }); }));
+        { const avail = cand.filter(x => helperIds.indexOf(x.id) < 0);
+          iVals.iHasHelperChips = helpers.length > 0 || avail.length > 0; iVals.iHelpCanAdd = avail.length > 0;
+          iVals.iHelpAddOpts = [{ v: '', l: helpers.length ? '+ Add another habit…' : '+ Add a habit that helps…' }].concat(avail.map(x => ({ v: x.id, l: x.title })));
+          iVals.iHelpAdd = (e) => { const v = e.target.value; if (v) upd({ helpers: helperIds.concat([v]) }); try { e.target.value = ''; } catch (er) {} }; }
+        if (false && cand.length && iVals.iFields) iVals.iFields.push(sel2('help', helperIds.length ? 'Link another habit' : 'Link a habit that helps', '', [['', 'Choose…']].concat(cand.filter(x => helperIds.indexOf(x.id) < 0).map(x => [x.id, x.title])), (v) => { if (v) upd({ helpers: helperIds.concat([v]) }); }));
       }
     }
 
