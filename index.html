@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 9:01 PM';</script>
+<script>window.__plannerBuild = 'Dec 28, 9:10 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2660,7 +2660,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 <sc-if value="{{iBzCustom}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
 <label for="ibz-from" style="font-size: calc(12px * {{fsK}}); color: #4A443B">From</label><input id="ibz-from" type="date" required min="{{iBzMin}}" max="{{iBzMax}}" value="{{iBzFrom}}" onChange="{{iBzOnFrom}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722; background: #FFFFFF">
-<label for="ibz-to" style="font-size: calc(12px * {{fsK}}); color: #4A443B">To</label><input id="ibz-to" type="date" required min="{{iBzMin}}" max="{{iBzMax}}" value="{{iBzTo}}" onChange="{{iBzOnTo}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722; background: #FFFFFF">
+<label for="ibz-to" style="font-size: calc(12px * {{fsK}}); color: #4A443B">To</label><input id="ibz-to" type="date" required min="{{iBzMin}}" max="{{iBzMax}}" value="{{iBzTo}}" onChange="{{iBzOnTo}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722; background: #FFFFFF"><button onClick="{{iBzFromStart}}" style="height: 28px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 14px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0 10px; font-size: calc(12px * {{fsK}}); font-weight: 700; white-space: nowrap">From the start</button>
 </div></sc-if>
 <div style="display: flex; align-items: center; gap: 6px"><sc-if value="{{iBzStep}}" hint-placeholder-val="{{ true }}"><button onClick="{{iBzPrev}}" disabled="{{iBzPrevDis}}" aria-label="Earlier" style="width: 28px; height: 28px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 14px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button></sc-if><span style="flex: 1; min-width: 0; font-size: calc(12px * {{fsK}}); color: {{g6B}}">{{iBzRange}}</span><sc-if value="{{iBzStep}}" hint-placeholder-val="{{ true }}"><button onClick="{{iBzNext}}" disabled="{{iBzNextDis}}" aria-label="Later" style="width: 28px; height: 28px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 14px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></sc-if></div>
 <div role="list" aria-label="Rings" style="display: grid; grid-template-columns: {{iBzRingCols}}; justify-content: center; gap: 4px 6px">
@@ -7942,6 +7942,7 @@ class Component extends DCLogic {
     if (this.goalHasTotal(g, d)) return Math.max(0, g.totals[d] - this.goalSess(g, d));
     return g && g.logs && typeof g.logs[d] === 'number' ? g.logs[d] : 0;
   }
+  growDef() { const v = (this.state.settings && this.state.settings.growRange) || 'week'; return ['week', 'month', '30d', '12m'].indexOf(v) >= 0 ? v : '12m'; }
   nowMin() { const t = new Date(); return t.getHours() * 60 + t.getMinutes(); }
   // Timed entries for Build and Break: hlog [{id, d, v, t}] records each add. logs[d] stays the day total;
   // when today's total goes up from anywhere (quick buttons, the Day page), the difference is stamped with the time now.
@@ -11450,8 +11451,8 @@ class Component extends DCLogic {
         const iso = (d) => { const x = this.dateFor(d); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
         const fromIso = (v) => this.offFromISO(v);
         // Same time frames as Progress (Week, Month, Year, All, Custom), sharing the same choice per intention.
-        const LR = Object.assign({ mode: (s.settings && s.settings.growRange) || 'week', shift: 0, from: null, to: null }, (s.iRng || {})[g.id] || {});
-        if (['week', 'month', 'year', 'start', 'custom'].indexOf(LR.mode) < 0) { LR.mode = (s.settings && s.settings.growRange) || 'week'; LR.shift = 0; }
+        const LR = Object.assign({ mode: this.growDef(), shift: 0, from: null, to: null }, (s.iRng || {})[g.id] || {});
+        if (['week', 'month', '30d', '12m', 'custom'].indexOf(LR.mode) < 0) { LR.mode = this.growDef(); LR.shift = 0; }
         const setLR = (p2) => this.setState({ iRng: Object.assign({}, this.state.iRng || {}, { [g.id]: Object.assign({}, LR, p2) }) });
         const lt0 = this.dateFor(0); lt0.setHours(0, 0, 0, 0);
         const lOff = (dt) => Math.round((dt - lt0) / 86400000);
@@ -11459,9 +11460,10 @@ class Component extends DCLogic {
         let lo, hi, lPer = '';
         if (LR.mode === 'week') { lo = this.weekStartOff(0) - LR.shift * 7; hi = lo + 6; lPer = LR.shift === 0 ? 'This week' : LR.shift === 1 ? 'Last week' : LR.shift + ' weeks ago'; }
         else if (LR.mode === 'month') { const a = new Date(lt0.getFullYear(), lt0.getMonth() - LR.shift, 1); lo = lOff(a); hi = lOff(new Date(a.getFullYear(), a.getMonth() + 1, 0)); lPer = LR.shift === 0 ? 'This month' : LR.shift === 1 ? 'Last month' : this.MONTHS[a.getMonth()] + ' ' + a.getFullYear(); }
-        else if (LR.mode === 'year') { const y = lt0.getFullYear() - LR.shift; lo = lOff(new Date(y, 0, 1)); hi = lOff(new Date(y, 11, 31)); lPer = LR.shift === 0 ? 'This year' : String(y); }
+        else if (LR.mode === '30d') { lo = -29; hi = 0; lPer = 'Last 30 days'; }
+        else if (LR.mode === '12m') { lo = lOff(new Date(lt0.getFullYear(), lt0.getMonth() - 11, 1)); hi = 0; lPer = 'Last 12 months'; }
         else if (LR.mode === 'custom') { lo = typeof LR.from === 'number' ? LR.from : -27; hi = typeof LR.to === 'number' ? Math.min(0, LR.to) : 0; if (lo > hi) { const x = lo; lo = hi; hi = x; } lPer = 'Custom'; }
-        else { lo = -1e9; hi = 0; lPer = 'All'; }
+        else { lo = -29; hi = 0; lPer = 'Last 30 days'; }
         const unit = String(g.unit || (k === 'break' ? (g.unit || 'times') : '')).trim();
         const fmt = (v) => k === 'track' ? this.trkFmt(g, v) : (Math.round(v * 100) / 100).toLocaleString('en-US') + (unit ? ' ' + unit : '');
         const updG = (fn) => this.setState({ goals: this.state.goals.map(x => x.id === g.id ? Object.assign({}, x, fn(x)) : x) });
@@ -11538,7 +11540,7 @@ class Component extends DCLogic {
         // Compact list: one line per day; days with several entries fold to their total; long ranges group by month.
         const LF = Object.assign({}, (s.iLgFold || {})[g.id] || {});
         const setLF = (p2) => this.setState({ iLgFold: Object.assign({}, this.state.iLgFold || {}, { [g.id]: Object.assign({}, LF, p2) }) });
-        const useMonths = (LR.mode === 'year' || LR.mode === 'start' || LR.mode === 'custom') && (dl0.length ? dl0[0].d - dl0[dl0.length - 1].d > 45 : false);
+        const useMonths = (LR.mode === '12m' || LR.mode === 'custom') && (dl0.length ? dl0[0].d - dl0[dl0.length - 1].d > 45 : false);
         const t0m = this.dateFor(0), curMk = t0m.getFullYear() + '-' + t0m.getMonth();
         const shortLbl = (d) => { const dt = this.dateFor(d); return (d === 0 ? 'Today · ' : d === -1 ? 'Yesterday · ' : '') + this.DSHORT[dt.getDay()] + ', ' + this.MONTHS[dt.getMonth()].slice(0, 3) + ' ' + dt.getDate(); };
         const foldKeys = [];
@@ -11564,14 +11566,14 @@ class Component extends DCLogic {
         const setA = (p2) => this.setState({ iLgAdd: Object.assign({}, A, (this.state.iLgAdd && this.state.iLgAdd.gid === g.id) ? this.state.iLgAdd : {}, p2) });
         return {
           iLgOn: true,
-          iLgRanges: [['week', 'Week'], ['month', 'Month'], ['year', 'Year'], ['start', 'All'], ['custom', 'Custom']].map(o => { const sel = LR.mode === o[0]; return { label: o[1], checked: sel ? 'true' : 'false', bg: sel ? '#FFFFFF' : 'transparent', fg: sel ? this.TK.t6E2F43 : '#6B6358', shadow: sel ? '0 1px 2px rgba(0,0,0,0.12)' : 'none', set: () => setLR(o[0] === 'custom' ? { mode: 'custom', from: Math.max(lo, -3650), to: Math.min(0, hi), shift: 0 } : { mode: o[0], shift: 0 }) }; }),
-          iLgStep: LR.mode === 'week' || LR.mode === 'month' || LR.mode === 'year', iLgPrev: () => setLR({ shift: LR.shift + 1 }), iLgNext: () => setLR({ shift: Math.max(0, LR.shift - 1) }), iLgNextDis: LR.shift === 0,
-          iLgPer: lPer + (LR.mode === 'start' ? '' : ' · ' + lmd(lo) + ' – ' + (hi >= 0 ? 'today' : lmd(hi))),
+          iLgRanges: [['week', 'Week'], ['month', 'Month'], ['30d', '30 days'], ['12m', '12 months'], ['custom', 'Custom']].map(o => { const sel = LR.mode === o[0]; return { label: o[1], checked: sel ? 'true' : 'false', bg: sel ? '#FFFFFF' : 'transparent', fg: sel ? this.TK.t6E2F43 : '#6B6358', shadow: sel ? '0 1px 2px rgba(0,0,0,0.12)' : 'none', set: () => setLR(o[0] === 'custom' ? { mode: 'custom', from: Math.max(lo, -3650), to: Math.min(0, hi), shift: 0 } : { mode: o[0], shift: 0 }) }; }),
+          iLgStep: LR.mode === 'week' || LR.mode === 'month', iLgPrev: () => setLR({ shift: LR.shift + 1 }), iLgNext: () => setLR({ shift: Math.max(0, LR.shift - 1) }), iLgNextDis: LR.shift === 0,
+          iLgPer: lPer + ' · ' + lmd(lo) + ' – ' + (hi >= 0 ? 'today' : lmd(hi)),
           iLgCustom: LR.mode === 'custom', iLgCFrom: iso(Math.max(lo, -3650)), iLgCTo: iso(Math.min(0, hi)), iLgCMax: iso(0),
           iLgOnCFrom: (e) => { if (e.target.value) setLR({ from: fromIso(e.target.value) }); }, iLgOnCTo: (e) => { if (e.target.value) setLR({ to: fromIso(e.target.value) }); },
           iLgDays: dl, iLgNone: !dl.length, iLgFoldShow: foldKeys.length > 0, iLgHasDays: dl.length > 0, iLgFoldLbl: anyOpen ? 'Collapse all' : 'Expand all',
           iLgFoldD: anyOpen ? 'M7 20l5-5 5 5M7 4l5 5 5-5' : 'M7 15l5 5 5-5M7 9l5-5 5 5',
-          iLgFoldAll: () => { const p2 = {}; foldKeys.forEach(key => { p2[key] = !anyOpen; }); this.setState({ iLgFold: Object.assign({}, this.state.iLgFold || {}, { [g.id]: Object.assign({}, LF, p2) }) }); }, iLgNoneTxt: 'Nothing logged ' + (LR.mode === 'start' ? 'yet.' : 'in this stretch.'),
+          iLgFoldAll: () => { const p2 = {}; foldKeys.forEach(key => { p2[key] = !anyOpen; }); this.setState({ iLgFold: Object.assign({}, this.state.iLgFold || {}, { [g.id]: Object.assign({}, LF, p2) }) }); }, iLgNoneTxt: 'Nothing logged in this stretch.',
           iLgAddDate: iso(Math.min(0, A.d)), iLgOnDate: (e) => { if (e.target.value) setA({ d: Math.min(0, fromIso(e.target.value)) }); }, iLgToday: iso(0),
           iLgKey: (e) => { if (e.key !== 'Enter') return; e.preventDefault(); setTimeout(() => { try { const b = document.getElementById('lg-add-btn'); if (b) b.click(); } catch (er) {} }, 30); },
           iLgTime: A.tm || '', iLgOnTime: (e) => setA({ tm: e.target.value }),
@@ -11604,8 +11606,8 @@ class Component extends DCLogic {
         const st0 = typeof g.startDay === 'number' ? Math.min(0, g.startDay) : 0;
         const keys = [].concat(Object.keys(g.logs || {}), Object.keys(g.totals || {})).map(Number).filter(n => !isNaN(n) && n <= 0);
         const first = Math.min(st0, keys.length ? Math.min.apply(null, keys) : 0);
-        const R = Object.assign({ mode: (s.settings && s.settings.growRange) || 'week', shift: 0, from: null, to: null }, (s.iRng || {})[g.id] || {});
-        if (['week', 'month', 'year', 'start', 'custom'].indexOf(R.mode) < 0) { R.mode = (s.settings && s.settings.growRange) || 'week'; R.shift = 0; }
+        const R = Object.assign({ mode: this.growDef(), shift: 0, from: null, to: null }, (s.iRng || {})[g.id] || {});
+        if (['week', 'month', '30d', '12m', 'custom'].indexOf(R.mode) < 0) { R.mode = this.growDef(); R.shift = 0; }
         const setR = (p2) => this.setState({ iRng: Object.assign({}, this.state.iRng || {}, { [g.id]: Object.assign({}, R, p2) }) });
         const t0 = this.dateFor(0); t0.setHours(0, 0, 0, 0);
         const offOf = (dt) => Math.round((dt - t0) / 86400000);
@@ -11613,10 +11615,11 @@ class Component extends DCLogic {
         let pFrom, pTo, perTxt = '';
         if (R.mode === 'week') { pFrom = this.weekStartOff(0) - R.shift * 7; pTo = pFrom + 6; perTxt = R.shift === 0 ? 'This week' : R.shift === 1 ? 'Last week' : R.shift + ' weeks ago'; }
         else if (R.mode === 'month') { const a = new Date(t0.getFullYear(), t0.getMonth() - R.shift, 1); pFrom = offOf(a); pTo = offOf(new Date(a.getFullYear(), a.getMonth() + 1, 0)); perTxt = R.shift === 0 ? 'This month' : R.shift === 1 ? 'Last month' : this.MONTHS[a.getMonth()] + ' ' + a.getFullYear(); }
-        else if (R.mode === 'year') { const y = t0.getFullYear() - R.shift; pFrom = offOf(new Date(y, 0, 1)); pTo = offOf(new Date(y, 11, 31)); perTxt = R.shift === 0 ? 'This year' : String(y); }
+        else if (R.mode === '30d') { pFrom = -29; pTo = 0; perTxt = 'Last 30 days'; }
+        else if (R.mode === '12m') { pFrom = offOf(new Date(t0.getFullYear(), t0.getMonth() - 11, 1)); pTo = 0; perTxt = 'Last 12 months'; }
         else if (R.mode === 'custom') { pFrom = typeof R.from === 'number' ? R.from : first; pTo = typeof R.to === 'number' ? Math.min(0, R.to) : 0; if (pFrom > pTo) { const x = pFrom; pFrom = pTo; pTo = x; } perTxt = 'Custom'; }
-        else { pFrom = first; pTo = 0; perTxt = 'All'; }
-        const canStep = R.mode === 'week' || R.mode === 'month' || R.mode === 'year';
+        else { pFrom = -29; pTo = 0; perTxt = 'Last 30 days'; }
+        const canStep = R.mode === 'week' || R.mode === 'month';
         const val = (d) => d > 0 ? 0 : buildVal(g, d);
         const colOfV = (v) => v >= tgt ? this.TK.tA0526A : v >= mn ? this.TK.tE2B9C4 : '#D9CFBC';
         const nTot = pTo - pFrom + 1;
@@ -11643,8 +11646,8 @@ class Component extends DCLogic {
         }
         // buckets for the bar chart
         let unit = 'day';
-        if (R.mode === 'year') unit = 'month';
-        else if (R.mode === 'start' || R.mode === 'custom') unit = nTot <= 92 ? 'day' : nTot <= 548 ? 'week' : 'month';
+        if (R.mode === '12m') unit = 'month';
+        else if (R.mode === 'custom') unit = nTot <= 92 ? 'day' : nTot <= 548 ? 'week' : 'month';
         const bk = [];
         if (unit === 'day') { for (let d = pFrom; d <= pTo; d++) bk.push({ d0: d, d1: d }); }
         else if (unit === 'week') { let w = this.weekStartOff(pFrom); while (w <= pTo) { bk.push({ d0: Math.max(w, pFrom), d1: Math.min(w + 6, pTo) }); w += 7; } }
@@ -11666,7 +11669,7 @@ class Component extends DCLogic {
             else if (bk.length <= 14) t = this.DSHORT[dt.getDay()].charAt(0) + ' ' + dt.getDate();
             else if (dt.getDay() === (s.settings.weekStart || 0) || i === 0) { t = (i === 0 || dt.getDate() <= 7) ? md(b.d0) : String(dt.getDate()); if (i > 0) seps.push({ x: (slot * i).toFixed(1) }); } }
           else if (unit === 'week') { const dt = this.dateFor(b.d0); if (i === 0 || dt.getDate() <= 7) { t = this.MONTHS[dt.getMonth()].slice(0, 3); if (i > 0) seps.push({ x: (slot * i).toFixed(1) }); } }
-          else { t = bk.length <= 12 && R.mode === 'year' ? this.MONTHS[b.m].charAt(0) : (b.m === 0 || i === 0 ? this.MONTHS[b.m].slice(0, 3) + " '" + String(b.y).slice(2) : (bk.length <= 18 ? this.MONTHS[b.m].charAt(0) : '')); }
+          else { t = bk.length <= 12 && R.mode === '12m' ? this.MONTHS[b.m].charAt(0) : (b.m === 0 || i === 0 ? this.MONTHS[b.m].slice(0, 3) + " '" + String(b.y).slice(2) : (bk.length <= 18 ? this.MONTHS[b.m].charAt(0) : '')); }
           if (t) { const left = unit === 'day' && bk.length > 14, pl = (left ? slot * i + 1 : cx) / 300 * 100; const prev = labels[labels.length - 1]; if (!prev || pl - +prev.pl >= 7) labels.push({ t: t, pl: pl.toFixed(2), tx: left ? 'none' : 'translateX(-50%)' }); }
         });
         const startIn = st0 > pFrom && st0 <= pTo;
@@ -11684,9 +11687,10 @@ class Component extends DCLogic {
             ovLast = String(Math.round(ovPts[ovPts.length - 1].v * 10) / 10); } }
         const ovUnit = hg ? (hg.unit || '') : '';
         return {
-          iBzModes: [['week', 'Week'], ['month', 'Month'], ['year', 'Year'], ['start', 'All'], ['custom', 'Custom']].map(o => { const on = R.mode === o[0]; return { label: o[1], on: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? this.TK.t6E2F43 : '#6B6358', shadow: on ? '0 1px 3px rgba(0,0,0,0.12)' : 'none', set: () => setR(o[0] === 'custom' ? { mode: 'custom', from: pFrom, to: Math.min(0, pTo), shift: 0 } : { mode: o[0], shift: 0 }) }; }),
+          iBzModes: [['week', 'Week'], ['month', 'Month'], ['30d', '30 days'], ['12m', '12 months'], ['custom', 'Custom']].map(o => { const on = R.mode === o[0]; return { label: o[1], on: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? this.TK.t6E2F43 : '#6B6358', shadow: on ? '0 1px 3px rgba(0,0,0,0.12)' : 'none', set: () => setR(o[0] === 'custom' ? { mode: 'custom', from: pFrom, to: Math.min(0, pTo), shift: 0 } : { mode: o[0], shift: 0 }) }; }),
           iBzStep: canStep, iBzPrev: () => setR({ shift: R.shift + 1 }), iBzNext: () => setR({ shift: Math.max(0, R.shift - 1) }), iBzPrevDis: pFrom <= first, iBzNextDis: R.shift === 0,
-          iBzRange: perTxt + ' · ' + md(pFrom) + ' – ' + (pTo === 0 ? 'today' : md(pTo)),
+          iBzRange: perTxt + ' · ' + (R.mode === '12m' ? this.MONTHS[this.dateFor(pFrom).getMonth()].slice(0, 3) + ' ' + this.dateFor(pFrom).getFullYear() + ' – ' + this.MONTHS[t0.getMonth()].slice(0, 3) + ' ' + t0.getFullYear() : md(pFrom) + ' – ' + (pTo === 0 ? 'today' : md(pTo))),
+          iBzFromStart: () => setR({ mode: 'custom', from: first, to: 0, shift: 0 }),
           iBzCustom: R.mode === 'custom', iBzFrom: toISO(pFrom), iBzTo: toISO(Math.min(0, pTo)), iBzMin: toISO(Math.min(first, -3650)), iBzMax: toISO(0),
           iBzOnFrom: (e) => { if (e.target.value) setR({ from: fromISO(e.target.value) }); }, iBzOnTo: (e) => { if (e.target.value) setR({ to: fromISO(e.target.value) }); },
           iBzRings: rings, iBzRingCols: 'repeat(' + rings.length + ', minmax(0, ' + (rings.length > 4 ? 76 : 104) + 'px))', iBzOvCol: this.TK.t6E2F43,
@@ -11705,15 +11709,16 @@ class Component extends DCLogic {
       };
       const trend = (isB) => {
         const st0 = typeof g.startDay === 'number' ? Math.min(0, g.startDay) : 0;
-        const R = Object.assign({ mode: (s.settings && s.settings.growRange) || 'week', shift: 0, from: null, to: null }, (s.iRng || {})[g.id] || {});
-        if (['week', 'month', 'year', 'start', 'custom'].indexOf(R.mode) < 0) { R.mode = (s.settings && s.settings.growRange) || 'week'; R.shift = 0; }
+        const R = Object.assign({ mode: this.growDef(), shift: 0, from: null, to: null }, (s.iRng || {})[g.id] || {});
+        if (['week', 'month', '30d', '12m', 'custom'].indexOf(R.mode) < 0) { R.mode = this.growDef(); R.shift = 0; }
         const setR = (p) => this.setState({ iRng: Object.assign({}, this.state.iRng || {}, { [g.id]: Object.assign({}, R, p) }) });
         let from, to;
         const t0 = this.dateFor(0); t0.setHours(0, 0, 0, 0);
         const offOfDate = (dt) => Math.round((dt - t0) / 86400000);
         if (R.mode === 'week') { from = this.weekStartOff(0) - R.shift * 7; to = Math.min(0, from + 6); }
         else if (R.mode === 'month') { const a = new Date(t0.getFullYear(), t0.getMonth() - R.shift, 1), b = new Date(t0.getFullYear(), t0.getMonth() - R.shift + 1, 0); from = offOfDate(a); to = Math.min(0, offOfDate(b)); }
-        else if (R.mode === 'year') { const a = new Date(t0.getFullYear() - R.shift, 0, 1), b = new Date(t0.getFullYear() - R.shift, 11, 31); from = offOfDate(a); to = Math.min(0, offOfDate(b)); }
+        else if (R.mode === '30d') { from = -29; to = 0; }
+        else if (R.mode === '12m') { from = offOfDate(new Date(t0.getFullYear(), t0.getMonth() - 11, 1)); to = 0; }
         else if (R.mode === 'custom') { from = typeof R.from === 'number' ? R.from : st0; to = typeof R.to === 'number' ? R.to : 0; if (to > 0) to = 0; if (from > to) { const x = from; from = to; to = x; } }
         else { from = st0; to = 0; }
         if (from < st0) from = st0; if (to < st0) to = st0;
@@ -11759,12 +11764,12 @@ class Component extends DCLogic {
           if (mode !== 'free') { const wk = {}; days.forEach(x => { const w = this.weekStartOff(x.d); wk[w] = (wk[w] || 0) + x.v; }); const ks = Object.keys(wk); stats.push({ big: ks.filter(k3 => wk[k3] <= lim).length + ' of ' + ks.length, small: 'weeks at or under your limit (' + lim + ')' }); }
           stats.push({ big: best + (best === 1 ? ' day' : ' days'), small: 'longest free stretch' });
         }
-        const modeBtns = [['week', 'Week'], ['month', 'Month'], ['year', 'Year'], ['start', 'All'], ['custom', 'Custom']].map(o => { const on = R.mode === o[0]; return { label: o[1], on: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? this.TK.t6E2F43 : '#6B6358', shadow: on ? '0 1px 3px rgba(0,0,0,0.12)' : 'none', set: () => setR(o[0] === 'custom' ? { mode: 'custom', from: from, to: to, shift: 0 } : { mode: o[0], shift: 0 }) }; });
-        const canStep = R.mode === 'week' || R.mode === 'month' || R.mode === 'year';
+        const modeBtns = [['week', 'Week'], ['month', 'Month'], ['30d', '30 days'], ['12m', '12 months'], ['custom', 'Custom']].map(o => { const on = R.mode === o[0]; return { label: o[1], on: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? this.TK.t6E2F43 : '#6B6358', shadow: on ? '0 1px 3px rgba(0,0,0,0.12)' : 'none', set: () => setR(o[0] === 'custom' ? { mode: 'custom', from: from, to: to, shift: 0 } : { mode: o[0], shift: 0 }) }; });
+        const canStep = R.mode === 'week' || R.mode === 'month';
         const perNm = { week: 'week', month: 'month', year: 'year' }[R.mode];
-        const perTxt = !perNm ? (R.mode === 'start' ? 'Since start' : '') : R.shift === 0 ? 'This ' + perNm : R.shift === 1 ? 'Last ' + perNm
+        const perTxt = !perNm ? (R.mode === '30d' ? 'Last 30 days' : R.mode === '12m' ? 'Last 12 months' : '') : R.shift === 0 ? 'This ' + perNm : R.shift === 1 ? 'Last ' + perNm
           : R.mode === 'month' ? this.MONTHS[new Date(t0.getFullYear(), t0.getMonth() - R.shift, 1).getMonth()] + ' ' + new Date(t0.getFullYear(), t0.getMonth() - R.shift, 1).getFullYear()
-          : R.mode === 'year' ? String(t0.getFullYear() - R.shift) : R.shift + ' weeks ago';
+          : R.shift + ' weeks ago';
         const legend = isB ? [{ bg: this.TK.tA0526A, bt: 'none', h: '8px', label: 'Reached goal' }, { bg: this.TK.tE2B9C4, bt: 'none', h: '8px', label: 'Showed up' }, { bg: 'transparent', bt: '1.5px dashed ' + this.TK.tA0526A, h: '0', label: 'Goal' + (weekly ? ' (bars = avg a day)' : '') }]
           : [{ bg: this.TK.tC9849A, bt: 'none', h: '8px', label: (g.unit || 'Amount') + (weekly ? ' that week' : ' that day') }].concat(weekly && mode !== 'free' ? [{ bg: this.TK.t6E2F43, bt: 'none', h: '8px', label: 'Over your limit' }] : []).concat([, { bg: 'transparent', bt: 'none', h: '0', label: '✓ = free ' + (weekly ? 'week' : 'day'), isCheck: true }]).concat(weekly && mode !== 'free' ? [{ bg: 'transparent', bt: '1.5px dashed ' + this.TK.t6E2F43, h: '0', label: 'Weekly limit' }] : []);
         return {
@@ -12532,7 +12537,7 @@ class Component extends DCLogic {
         seg('Offer "Break it up" over', 'breakAt', [[30, '30m'], [60, '1h'], [90, '1h 30m'], [120, '2h']], 'Tasks longer than this get the button.')
         ], '', 'new'),
         G('Grow', [
-        seg('Progress shows', 'growRange', [['week', 'This week'], ['month', 'This month'], ['year', 'This year'], ['start', 'Since start']], 'Where each intention\'s Progress tab starts. You can switch it there anytime.'),
+        seg('Progress shows', 'growRange', [['week', 'This week'], ['month', 'This month'], ['30d', 'Last 30 days'], ['12m', 'Last 12 months']], 'Where each intention\'s Progress tab starts. You can switch it there anytime.'),
         tog('Show with what it helps', 'growOverlay', 'Starts the chart with the line for the intention a habit helps (like your weigh-ins) already on. You can switch it off on each chart.')
         ], '', 'grow'),
         G('When things don\'t get done', [
