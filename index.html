@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 8:53 PM';</script>
+<script>window.__plannerBuild = 'Dec 28, 9:01 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -3032,6 +3032,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <sc-if value="{{lr3.edHasW}}" hint-placeholder-val="{{ false }}"><div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 3px"><label for="{{lr3.edWId}}" style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}">What</label><input id="{{lr3.edWId}}" value="{{lr3.edW}}" onChange="{{lr3.onEdW}}" onKeyDown="{{lr3.edKey}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722"></div></sc-if>
 <sc-if value="{{lr3.edHasL}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 3px"><label for="{{lr3.edLId}}" style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}">Label</label><select id="{{lr3.edLId}}" value="{{lr3.edL}}" onChange="{{lr3.onEdL}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722"><sc-for list="{{lr3.edLOpts}}" as="lo" hint-placeholder-count="3"><option value="{{lo.v}}">{{lo.l}}</option></sc-for></select></div></sc-if>
 <div style="display: flex; flex-direction: column; gap: 3px"><label for="{{lr3.edTId}}" style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}">Time</label><input id="{{lr3.edTId}}" type="time" value="{{lr3.edT}}" onChange="{{lr3.onEdT}}" onKeyDown="{{lr3.edKey}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722"></div>
+<sc-if value="{{lr3.edHasT}}" hint-placeholder-val="{{ false }}"><button onClick="{{lr3.edClearT}}" style="height: 32px; flex: none; border: 1px solid #E2D8C4; border-radius: 16px; background: #FFFFFF; color: #6B6358; padding: 0 12px; font-size: calc(12.5px * {{fsH}}); font-weight: 600">Clear time</button></sc-if>
 <button onClick="{{lr3.edDone}}" style="height: 32px; flex: none; border: 0; border-radius: 16px; background: {{TK.t6E2F43}}; color: #FFFFFF; padding: 0 12px; display: flex; align-items: center; gap: 4px; font-size: calc(12.5px * {{fsH}}); font-weight: 700"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Done</button>
 </div>
 </sc-if>
@@ -5330,7 +5331,7 @@ class Component extends DCLogic {
     this.DL = 1440;
     this.DEFAULTS = {
       fadeScheduled: true, dayStart: 360, dayEnd: 1260, weekStart: 0, defaultZoom: 'whole',
-      growRange: 'week', defaultMins: 30, defaultPri: 'B', schoolWorkPri: 'B', landing: 'ask', breakAt: 60,
+      growRange: 'week', growOverlay: false, defaultMins: 30, defaultPri: 'B', schoolWorkPri: 'B', landing: 'ask', breakAt: 60,
       missCheck: true, goalNudge: false, overbook: true, buffer: 100, cheer: 'normal', cleanupDay: 0, showDoneFor: 'week', rollover: 'tomorrow',
       remindBefore: 10, morningNudge: true, eveningNudge: true, weeklyNudge: true,
       dense: false, clock12: true, textSize: 'normal'
@@ -11528,7 +11529,8 @@ class Component extends DCLogic {
               onEdW: (e) => { if (ed) ed.set({ w: String(e.target.value || '').trim() }); },
               onEdL: (e) => { if (ed) ed.set({ l: e.target.value || '' }); },
               onEdT: (e) => { if (!ed) return; const m = /^(\d{1,2}):(\d{2})/.exec(e.target.value || ''); ed.set({ t: m ? (+m[1]) * 60 + (+m[2]) : undefined }); },
-              edKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); try { e.target.blur(); } catch (er) {} close(); } }, edDone: close });
+              edKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); try { e.target.blur(); } catch (er) {} close(); } }, edDone: close,
+              edHasT: !!hm, edClearT: () => { if (ed) ed.set({ t: undefined }); } });
           });
           const tot = rows.reduce((q, r) => q + (+r.val || 0), 0);
           return { d: d, label: dayLbl(d), total: k === 'reach' ? '' : fmt(tot), rows: rows, tot: tot };
@@ -11671,7 +11673,7 @@ class Component extends DCLogic {
         const startX = startIn ? (slot * bk.findIndex(b => st0 >= b.d0 && st0 <= b.d1)).toFixed(1) : '0';
         // overlay: what this habit helps
         const helped = (s.goals || []).filter(x => x.id !== g.id && (x.helpers || []).indexOf(g.id) >= 0);
-        const ovSel = (s.iOv || {})[g.id], ovOn = !!ovSel && helped.some(x => x.id === ovSel);
+        const ovRaw = (s.iOv || {})[g.id], ovSel = ovRaw === undefined ? (s.settings.growOverlay && helped[0] ? helped[0].id : '') : ovRaw, ovOn = !!ovSel && helped.some(x => x.id === ovSel);
         const hg = ovOn ? helped.find(x => x.id === ovSel) : null;
         let ovPts = [], ovLast = '';
         if (hg) { const hk = kindOf(hg);
@@ -12530,7 +12532,8 @@ class Component extends DCLogic {
         seg('Offer "Break it up" over', 'breakAt', [[30, '30m'], [60, '1h'], [90, '1h 30m'], [120, '2h']], 'Tasks longer than this get the button.')
         ], '', 'new'),
         G('Grow', [
-        seg('Progress shows', 'growRange', [['week', 'This week'], ['month', 'This month'], ['year', 'This year'], ['start', 'Since start']], 'Where each intention\'s Progress tab starts. You can switch it there anytime.')
+        seg('Progress shows', 'growRange', [['week', 'This week'], ['month', 'This month'], ['year', 'This year'], ['start', 'Since start']], 'Where each intention\'s Progress tab starts. You can switch it there anytime.'),
+        tog('Show with what it helps', 'growOverlay', 'Starts the chart with the line for the intention a habit helps (like your weigh-ins) already on. You can switch it off on each chart.')
         ], '', 'grow'),
         G('When things don\'t get done', [
         seg('Unfinished day tasks', 'rollover', [['tomorrow', 'Roll to tomorrow'], ['week', 'Back to this week']], 'What happens to tasks you did not get to.'),
