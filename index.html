@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 10:08 PM';</script>
+<script>window.__plannerBuild = 'Dec 28, 10:12 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2258,6 +2258,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <div style="font-size: calc(11.5px * {{fsK}}); color: {{g7A}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{wc.eventsText}}</div>
 </sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center">
+<sc-if value="{{wc.tgOn}}" hint-placeholder-val="{{ true }}"><button onClick="{{wc.tgTap}}" aria-expanded="{{wc.tgExp}}" style="min-height: 26px; border: 0; background: transparent; padding: 0 6px 0 0; display: inline-flex; align-items: center; gap: 4px; color: {{TK.t6E2F43}}; font-size: calc(12px * {{fsK}}); font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; transform: {{wc.tgChev}}"><path d="M6 9l6 6 6-6"></path></svg>{{wc.tgLbl}}</button></sc-if>
 <sc-for list="{{wc.chips}}" as="ch" hint-placeholder-count="1">
 <button draggable="true" onDragStart="{{ch.dragStart}}" onDragEnd="{{dragEnd}}" onClick="{{ch.pick}}" aria-label="{{ch.full}}" title="{{ch.full}}" style="max-width: 100%; min-height: 26px; border: {{ch.border}}; border-left: 3px solid {{ch.stripe}}; border-radius: 6px; background: {{ch.bg}}; color: {{ch.fg}}; font-size: calc(12px * {{fsK}}); font-weight: {{ch.fw}}; text-align: left; padding: 3px 8px 3px 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: {{ch.ring}}; text-decoration: {{ch.strike}}; opacity: {{ch.op}}">{{ch.label}}</button>
 </sc-for>
@@ -10787,20 +10788,11 @@ class Component extends DCLogic {
         fixedPct: Math.round(stt.fixed / WL * 100),
         planPct: Math.round(stt.taskOnly / WL * 100),
         ...(() => {
-          // Busy past days: one line of finished tasks, then "+N more" (tap to show them all).
-          // Today: every task still to do shows; finished ones get one line, then "+N done".
-          // Every day: one line of tasks (still-to-do first), then "+N more" to see the rest.
-          const nOpen = 0;
-          if (chips.length < 2) return { chips: chips, moreOn: false, lessOn: false };
-          const open = !!(s.wkMore && s.wkMore[off]);
-          const vw = s.vw || 1194, k = this.tK();
-          const rowW = vw < 900 ? vw - 190 : Math.max(260, (vw - 90) / 2 - 120);
-          const chipW = (c) => Math.min(rowW, String(c.label || '').length * 6.6 * k + 26 * k) + 4;
-          let used = 70 * k, n = nOpen;
-          for (; n < chips.length; n++) { const w = chipW(chips[n]); if (n > nOpen && used + w > rowW) break; used += w; }
-          if (chips.length - n < 2) return { chips: chips, moreOn: false, lessOn: false };
-          const tog = () => this.setState(st => ({ wkMore: Object.assign({}, st.wkMore || {}, { [off]: !open }) }));
-          return open ? { chips: chips, moreOn: false, lessOn: true, moreTap: tog } : { chips: chips.slice(0, n), moreOn: true, lessOn: false, moreLabel: '+' + (chips.length - n) + ' more', moreAria: 'Show ' + (chips.length - n) + ' more tasks', moreTap: tog };
+          // Task pills stay hidden until the day is opened with its small arrow.
+          if (!chips.length) return { chips: [], moreOn: false, lessOn: false, tgOn: false };
+          const open = !!(s.wkOpen && s.wkOpen[off]);
+          const nT = chips.length, tog = () => this.setState(st => ({ wkOpen: Object.assign({}, st.wkOpen || {}, { [off]: !open }) }));
+          return { chips: open ? chips : [], moreOn: false, lessOn: false, tgOn: true, tgLbl: open ? 'Hide tasks' : nT + (nT === 1 ? ' task' : ' tasks'), tgExp: open ? 'true' : 'false', tgChev: open ? 'none' : 'rotate(-90deg)', tgTap: tog };
         })(),
         rowId: off === 0 ? 'wk-today' : '',
         habitLabel: hb ? (hPlanV ? kfmt(hDoneV) + '/' + kfmt(hPlanV) : 'no walks') : '',
