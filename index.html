@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 5:55 PM';</script>
+<script>window.__plannerBuild = 'Dec 28, 6:07 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2984,11 +2984,20 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <div style="display: flex; align-items: baseline; gap: 8px; padding-bottom: 4px"><span style="flex: 1; font-size: calc(13.5px * {{fsK}}); font-weight: 700; color: #2B2722">{{ld.label}}</span><span style="font-size: calc(12.5px * {{fsK}}); color: {{g6B}}">{{ld.total}}</span></div>
 <sc-for list="{{ld.rows}}" as="lr3" hint-placeholder-count="2">
 <div style="display: flex; align-items: center; gap: 8px; min-height: calc(36px * {{rowK}}); border-top: 1px solid #F1EBDD">
-<span style="flex: 1; min-width: 0; font-size: calc(13.5px * {{fsK}}); color: #2B2722; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lr3.what}}</span>
+<sc-if value="{{lr3.noEdit}}" hint-placeholder-val="{{ false }}"><span style="flex: 1; min-width: 0; font-size: calc(13.5px * {{fsK}}); color: #2B2722; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lr3.what}}</span></sc-if>
+<sc-if value="{{lr3.canEdit}}" hint-placeholder-val="{{ true }}"><button onClick="{{lr3.toggleEd}}" aria-expanded="{{lr3.editing}}" aria-label="{{lr3.whatAria}}" style="flex: 1; min-width: 0; min-height: 32px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; gap: 6px; text-align: left; color: #2B2722"><span style="min-width: 0; font-size: calc(13.5px * {{fsK}}); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lr3.what}}</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9A8F7C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path></svg></button></sc-if>
 <sc-if value="{{lr3.editable}}" hint-placeholder-val="{{ true }}"><span style="display: flex; align-items: center; gap: 4px; flex: none"><span style="font-size: calc(12.5px * {{fsK}}); color: {{g6B}}">{{lr3.pre}}</span><label for="{{lr3.id}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Amount</label><input id="{{lr3.id}}" type="number" inputmode="decimal" min="0" value="{{lr3.amtVal}}" onChange="{{lr3.onAmt}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722; width: 90px; height: 28px; text-align: right"><span style="font-size: calc(12.5px * {{fsK}}); color: {{g6B}}; min-width: 40px">{{lr3.unit}}</span></span></sc-if>
 <sc-if value="{{lr3.notEdit}}" hint-placeholder-val="{{ false }}"><span style="flex: none; font-size: calc(13px * {{fsH}}); color: #2B2722">{{lr3.amtTxt}}</span></sc-if>
 <button onClick="{{lr3.remove}}" title="{{lr3.removeLbl}}" style="height: 28px; flex: none; border: 0; background: transparent; padding: 0 4px; font-size: calc(12px * {{fsH}}); font-weight: 600; color: #9A4A3A">{{lr3.removeLbl}}</button>
 </div>
+<sc-if value="{{lr3.editing}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; padding: 2px 0 10px">
+<sc-if value="{{lr3.edHasW}}" hint-placeholder-val="{{ false }}"><div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 3px"><label for="{{lr3.edWId}}" style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}">What</label><input id="{{lr3.edWId}}" value="{{lr3.edW}}" onChange="{{lr3.onEdW}}" onKeyDown="{{lr3.edKey}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722"></div></sc-if>
+<sc-if value="{{lr3.edHasL}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 3px"><label for="{{lr3.edLId}}" style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}">Label</label><select id="{{lr3.edLId}}" value="{{lr3.edL}}" onChange="{{lr3.onEdL}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722"><sc-for list="{{lr3.edLOpts}}" as="lo" hint-placeholder-count="3"><option value="{{lo.v}}">{{lo.l}}</option></sc-for></select></div></sc-if>
+<div style="display: flex; flex-direction: column; gap: 3px"><label for="{{lr3.edTId}}" style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}">Time</label><input id="{{lr3.edTId}}" type="time" value="{{lr3.edT}}" onChange="{{lr3.onEdT}}" onKeyDown="{{lr3.edKey}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722"></div>
+<button onClick="{{lr3.edDone}}" style="height: 32px; flex: none; border: 0; border-radius: 16px; background: {{TK.t6E2F43}}; color: #FFFFFF; padding: 0 12px; display: flex; align-items: center; gap: 4px; font-size: calc(12.5px * {{fsH}}); font-weight: 700"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Done</button>
+</div>
+</sc-if>
 </sc-for>
 </section>
 </sc-for>
@@ -11396,7 +11405,8 @@ class Component extends DCLogic {
           if (rest > 0 || !es.length) add(d, Object.assign({ what: es.length ? 'Earlier' : plain, unit: unit, val: es.length ? rest : T, removeLbl: 'Clear',
             remove: () => updG(x => es.length ? { logs: setDay(x, S) } : { logs: setDay(x, 0), hlog: (x.hlog || []).filter(y => y.d !== d) }) },
             numIn(es.length ? rest : T, (n) => updG(x => ({ logs: setDay(x, S + n) })))));
-          es.forEach(e => add(d, Object.assign({ what: (tm(e) || 'No time') + (plain === 'Count' ? '' : ''), unit: unit, val: +e.v || 0, removeLbl: 'Delete',
+          es.forEach(e => add(d, Object.assign({ what: tm(e) || 'No time', unit: unit, val: +e.v || 0, removeLbl: 'Delete',
+            ed: { key: 'hl' + e.id, t: e.t, set: (p2) => updG(x => ({ hlog: (x.hlog || []).map(y => y.id === e.id ? Object.assign({}, y, p2) : y) })) },
             remove: () => updG(x => ({ hlog: (x.hlog || []).filter(y => y.id !== e.id), logs: setDay(x, ((x.logs || {})[d] || 0) - (+e.v || 0)) })) },
             numIn(e.v, (n) => updG(x => ({ hlog: (x.hlog || []).map(y => y.id === e.id ? Object.assign({}, y, { v: n }) : y), logs: setDay(x, ((x.logs || {})[d] || 0) + n - (+e.v || 0)) }))))));
         };
@@ -11422,13 +11432,27 @@ class Component extends DCLogic {
             timedRows(d, v, 'Count'); });
         } else if (k === 'track') {
           (g.tlog || []).forEach(e => add(e.d, Object.assign({ what: [tm(e), e.l, e.w].filter(Boolean).join(' · ') || 'Entry', unit: unit === '$' ? '' : unit, pre: unit === '$' ? '$' : '', val: +e.v || 0, removeLbl: 'Delete',
+            ed: { key: 'tl' + e.id, t: e.t, w: e.w || '', l: e.l || '', hasW: true, set: (p2) => updG(x => ({ tlog: (x.tlog || []).map(y => y.id === e.id ? Object.assign({}, y, p2) : y) })) },
             remove: () => updG(x => ({ tlog: (x.tlog || []).filter(y => y.id !== e.id) })) }, numIn(e.v, (n) => updG(x => ({ tlog: (x.tlog || []).map(y => y.id === e.id ? Object.assign({}, y, { v: n }) : y) }))))));
         } else {
           (g.entries || []).forEach(e => add(e.d, Object.assign({ what: tm(e) ? 'Check-in · ' + tm(e) : 'Check-in', unit: unit, val: e.v, removeLbl: 'Delete',
+            ed: { key: 'en' + e.d, t: e.t, set: (p2) => updG(x => ({ entries: (x.entries || []).map(y => y.d === e.d ? Object.assign({}, y, p2) : y) })) },
             remove: () => updG(x => ({ entries: (x.entries || []).filter(y => y.d !== e.d) })) }, numIn(e.v, (n) => updG(x => ({ entries: (x.entries || []).map(y => y.d === e.d ? Object.assign({}, y, { v: n }) : y) }))))));
         }
         const dl = Object.keys(days).map(Number).sort((a, b) => b - a).map(d => {
-          const rows = days[d].map((r, ri) => Object.assign({ editable: false, amtTxt: '', pre: '', id: 'lg-' + g.id + '-' + d + '-' + ri }, r, { notEdit: !r.editable }));
+          const rows = days[d].map((r, ri) => { const ed = r.ed, open = !!ed && s.iLgEd === ed.key, rid = 'lg-' + g.id + '-' + d + '-' + ri;
+            const hm = ed && typeof ed.t === 'number' ? String(Math.floor(ed.t / 60)).padStart(2, '0') + ':' + String(ed.t % 60).padStart(2, '0') : '';
+            const close = () => this.setState({ iLgEd: null });
+            return Object.assign({ editable: false, amtTxt: '', pre: '', id: rid }, r, { notEdit: !r.editable, canEdit: !!ed, noEdit: !ed, editing: open,
+              whatAria: ed ? 'Edit ' + r.what : r.what, toggleEd: () => this.setState({ iLgEd: open ? null : ed.key }),
+              edHasW: !!(ed && ed.hasW), edHasL: !!(ed && ed.hasW && (g.labels || []).length), edW: ed ? ed.w || '' : '', edT: hm, edL: ed ? ed.l || '' : '',
+              edWId: rid + '-w', edTId: rid + '-t', edLId: rid + '-l',
+              edLOpts: [{ v: '', l: 'No label' }].concat((g.labels || []).map(lb => ({ v: lb.l, l: lb.l }))),
+              onEdW: (e) => { if (ed) ed.set({ w: String(e.target.value || '').trim() }); },
+              onEdL: (e) => { if (ed) ed.set({ l: e.target.value || '' }); },
+              onEdT: (e) => { if (!ed) return; const m = /^(\d{1,2}):(\d{2})/.exec(e.target.value || ''); ed.set({ t: m ? (+m[1]) * 60 + (+m[2]) : undefined }); },
+              edKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); try { e.target.blur(); } catch (er) {} close(); } }, edDone: close });
+          });
           const tot = rows.reduce((q, r) => q + (+r.val || 0), 0);
           return { label: dayLbl(d), total: k === 'reach' ? '' : fmt(tot), rows: rows };
         });
