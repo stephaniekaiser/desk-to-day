@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 9:17 PM';</script>
+<script>window.__plannerBuild = 'Dec 28, 9:23 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2694,8 +2694,8 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <span style="position: absolute; white-space: nowrap; line-height: 1; left: 85.6%; top: {{iBzTgtTp}}%; font-size: calc(10px * {{fsK}}); color: {{TK.tA0526A}}">{{iBzTgtL}}</span>
 <sc-if value="{{iBzHasMn}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; white-space: nowrap; line-height: 1; left: 85.6%; top: {{iBzMnTp}}%; font-size: calc(10px * {{fsK}}); color: #7A7064">{{iBzMnL}}</span></sc-if>
 <sc-if value="{{iBzStart}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; white-space: nowrap; line-height: 1; left: {{iBzStartPl}}%; top: 2%; font-size: calc(9px * {{fsK}}); color: #9A8F7C">Started</span></sc-if>
-<sc-for list="{{iBzBars}}" as="bv" hint-placeholder-count="5"><span style="position: absolute; white-space: nowrap; line-height: 1; left: {{bv.vl}}%; top: {{bv.vtp}}%; transform: translateX(-50%); font-size: calc(10px * {{fsK}}); color: #2B2722">{{bv.vt}}</span></sc-for>
-<sc-if value="{{iBzOvShow}}" hint-placeholder-val="{{ false }}"><sc-for list="{{iBzOvPts}}" as="op" hint-placeholder-count="2"><span title="{{op.tip}}" style="position: absolute; left: {{op.pl}}%; top: {{op.tp}}%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 4px; border: 1.5px solid #FFFFFF; box-sizing: content-box; background: {{iBzOvCol}}"></span></sc-for><span style="position: absolute; white-space: nowrap; line-height: 1; left: {{iBzOvPl}}%; top: {{iBzOvTp}}%; font-size: calc(9.5px * {{fsK}}); color: {{iBzOvCol}}; background: rgba(255,253,249,0.8); padding: 0 2px; border-radius: 3px">{{iBzOvLast}}</span></sc-if>
+<sc-for list="{{iBzBars}}" as="bv" hint-placeholder-count="5"><span style="position: absolute; white-space: nowrap; line-height: 1; left: {{bv.vl}}%; top: {{bv.vtp}}%; transform: translateX(-50%); font-size: calc(10px * {{fsK}}); color: {{bv.vc}}">{{bv.vt}}</span></sc-for>
+<sc-if value="{{iBzOvShow}}" hint-placeholder-val="{{ false }}"><sc-for list="{{iBzOvPts}}" as="op" hint-placeholder-count="2"><sc-if value="{{op.hasLbl}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; white-space: nowrap; line-height: 1; left: {{op.pl}}%; top: {{op.ltp}}%; transform: translateX(-50%); font-size: calc(9.5px * {{fsK}}); font-weight: 700; color: {{iBzOvCol}}; background: rgba(255,253,249,0.88); padding: 1px 3px; border-radius: 3px">{{op.lbl}}</span></sc-if><button onClick="{{op.tap}}" title="{{op.tip}}" aria-label="{{op.tip}}" style="position: absolute; left: {{op.pl}}%; top: {{op.tp}}%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 0; padding: 0; background: transparent; pointer-events: auto; display: flex; align-items: center; justify-content: center"><span style="width: 8px; height: 8px; border-radius: 4px; border: 1.5px solid #FFFFFF; box-sizing: content-box; background: {{iBzOvCol}}"></span></button></sc-for></sc-if>
 <sc-for list="{{iBzLabels}}" as="bl" hint-placeholder-count="7"><span style="position: absolute; white-space: nowrap; line-height: 1; left: {{bl.pl}}%; top: 89%; transform: {{bl.tx}}; font-size: calc(10px * {{fsK}}); color: #6B6358">{{bl.t}}</span></sc-for>
 </div>
 </div>
@@ -11685,7 +11685,13 @@ class Component extends DCLogic {
           const hv = (d) => { if (hk === 'reach') { const e = (hg.entries || []).find(y => y.d === d); return e ? +e.v : null; } if (hk === 'track') { const es = (hg.tlog || []).filter(y => y.d === d); return es.length ? es.reduce((q, y) => q + (+y.v || 0), 0) : null; } const v = hk === 'break' ? brkVal(hg, d) : buildVal(hg, d); return v > 0 || (hk === 'break' && hg.logs && typeof hg.logs[d] === 'number') ? v : null; };
           bk.forEach((b, i) => { if (b.fut) return; let sum = 0, n = 0, lastV = null; for (let d = b.d0; d <= Math.min(0, b.d1); d++) { const v = hv(d); if (v !== null) { sum += v; n++; lastV = v; } } if (n) ovPts.push({ i: i, v: hk === 'reach' && unit === 'day' ? lastV : sum / n }); });
           if (ovPts.length) { const lo = Math.min(...ovPts.map(q => q.v)), hi = Math.max(...ovPts.map(q => q.v)), span = hi - lo || 1;
-            ovPts = ovPts.map(q => { const x = slot * q.i + slot / 2, y = top + 8 + (1 - (q.v - lo) / span) * (base - top - 24); return { x: x.toFixed(1), y: y.toFixed(1), pl: (x / 300 * 100).toFixed(2), tp: (y / 110 * 100).toFixed(2), v: q.v, tip: String(Math.round(q.v * 10) / 10) }; });
+            const minV = Math.min(...ovPts.map(q => q.v)), nP = ovPts.length; let minDone = false;
+            ovPts = ovPts.map((q, k) => { const x = slot * q.i + slot / 2, y = top + 8 + (1 - (q.v - lo) / span) * (base - top - 24); const vs = String(Math.round(q.v * 10) / 10);
+              const isMin = !minDone && q.v === minV; if (isMin) minDone = true;
+              const show = nP <= 14 || k === 0 || k === nP - 1 || isMin;
+              const b = bk[q.i], when = unit === 'day' ? md(b.d0) : unit === 'week' ? 'Week of ' + md(b.d0) : this.MONTHS[b.m] + ' ' + b.y;
+              const tipTxt = when + ': ' + vs + (hg.unit ? ' ' + hg.unit : '') + ' (' + hg.title + ')';
+              return { x: x.toFixed(1), y: y.toFixed(1), pl: (x / 300 * 100).toFixed(2), tp: (y / 110 * 100).toFixed(2), ltp: ((y - 13) / 110 * 100).toFixed(2), v: q.v, tip: tipTxt, lbl: show ? vs : '', hasLbl: show, tap: () => this.setToast(tipTxt) }; });
             ovLast = String(Math.round(ovPts[ovPts.length - 1].v * 10) / 10); } }
         const ovUnit = hg ? (hg.unit || '') : '';
         return {
@@ -11697,7 +11703,7 @@ class Component extends DCLogic {
           iBzOnFrom: (e) => { if (e.target.value) setR({ from: fromISO(e.target.value) }); }, iBzOnTo: (e) => { if (e.target.value) setR({ to: fromISO(e.target.value) }); },
           iBzRings: rings, iBzRingCols: 'repeat(' + rings.length + ', minmax(0, ' + (rings.length > 4 ? 76 : 104) + 'px))', iBzOvCol: this.TK.t6E2F43,
           iBzTgtTp: ((Y(tgt) - 6) / 110 * 100).toFixed(2), iBzMnTp: ((Y(mn) - 6) / 110 * 100).toFixed(2), iBzStartPl: (+startX / 300 * 100 + 0.6).toFixed(2),
-          iBzBars: bars, iBzGhosts: ghosts, iBzLabels: labels, iBzSeps: seps, iBzTgtY: Y(tgt), iBzMnY: Y(mn), iBzHasMn: mn < tgt, iBzTgtL: kShort(tgt) + ' goal', iBzMnL: kShort(mn),
+          iBzBars: bars.map(bb => { const h = +bb.h; if (!(ovOn && ovPts.length) || h < 16 || !bb.vt) return Object.assign({}, bb, { vc: '#2B2722' }); return Object.assign({}, bb, { vtp: ((+bb.y + 3) / 110 * 100).toFixed(2), vc: bb.fill === this.TK.tA0526A ? '#FFFFFF' : '#2B2722' }); }), iBzGhosts: ghosts, iBzLabels: labels, iBzSeps: seps, iBzTgtY: Y(tgt), iBzMnY: Y(mn), iBzHasMn: mn < tgt, iBzTgtL: kShort(tgt) + ' goal', iBzMnL: kShort(mn),
           iBzStart: startIn, iBzStartX: startX,
           iBzHasHelped: helped.length > 0, iBzOvOn: ovOn ? 'true' : 'false', iBzOvShow: ovOn && ovPts.length > 0, iBzOvPts: ovPts, iBzOvLine: ovPts.map(q => q.x + ',' + q.y).join(' '),
           iBzOvLast: ovLast + (ovUnit ? ' ' + ovUnit : ''), iBzOvPl: ovPts.length ? (Math.min(240, +ovPts[ovPts.length - 1].x + 5) / 300 * 100).toFixed(2) : '0', iBzOvTp: ovPts.length ? ((+ovPts[ovPts.length - 1].y - 6) / 110 * 100).toFixed(2) : '0',
