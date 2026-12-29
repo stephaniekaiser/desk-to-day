@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 10:16 PM';</script>
+<script>window.__plannerBuild = 'Dec 28, 10:21 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2243,12 +2243,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <div aria-hidden="true" style="flex: 1; min-width: 40px; height: 9px; border-radius: 5px; background: #EFE7D6; overflow: hidden; display: flex"><sc-for list="{{wc.bkSegs}}" as="bs" hint-placeholder-count="4"><div style="height: 100%; width: {{bs.w}}%; background: {{bs.bg}}; opacity: {{bs.op}}"></div></sc-for></div>
 <sc-if value="{{wc.showCap}}" hint-placeholder-val="{{ true }}"><span style="flex: none; font-size: calc(12px * {{fsH}}); font-weight: 700; color: {{wc.capColor}}; white-space: nowrap">{{wc.openLabel}}</span></sc-if>
 </div>
-<div style="margin-top: -2px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 22px"><sc-if value="{{wc.showBk}}" hint-placeholder-val="{{ true }}"><span style="font-size: calc(11.5px * {{fsK}}); color: {{g7A}}; line-height: 1.35">{{wc.bkText}}<sc-if value="{{wc.bkSep}}" hint-placeholder-val="{{ true }}"> · </sc-if><strong style="color: #3A342D">{{wc.bkOpen}}</strong></span></sc-if><sc-if value="{{wc.hasSpecial}}" hint-placeholder-val="{{ false }}"><sc-for list="{{wc.specials}}" as="sp" hint-placeholder-count="1">
-<span title="{{sp.label}}" style="max-width: 100%; height: 20px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; border: {{sp.border}}; border-radius: 5px; background: {{sp.bg}}; color: {{sp.fg}}; padding: 0 6px; font-size: calc(11px * {{fsK}}); font-weight: 600; overflow: hidden">
-<svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="{{sp.icon}}"></path></svg>
-<span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sp.label}}</span>
-</span>
-</sc-for></sc-if><span style="flex: 1 1 0; min-width: 0"></span><sc-if value="{{wc.tgOn}}" hint-placeholder-val="{{ true }}"><button onClick="{{wc.tgTap}}" aria-expanded="{{wc.tgExp}}" style="min-height: 26px; border: 0; background: transparent; padding: 0 0 0 6px; display: inline-flex; align-items: center; gap: 4px; color: {{TK.t6E2F43}}; font-size: calc(12px * {{fsK}}); font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; transform: {{wc.tgChev}}"><path d="M6 9l6 6 6-6"></path></svg>{{wc.tgLbl}}</button></sc-if><sc-if value="{{wc.noChips}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: -2px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 22px"><sc-if value="{{wc.showBk}}" hint-placeholder-val="{{ true }}"><span style="font-size: calc(11.5px * {{fsK}}); color: {{g7A}}; line-height: 1.35">{{wc.bkText}}<sc-if value="{{wc.bkSep}}" hint-placeholder-val="{{ true }}"> · </sc-if><strong style="color: #3A342D">{{wc.bkOpen}}</strong></span></sc-if><span style="flex: 1 1 0; min-width: 0"></span><sc-if value="{{wc.tgOn}}" hint-placeholder-val="{{ true }}"><button onClick="{{wc.tgTap}}" aria-expanded="{{wc.tgExp}}" style="min-height: 26px; border: 0; background: transparent; padding: 0 0 0 6px; display: inline-flex; align-items: center; gap: 4px; color: {{TK.t6E2F43}}; font-size: calc(12px * {{fsK}}); font-weight: 700"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; transform: {{wc.tgChev}}"><path d="M6 9l6 6 6-6"></path></svg>{{wc.tgLbl}}</button></sc-if><sc-if value="{{wc.ncShow}}" hint-placeholder-val="{{ false }}">
 <span style="flex: none; font-size: calc(11.5px * {{fsK}}); font-style: italic; color: #A39882">No tasks yet</span>
 </sc-if></div>
 <sc-if value="{{wc.hasEvents}}" hint-placeholder-val="{{ true }}">
@@ -2256,6 +2251,12 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center">
 
+<sc-if value="{{wc.spOpen}}" hint-placeholder-val="{{ false }}"><sc-for list="{{wc.specials}}" as="sp" hint-placeholder-count="1">
+<span title="{{sp.label}}" style="max-width: 100%; height: 20px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 4px; border: {{sp.border}}; border-radius: 5px; background: {{sp.bg}}; color: {{sp.fg}}; padding: 0 6px; font-size: calc(11px * {{fsK}}); font-weight: 600; overflow: hidden">
+<svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="{{sp.icon}}"></path></svg>
+<span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{sp.label}}</span>
+</span>
+</sc-for></sc-if>
 <sc-for list="{{wc.chips}}" as="ch" hint-placeholder-count="1">
 <button draggable="true" onDragStart="{{ch.dragStart}}" onDragEnd="{{dragEnd}}" onClick="{{ch.pick}}" aria-label="{{ch.full}}" title="{{ch.full}}" style="max-width: 100%; min-height: 26px; border: {{ch.border}}; border-left: 3px solid {{ch.stripe}}; border-radius: 6px; background: {{ch.bg}}; color: {{ch.fg}}; font-size: calc(12px * {{fsK}}); font-weight: {{ch.fw}}; text-align: left; padding: 3px 8px 3px 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: {{ch.ring}}; text-decoration: {{ch.strike}}; opacity: {{ch.op}}">{{ch.label}}</button>
 </sc-for>
@@ -10784,10 +10785,12 @@ class Component extends DCLogic {
         planPct: Math.round(stt.taskOnly / WL * 100),
         ...(() => {
           // Task pills stay hidden until the day is opened with its small arrow.
-          if (!chips.length) return { chips: [], moreOn: false, lessOn: false, tgOn: false };
+          // Day chips (Off · Vacation, holidays, due dates) and task pills both wait behind the arrow.
+          if (!chips.length && !wSp.length) return { chips: [], moreOn: false, lessOn: false, tgOn: false, spOpen: false, ncShow: off >= 0 };
           const open = !!(s.wkOpen && s.wkOpen[off]);
           const nT = chips.length, tog = () => this.setState(st => ({ wkOpen: Object.assign({}, st.wkOpen || {}, { [off]: !open }) }));
-          return { chips: open ? chips : [], moreOn: false, lessOn: false, tgOn: true, tgLbl: open ? 'Hide tasks' : nT + (nT === 1 ? ' task' : ' tasks'), tgExp: open ? 'true' : 'false', tgChev: open ? 'none' : 'rotate(-90deg)', tgTap: tog };
+          return { chips: open ? chips : [], moreOn: false, lessOn: false, tgOn: true, spOpen: open && wSp.length > 0, ncShow: false,
+            tgLbl: open ? 'Hide' : (nT ? nT + (nT === 1 ? ' task' : ' tasks') : (off >= 0 ? 'No tasks yet' : 'Details')), tgExp: open ? 'true' : 'false', tgChev: open ? 'none' : 'rotate(-90deg)', tgTap: tog };
         })(),
         rowId: off === 0 ? 'wk-today' : '',
         habitLabel: hb ? (hPlanV ? kfmt(hDoneV) + '/' + kfmt(hPlanV) : 'no walks') : '',
