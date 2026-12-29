@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 11:49 PM';</script>
+<script>window.__plannerBuild = 'Dec 29, 10:51 AM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -825,19 +825,12 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </sc-if>
 </div>
 </sc-for>
-<sc-if value="{{gb.hasLogged}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; align-items: center; gap: 8px; min-height: calc(32px * {{rowK}})">
-<span aria-hidden="true" style="width: 20px; flex: none; display: flex; justify-content: center; color: {{TK.t6E2F43}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path></svg></span>
-<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: calc(13px * {{fsK}}); color: #2B2722">{{gb.handTxt}}</span><sc-if value="{{gb.totLow}}" hint-placeholder-val="{{ false }}"><span style="font-size: calc(11.5px * {{fsK}}); color: {{g6B}}">{{gb.totLowTxt}}</span></sc-if></span>
-<button onClick="{{gb.logClear}}" aria-label="Clear this" title="Clear this" style="width: 26px; height: 26px; flex: none; border: 0; background: transparent; color: #9A4A3A; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-</div>
-</sc-if>
 </div>
 </sc-if>
 <sc-if value="{{gb.noPanel}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; align-items: center; gap: 8px; padding-top: 4px">
 <button onClick="{{gb.openPlan}}" style="height: 28px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 7px; background: #FFFFFF; padding: 0 10px; font-size: calc(12.5px * {{fsH}}); font-weight: 700; color: {{TK.t6E2F43}}; display: inline-flex; align-items: center; gap: 4px"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>{{gb.planLabel}}</button>
-<sc-if value="{{gb.canLog}}" hint-placeholder-val="{{ true }}"><button onClick="{{gb.openLog}}" style="height: 28px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 7px; background: #FFFFFF; padding: 0 10px; font-size: calc(12.5px * {{fsH}}); font-weight: 700; color: {{TK.t6E2F43}}; display: inline-flex; align-items: center; gap: 4px"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Log {{gb.unitWord}}</button><button onClick="{{gb.openTot}}" style="height: 28px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 7px; background: #FFFFFF; padding: 0 10px; font-size: calc(12.5px * {{fsH}}); font-weight: 700; color: {{TK.t6E2F43}}">Enter total</button></sc-if>
+<sc-if value="{{gb.canLog}}" hint-placeholder-val="{{ true }}"><button onClick="{{gb.openLog}}" style="height: 28px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 7px; background: #FFFFFF; padding: 0 10px; font-size: calc(12.5px * {{fsH}}); font-weight: 700; color: {{TK.t6E2F43}}; display: inline-flex; align-items: center; gap: 4px"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>Log</button></sc-if>
 </div>
 </sc-if>
 <sc-if value="{{gb.panelPlan}}" hint-placeholder-val="{{ false }}">
@@ -854,21 +847,10 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <label for="{{gb.logId}}" style="font-size: calc(12px * {{fsK}}); font-weight: 700; color: #2B2722">Log</label>
 <input id="{{gb.logId}}" type="number" onFocus="{{selAll}}" inputmode="numeric" min="0" value="{{gb.logDraft}}" onChange="{{gb.onLogDraft}}" onInput="{{gb.onLogDraft}}" onKeyDown="{{gb.logKey}}" placeholder="{{gb.logPh}}" style="outline-color: {{TK.tA0526A}}; height: 28px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 7px; background: #FFFFFF; padding: 0 4px; font: inherit; font-size: calc(12.5px * {{fsK}}); font-weight: 600; color: #2B2722; width: 96px; padding: 0 8px">
 <span style="font-size: calc(12.5px * {{fsK}}); color: #4A443B">{{gb.unitWord}}</span>
+<label for="{{gb.noteId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Note</label><input id="{{gb.noteId}}" value="{{gb.noteDraft}}" onInput="{{gb.onNoteDraft}}" onKeyDown="{{gb.logKey}}" placeholder="Note (optional)" style="outline-color: {{TK.tA0526A}}; height: 28px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 7px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722; flex: 1 1 120px; min-width: 100px">
 <button onClick="{{gb.logAdd}}" style="height: 28px; flex: none; padding: 0 12px; border: 0; border-radius: 7px; background: {{TK.t6E2F43}}; color: #FFFFFF; font-size: calc(12.5px * {{fsH}}); font-weight: 700">Add</button>
 <span style="flex: 1"></span>
 <button onClick="{{gb.closePanel}}" aria-label="Close" style="width: 26px; height: 26px; flex: none; border: 0; background: transparent; color: {{g6B}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-</div>
-</sc-if>
-<sc-if value="{{gb.panelTot}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 4px; background: {{TK.tF6EDEF}}; border-radius: 8px; padding: 6px 8px; margin-top: 4px">
-<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap">
-<label for="{{gb.totId}}" style="font-size: calc(12px * {{fsK}}); font-weight: 700; color: #2B2722">{{gb.totLabel}}</label>
-<input id="{{gb.totId}}" type="number" onFocus="{{selAll}}" inputmode="numeric" min="0" value="{{gb.totDraft}}" onChange="{{gb.onTotDraft}}" onInput="{{gb.onTotDraft}}" onKeyDown="{{gb.totKey}}" placeholder="e.g. 12400" style="outline-color: {{TK.tA0526A}}; height: 28px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 7px; background: #FFFFFF; font: inherit; font-size: calc(12.5px * {{fsK}}); font-weight: 600; color: #2B2722; width: 104px; padding: 0 8px">
-<button onClick="{{gb.totSave}}" style="height: 28px; flex: none; padding: 0 12px; border: 0; border-radius: 7px; background: {{TK.t6E2F43}}; color: #FFFFFF; font-size: calc(12.5px * {{fsH}}); font-weight: 700">Save</button>
-<span style="flex: 1"></span>
-<button onClick="{{gb.closePanel}}" aria-label="Close" style="width: 26px; height: 26px; flex: none; border: 0; background: transparent; color: {{g6B}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-</div>
-<span style="font-size: calc(11.5px * {{fsK}}); color: {{g6B}}">From your phone or watch. Your done sessions are taken out, and the rest counts as extra.</span>
 </div>
 </sc-if>
 </div>
@@ -881,13 +863,18 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <div style="display: flex; flex-direction: column">
 <div style="display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 2px; border-bottom: 1px solid {{TK.tE2B9C4}}"><span style="font-size: calc(12px * {{fsH}}); font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: {{TK.t6E2F43}}">Putting down · {{growDayWord}}</span></div>
 <sc-for list="{{growBreak}}" as="gk" hint-placeholder-count="1">
-<div style="display: flex; align-items: center; gap: 8px; min-height: calc(42px * {{rowK}}); border-bottom: 1px solid #EFE7D6; padding: 0 2px">
+<div style="display: flex; flex-direction: column; border-bottom: 1px solid #EFE7D6">
+<div style="display: flex; align-items: center; gap: 8px; min-height: calc(42px * {{rowK}}); padding: 0 2px">
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: calc(14px * {{fsK}}); color: #2B2722; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{gk.title}}</span><span style="font-size: calc(11.5px * {{fsK}}); color: {{g7A}}">{{gk.line}}</span></span>
 <sc-if value="{{gk.canLog}}" hint-placeholder-val="{{ true }}">
 <button onClick="{{gk.minus}}" aria-label="One less" style="width: 26px; height: 26px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 6px; background: #FFFFFF; color: {{TK.t6E2F43}}; font-size: calc(14px * {{fsH}}); font-weight: 700; padding: 0; line-height: 1">−</button>
 <span style="min-width: 48px; text-align: center; font-size: calc(13px * {{fsK}}); font-weight: 700; color: #2B2722">{{gk.count}} {{gk.unit}}</span>
 <button onClick="{{gk.plus}}" aria-label="One more" style="width: 26px; height: 26px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 6px; background: #FFFFFF; color: {{TK.t6E2F43}}; font-size: calc(14px * {{fsH}}); font-weight: 700; padding: 0; line-height: 1">+</button>
 </sc-if>
+<sc-if value="{{gk.canNote}}" hint-placeholder-val="{{ false }}"><button onClick="{{gk.noteToggle}}" aria-label="{{gk.noteAria}}" title="{{gk.noteAria}}" style="width: 26px; height: 26px; flex: none; border: 0; background: transparent; color: {{gk.noteFg}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"></path><path d="M9 11h7M9 15h5"></path></svg></button></sc-if>
+</div>
+<sc-if value="{{gk.noteOpen}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 6px; padding: 0 2px 8px"><label for="{{gk.noteId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Note</label><input id="{{gk.noteId}}" value="{{gk.noteVal}}" onInput="{{gk.onNoteIn}}" onKeyDown="{{gk.noteKey}}" placeholder="Note (optional)" style="outline-color: {{TK.tA0526A}}; height: 28px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 7px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722; flex: 1; min-width: 0"><button onClick="{{gk.noteSave}}" style="height: 28px; flex: none; padding: 0 12px; border: 0; border-radius: 7px; background: {{TK.t6E2F43}}; color: #FFFFFF; font-size: calc(12.5px * {{fsH}}); font-weight: 700">Save</button></div></sc-if>
+<sc-if value="{{gk.hasNote}}" hint-placeholder-val="{{ false }}"><div style="padding: 0 2px 8px; margin-top: -6px; font-size: calc(12px * {{fsK}}); font-style: italic; color: {{g7A}}">{{gk.noteTxt}}</div></sc-if>
 </div>
 </sc-for>
 </div>
@@ -904,6 +891,18 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </span>
 <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8A8174" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg>
 </button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{hasGrowReach}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 2px; border-bottom: 1px solid {{TK.tE2B9C4}}"><span style="font-size: calc(12px * {{fsH}}); font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: {{TK.t6E2F43}}">Finish lines</span></div>
+<sc-for list="{{growReach}}" as="gr" hint-placeholder-count="1">
+<div style="display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid #EFE7D6; padding: 8px 2px">
+<button onClick="{{gr.openGoal}}" aria-label="{{gr.aria}}" title="Open this Finish line" style="border: 0; background: transparent; padding: 0; text-align: left; display: flex; flex-direction: column; gap: 4px; color: #2B2722"><span style="display: flex; align-items: baseline; gap: 8px; width: 100%"><span style="flex: 1; min-width: 0; font-size: calc(14px * {{fsK}}); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{gr.title}}</span><span style="flex: none; font-size: calc(12.5px * {{fsK}}); color: {{g6B}}">{{gr.sum}}</span></span><span aria-hidden="true" style="position: relative; width: 100%; height: 5px; border-radius: 3px; background: {{TK.tF6EDEF}}; overflow: hidden; display: block"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{gr.pct}}%; background: {{gr.fill}}; border-radius: 3px"></span></span></button>
+<sc-if value="{{gr.noPanel}}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; min-width: 0; font-size: calc(12px * {{fsK}}); color: {{g6B}}">{{gr.line}}</span><button onClick="{{gr.openLog}}" style="height: 28px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 7px; background: #FFFFFF; padding: 0 10px; font-size: calc(12.5px * {{fsH}}); font-weight: 700; color: {{TK.t6E2F43}}; display: inline-flex; align-items: center; gap: 4px"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>{{gr.btnLbl}}</button></div></sc-if>
+<sc-if value="{{gr.panel}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; background: {{TK.tF6EDEF}}; border-radius: 8px; padding: 6px 8px"><label for="{{gr.valId}}" style="font-size: calc(12px * {{fsK}}); font-weight: 700; color: #2B2722">Now at</label><span style="font-size: calc(12.5px * {{fsK}}); color: #4A443B">{{gr.pre}}</span><input id="{{gr.valId}}" type="text" inputmode="decimal" onFocus="{{selAll}}" value="{{gr.valDraft}}" onInput="{{gr.onVal}}" onKeyDown="{{gr.key}}" style="outline-color: {{TK.tA0526A}}; height: 28px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 7px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722; width: 84px; text-align: right"><span style="font-size: calc(12.5px * {{fsK}}); color: #4A443B">{{gr.unitW}}</span><label for="{{gr.noteId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Note</label><input id="{{gr.noteId}}" value="{{gr.noteDraft}}" onInput="{{gr.onNote}}" onKeyDown="{{gr.key}}" placeholder="Note (optional)" style="outline-color: {{TK.tA0526A}}; height: 28px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 7px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722; flex: 1 1 120px; min-width: 100px"><button onClick="{{gr.saveBtn}}" style="height: 28px; flex: none; padding: 0 12px; border: 0; border-radius: 7px; background: {{TK.t6E2F43}}; color: #FFFFFF; font-size: calc(12.5px * {{fsH}}); font-weight: 700">Save</button><button onClick="{{gr.close}}" aria-label="Close" style="width: 26px; height: 26px; flex: none; border: 0; background: transparent; color: {{g6B}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div></sc-if>
+</div>
 </sc-for>
 </div>
 </sc-if>
@@ -2991,6 +2990,9 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <sc-if value="{{iLgHasLabels}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 3px"><label for="lg-label" style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}">Label</label><select id="lg-label" value="{{iLgLabelVal}}" onChange="{{iLgOnLabel}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722; padding: 0 6px"><sc-for list="{{iLgLabelOpts}}" as="lo" hint-placeholder-count="3"><option value="{{lo.v}}">{{lo.l}}</option></sc-for></select></div></sc-if>
 <sc-if value="{{iLgIsTrack}}" hint-placeholder-val="{{ false }}"><div style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 3px"><label for="lg-what" style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}">What (optional)</label><input id="lg-what" onKeyDown="{{iLgKey}}" value="{{iLgWhat}}" onInput="{{iLgOnWhat}}" onChange="{{iLgOnWhat}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722"></div></sc-if>
 <div style="display: flex; flex-direction: column; gap: 3px"><label for="lg-amt" style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}">Amount</label><span style="display: flex; align-items: center; gap: 6px"><input id="lg-amt" onKeyDown="{{iLgKey}}" type="number" inputmode="decimal" min="0" value="{{iLgAmt}}" onInput="{{iLgOnAmt}}" onChange="{{iLgOnAmt}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722; width: 100px"><span style="font-size: calc(12.5px * {{fsK}}); color: {{g6B}}">{{iLgUnit}}</span></span></div>
+</div>
+<div style="display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap">
+<sc-if value="{{iLgNoteOn}}" hint-placeholder-val="{{ true }}"><div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 3px"><label for="lg-note" style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}">Note (optional)</label><input id="lg-note" value="{{iLgNote}}" onInput="{{iLgOnNote}}" onKeyDown="{{iLgKey}}" placeholder="Anything to remember" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722"></div></sc-if>
 <button id="lg-add-btn" onClick="{{iLgAddBtn}}" style="height: 32px; flex: none; padding: 0 14px; border: 0; border-radius: 8px; background: {{TK.t6E2F43}}; color: #FFFFFF; font-size: calc(13px * {{fsH}}); font-weight: 700">Add</button>
 </div>
 </div>
@@ -3013,16 +3015,18 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <sc-if value="{{ld.isMulti}}" hint-placeholder-val="{{ false }}"><button onClick="{{ld.dToggle}}" aria-expanded="{{ld.dExp}}" style="display: flex; align-items: center; gap: 6px; min-height: calc(36px * {{rowK}}); border: 0; border-top: 1px solid #F1EBDD; background: transparent; padding: 0; text-align: left; color: #2B2722"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: #8A8174; transform: {{ld.dChev}}"><path d="M6 9l6 6 6-6"></path></svg><span style="font-size: calc(13px * {{fsK}}); font-weight: 700">{{ld.label}}</span><span style="font-size: calc(12px * {{fsK}}); color: {{g7A}}">· {{ld.cnt}}</span><span style="margin-left: auto; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722; padding-right: 4px">{{ld.total}}</span></button></sc-if>
 <sc-if value="{{ld.showRows}}" hint-placeholder-val="{{ true }}">
 <sc-for list="{{ld.rows}}" as="lr3" hint-placeholder-count="2">
-<div style="display: flex; align-items: center; gap: 8px; min-height: calc(36px * {{rowK}}); border-top: 1px solid #F1EBDD; padding-left: {{lr3.indent}}px">
-<sc-if value="{{lr3.hasPre}}" hint-placeholder-val="{{ true }}"><span style="flex: none; width: calc(150px * {{fsK}}); font-size: calc(13px * {{fsK}}); font-weight: 700; color: #2B2722; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lr3.pre2}}</span></sc-if>
-<sc-if value="{{lr3.noEdit}}" hint-placeholder-val="{{ false }}"><span style="flex: 1; min-width: 0; font-size: calc(13.5px * {{fsK}}); color: #2B2722; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lr3.whatShow}}</span></sc-if>
-<sc-if value="{{lr3.canEdit}}" hint-placeholder-val="{{ true }}"><button onClick="{{lr3.toggleEd}}" aria-expanded="{{lr3.editing}}" aria-label="{{lr3.whatAria}}" style="flex: 1; min-width: 0; min-height: 32px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; gap: 6px; text-align: left; color: #2B2722"><span style="min-width: 0; font-size: calc(13.5px * {{fsK}}); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: {{lr3.whatC}}">{{lr3.whatShow}}</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9A8F7C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path></svg></button></sc-if>
-<sc-if value="{{lr3.editable}}" hint-placeholder-val="{{ true }}"><span style="display: flex; align-items: center; gap: 4px; flex: none"><span style="font-size: calc(12.5px * {{fsK}}); color: {{g6B}}">{{lr3.pre}}</span><label for="{{lr3.id}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Amount</label><input id="{{lr3.id}}" type="number" inputmode="decimal" min="0" value="{{lr3.amtVal}}" onChange="{{lr3.onAmt}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722; width: 90px; height: 28px; text-align: right"><span style="font-size: calc(12.5px * {{fsK}}); color: {{g6B}}; min-width: 40px">{{lr3.unit}}</span></span></sc-if>
-<sc-if value="{{lr3.notEdit}}" hint-placeholder-val="{{ false }}"><span style="flex: none; font-size: calc(13px * {{fsH}}); color: #2B2722">{{lr3.amtTxt}}</span></sc-if>
-<button onClick="{{lr3.remove}}" title="{{lr3.removeLbl}}" style="height: 28px; flex: none; border: 0; background: transparent; padding: 0 4px; font-size: calc(12px * {{fsH}}); font-weight: 600; color: #9A4A3A">{{lr3.removeLbl}}</button>
+<div style="display: flex; align-items: center; gap: 8px; min-height: calc(34px * {{rowK}}); border-top: 1px solid #F1EBDD; padding-left: {{lr3.indent}}px">
+<sc-if value="{{lr3.hasPre}}" hint-placeholder-val="{{ true }}"><span style="flex: 0 1 auto; max-width: calc(170px * {{fsK}}); min-width: 0; font-size: calc(13px * {{fsK}}); font-weight: 700; color: #2B2722; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lr3.pre2}}</span></sc-if>
+<sc-if value="{{lr3.noEdit}}" hint-placeholder-val="{{ false }}"><span style="flex: 1; min-width: 0; font-size: calc(12.5px * {{fsK}}); color: {{g7A}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lr3.whatShow}}</span></sc-if>
+<sc-if value="{{lr3.canEdit}}" hint-placeholder-val="{{ true }}"><button onClick="{{lr3.toggleEd}}" aria-expanded="{{lr3.editing}}" aria-label="{{lr3.whatAria}}" style="flex: 1; min-width: 0; min-height: 30px; border: 0; background: transparent; padding: 0; display: flex; align-items: center; gap: 8px; text-align: left; color: #2B2722"><span style="min-width: 0; font-size: calc(12.5px * {{fsK}}); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: {{lr3.whatC}}">{{lr3.whatShow}}</span><span style="flex: 1"></span><span style="flex: none; font-size: calc(13.5px * {{fsK}}); font-weight: 700; color: #2B2722; white-space: nowrap">{{lr3.amtTxt}}</span></button></sc-if>
+<sc-if value="{{lr3.noEdit}}" hint-placeholder-val="{{ false }}"><span style="flex: none; font-size: calc(13.5px * {{fsK}}); font-weight: 700; color: #2B2722; white-space: nowrap">{{lr3.amtTxt}}</span></sc-if>
+<button onClick="{{lr3.remove}}" aria-label="{{lr3.delAria}}" title="{{lr3.delAria}}" style="height: 28px; min-width: 28px; flex: none; border: 0; border-radius: 7px; background: {{lr3.delBg}}; padding: 0 {{lr3.delPad}}px; display: flex; align-items: center; justify-content: center; gap: 4px; font-size: calc(12px * {{fsH}}); font-weight: 700; color: {{lr3.delFg}}"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg>{{lr3.delTxt}}</button>
 </div>
+<sc-if value="{{lr3.hasNote}}" hint-placeholder-val="{{ false }}"><div style="padding: 0 36px 6px {{lr3.noteIndent}}px; margin-top: -4px; font-size: calc(12px * {{fsK}}); font-style: italic; color: {{g7A}}; overflow-wrap: anywhere">{{lr3.noteTxt}}</div></sc-if>
 <sc-if value="{{lr3.editing}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; padding: 2px 0 10px">
+<sc-if value="{{lr3.editable}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 3px"><label for="{{lr3.id}}" style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}">Amount</label><span style="display: flex; align-items: center; gap: 4px"><span style="font-size: calc(12.5px * {{fsK}}); color: {{g6B}}">{{lr3.pre}}</span><input id="{{lr3.id}}" type="text" inputmode="decimal" onFocus="{{selAll}}" value="{{lr3.amtVal}}" onChange="{{lr3.onAmt}}" onKeyDown="{{lr3.edKey}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722; width: 96px; text-align: right"><span style="font-size: calc(12.5px * {{fsK}}); color: {{g6B}}">{{lr3.unitW}}</span></span></div></sc-if>
+<sc-if value="{{lr3.edHasN}}" hint-placeholder-val="{{ false }}"><div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 3px"><label for="{{lr3.edNId}}" style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}">Note</label><input id="{{lr3.edNId}}" value="{{lr3.edN}}" placeholder="Optional" onChange="{{lr3.onEdN}}" onKeyDown="{{lr3.edKey}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722"></div></sc-if>
 <sc-if value="{{lr3.edHasW}}" hint-placeholder-val="{{ false }}"><div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 3px"><label for="{{lr3.edWId}}" style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}">What</label><input id="{{lr3.edWId}}" value="{{lr3.edW}}" onChange="{{lr3.onEdW}}" onKeyDown="{{lr3.edKey}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722"></div></sc-if>
 <sc-if value="{{lr3.edHasL}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 3px"><label for="{{lr3.edLId}}" style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}">Label</label><select id="{{lr3.edLId}}" value="{{lr3.edL}}" onChange="{{lr3.onEdL}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722"><sc-for list="{{lr3.edLOpts}}" as="lo" hint-placeholder-count="3"><option value="{{lo.v}}">{{lo.l}}</option></sc-for></select></div></sc-if>
 <div style="display: flex; flex-direction: column; gap: 3px"><label for="{{lr3.edTId}}" style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}">Time</label><input id="{{lr3.edTId}}" type="time" value="{{lr3.edT}}" onChange="{{lr3.onEdT}}" onKeyDown="{{lr3.edKey}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722"></div>
@@ -7963,6 +7967,17 @@ class Component extends DCLogic {
     });
     if (changed) { this._hlGoals = out; this.setState({ goals: out, nextId: n }); }
   }
+  // Day page "Log": adds to the day, with an optional note. Logged now, so it gets the time too.
+  growDayAdd(g, D, rawAmt, rawNote) {
+    const amt = rawAmt !== undefined ? rawAmt : ((this.state.growLogDraft || {})[g.id] || ''), note = String(rawNote !== undefined ? rawNote : ((this.state.growNoteDraft || {})[g.id] || '')).trim();
+    const v = this.numParse(g, amt); if (!(v > 0)) { this.setError('Add an amount first.'); return; }
+    const clr = { growPanel: null, growLogDraft: Object.assign({}, this.state.growLogDraft || {}, { [g.id]: '' }), growNoteDraft: Object.assign({}, this.state.growNoteDraft || {}, { [g.id]: '' }) };
+    if (this.goalHasTotal(g, D)) { this.goalAddHand(g, D, v); this.setState(clr); return; }
+    const n = this.state.nextId, r2 = (q) => Math.round(q * 100) / 100;
+    const e = Object.assign({ id: 'hl' + n, d: D, v: v }, D === 0 ? { t: this.nowMin() } : {}, note ? { n: note } : {});
+    this.setState(Object.assign(clr, { nextId: n + 1, goals: this.state.goals.map(x => x.id !== g.id ? x : Object.assign({}, x, { logs: Object.assign({}, x.logs || {}, { [D]: r2(((x.logs || {})[D] || 0) + v) }), hlog: (x.hlog || []).concat([e]) })) }));
+    this.setToast('Logged ' + this.numFmt(g, v) + '.');
+  }
   goalAddHand(g, d, q) {
     this.setState({ goals: this.state.goals.map(x => {
       if (x.id !== g.id) return x;
@@ -8283,7 +8298,19 @@ class Component extends DCLogic {
   }
   trkSum(g, d) { return (g.tlog || []).reduce((a, e) => a + (e.d === d ? (+e.v || 0) : 0), 0); }
   trkNum(v, money) { const x = +v || 0; if (money) { const c = Math.round(x * 100) / 100; return c % 1 ? c.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : c.toLocaleString('en-US'); } return (Math.round(x * 10) / 10).toLocaleString('en-US'); }
-  trkFmt(g, v) { const u = String(g.unit || '').trim(), t = this.trkNum(v, u === '$'); return u === '$' ? '$' + t : (u ? t + ' ' + u : t); }
+  // Number type: how a goal's amounts look and what can be typed. Old goals guess from the unit.
+  ntypeOf(g) { if (g && g.ntype) return g.ntype; const u = String((g && g.unit) || '').trim().toLowerCase();
+    if (u === '$' || /dollar|usd|\$/.test(u)) return 'money'; if (/^(min|mins|minutes?|hrs?|hours?)$/.test(u)) return 'time';
+    if (/^(lbs?|pounds?|kgs?|kilos?|miles?|mi|km|kilometers?|inches|in|cm|%)$/.test(u)) return 'dec'; return 'int'; }
+  numTxt(g, v) { const t = this.ntypeOf(g), n = +v || 0;
+    if (t === 'money') return (n < 0 ? '-' : '') + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    if (t === 'time') return this.fmtDur(Math.round(n));
+    if (t === 'dec') return n.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+    return Math.round(n).toLocaleString('en-US'); }
+  numFmt(g, v) { const t = this.ntypeOf(g), u = String((g && g.unit) || '').trim(), x = this.numTxt(g, v); return t === 'money' || t === 'time' || !u || u === '$' ? x : x + ' ' + u; }
+  numUnitWord(g) { const t = this.ntypeOf(g), u = String((g && g.unit) || '').trim(); return t === 'money' || u === '$' ? '' : t === 'time' ? 'min' : u; }
+  numParse(g, str) { const t = this.ntypeOf(g); let v = parseFloat(String(str || '').replace(/[$,\s]/g, '')); if (!(v >= 0)) return NaN; if (t === 'int') v = Math.round(v); else if (t === 'money') v = Math.round(v * 100) / 100; else if (t === 'time') v = Math.round(v); return v; }
+  trkFmt(g, v) { if (g && g.ntype) return this.numFmt(g, v); const u = String(g.unit || '').trim(), t = this.trkNum(v, u === '$'); return u === '$' ? '$' + t : (u ? t + ' ' + u : t); }
   trkTotalTxt(g, v) { const u = String(g.unit || '').trim(); return g.daily ? (u === '$' ? '$' : '') + this.trkNum(v, u === '$') + ' / ' + this.trkFmt(g, g.daily) : this.trkFmt(g, v); }
   trkStatus(g, v, logged) {
     const goal = +g.daily || 0;
@@ -11520,12 +11547,13 @@ class Component extends DCLogic {
         else if (LR.mode === 'custom') { lo = typeof LR.from === 'number' ? LR.from : -27; hi = typeof LR.to === 'number' ? Math.min(0, LR.to) : 0; if (lo > hi) { const x = lo; lo = hi; hi = x; } lPer = 'Custom'; }
         else { lo = -29; hi = 0; lPer = 'Last 30 days'; }
         const unit = String(g.unit || (k === 'break' ? (g.unit || 'times') : '')).trim();
-        const fmt = (v) => k === 'track' ? this.trkFmt(g, v) : (Math.round(v * 100) / 100).toLocaleString('en-US') + (unit ? ' ' + unit : '');
+        const fmt = (v) => k === 'track' ? this.trkFmt(g, v) : this.numFmt(Object.assign({}, g, { unit: unit }), v);
+        const fmtA = (v) => k === 'track' ? this.trkFmt(g, v) : this.numTxt(g, v);
         const updG = (fn) => this.setState({ goals: this.state.goals.map(x => x.id === g.id ? Object.assign({}, x, fn(x)) : x) });
         const dayLbl = (d) => { const dt = this.dateFor(d); return (d === 0 ? 'Today · ' : d === -1 ? 'Yesterday · ' : '') + this.DAYS[dt.getDay()] + ', ' + this.MONTHS[dt.getMonth()] + ' ' + dt.getDate() + (dt.getFullYear() !== new Date().getFullYear() ? ', ' + dt.getFullYear() : ''); };
         const days = {};
         const add = (d, row) => { if (d < lo || d > hi || d > 0) return; (days[d] = days[d] || []).push(row); };
-        const numIn = (val, fn) => ({ editable: true, amtVal: String(val), onAmt: (e) => { const v = parseFloat(String(e.target.value).replace(/,/g, '')); if (v >= 0) fn(v); } });
+        const numIn = (val, fn) => ({ editable: true, amtVal: k === 'track' ? String(val) : this.numTxt(g, val).replace(/^\$/, ''), onAmt: (e) => { const v = k === 'track' ? parseFloat(String(e.target.value).replace(/[$,]/g, '')) : this.numParse(g, e.target.value); if (v >= 0) fn(v); } });
         const tm = (e) => typeof e.t === 'number' ? this.fmtClock(e.t, false) : '';
         const r2 = (q) => Math.round(q * 100) / 100;
         // One row per timed entry, plus an "Earlier" row for any amount logged before entries had times.
@@ -11536,11 +11564,11 @@ class Component extends DCLogic {
           const rest = r2(T - S);
           const lump = es.length ? rest : T;
           if (rest > 0 || !es.length) add(d, Object.assign({ what: '', unit: unit, val: lump, removeLbl: 'Delete',
-            ed: lump > 0 ? { key: 'hr' + d, t: undefined, set: (p2) => { if (typeof p2.t !== 'number') return; const n6 = this.state.nextId; this.setState({ nextId: n6 + 1, iLgEd: 'hlhl' + n6 }); updG(x => ({ hlog: (x.hlog || []).concat([{ id: 'hl' + n6, d: d, v: lump, t: p2.t }]) })); } } : null,
+            ed: lump > 0 ? { key: 'hr' + d, t: undefined, hasN: true, n: '', set: (p2) => { if (typeof p2.t !== 'number' && !p2.n) return; const n6 = this.state.nextId; this.setState({ nextId: n6 + 1, iLgEd: 'hlhl' + n6 }); updG(x => ({ hlog: (x.hlog || []).concat([Object.assign({ id: 'hl' + n6, d: d, v: lump }, typeof p2.t === 'number' ? { t: p2.t } : {}, p2.n ? { n: p2.n } : {})]) })); } } : null,
             remove: () => updG(x => es.length ? { logs: setDay(x, S) } : { logs: setDay(x, 0), hlog: (x.hlog || []).filter(y => y.d !== d) }) },
             numIn(es.length ? rest : T, (n) => updG(x => ({ logs: setDay(x, S + n) })))));
-          es.forEach(e => add(d, Object.assign({ what: tm(e), unit: unit, val: +e.v || 0, removeLbl: 'Delete',
-            ed: { key: 'hl' + e.id, t: e.t, set: (p2) => updG(x => ({ hlog: (x.hlog || []).map(y => y.id === e.id ? Object.assign({}, y, p2) : y) })) },
+          es.forEach(e => add(d, Object.assign({ what: tm(e), unit: unit, val: +e.v || 0, removeLbl: 'Delete', note: e.n || '',
+            ed: { key: 'hl' + e.id, t: e.t, hasN: true, n: e.n || '', set: (p2) => updG(x => ({ hlog: (x.hlog || []).map(y => y.id === e.id ? Object.assign({}, y, p2) : y) })) },
             remove: () => updG(x => ({ hlog: (x.hlog || []).filter(y => y.id !== e.id), logs: setDay(x, ((x.logs || {})[d] || 0) - (+e.v || 0)) })) },
             numIn(e.v, (n) => updG(x => ({ hlog: (x.hlog || []).map(y => y.id === e.id ? Object.assign({}, y, { v: n }) : y), logs: setDay(x, ((x.logs || {})[d] || 0) + n - (+e.v || 0)) }))))));
         };
@@ -11569,15 +11597,21 @@ class Component extends DCLogic {
             ed: { key: 'tl' + e.id, t: e.t, w: e.w || '', l: e.l || '', hasW: true, set: (p2) => updG(x => ({ tlog: (x.tlog || []).map(y => y.id === e.id ? Object.assign({}, y, p2) : y) })) },
             remove: () => updG(x => ({ tlog: (x.tlog || []).filter(y => y.id !== e.id) })) }, numIn(e.v, (n) => updG(x => ({ tlog: (x.tlog || []).map(y => y.id === e.id ? Object.assign({}, y, { v: n }) : y) }))))));
         } else {
-          (g.entries || []).forEach(e => add(e.d, Object.assign({ what: tm(e), unit: unit, val: e.v, removeLbl: 'Delete',
-            ed: { key: 'en' + e.d, t: e.t, set: (p2) => updG(x => ({ entries: (x.entries || []).map(y => y.d === e.d ? Object.assign({}, y, p2) : y) })) },
+          (g.entries || []).forEach(e => add(e.d, Object.assign({ what: tm(e), unit: unit, val: e.v, removeLbl: 'Delete', note: e.n || '',
+            ed: { key: 'en' + e.d, t: e.t, hasN: true, n: e.n || '', set: (p2) => updG(x => ({ entries: (x.entries || []).map(y => y.d === e.d ? Object.assign({}, y, p2) : y) })) },
             remove: () => updG(x => ({ entries: (x.entries || []).filter(y => y.d !== e.d) })) }, numIn(e.v, (n) => updG(x => ({ entries: (x.entries || []).map(y => y.d === e.d ? Object.assign({}, y, { v: n }) : y) }))))));
         }
         const dl0 = Object.keys(days).map(Number).sort((a, b) => b - a).map(d => {
           const rows = days[d].map((r, ri) => { const ed = r.ed, open = !!ed && s.iLgEd === ed.key, rid = 'lg-' + g.id + '-' + d + '-' + ri;
             const hm = ed && typeof ed.t === 'number' ? String(Math.floor(ed.t / 60)).padStart(2, '0') + ':' + String(ed.t % 60).padStart(2, '0') : '';
             const close = () => this.setState({ iLgEd: null });
+            const askDel = s.iLgDelAsk === rid;
             return Object.assign({ editable: false, amtTxt: '', pre: '', id: rid }, r, { notEdit: !r.editable, canEdit: !!ed, noEdit: !ed, editing: open,
+              amtTxt: k === 'track' && r.amtTxt ? r.amtTxt : fmtA(+r.val || 0), unitW: k === 'track' ? r.unit : this.numUnitWord(Object.assign({}, g, { unit: unit })), pre: k === 'track' ? (r.pre || '') : (this.ntypeOf(g) === 'money' ? '$' : ''),
+              hasNote: !!String(r.note || '').trim(), noteTxt: r.note || '', noteIndent: (r.indent || 0) + 2,
+              edHasN: !!(ed && ed.hasN), edN: ed ? ed.n || '' : '', edNId: rid + '-n', onEdN: (e) => { if (ed) ed.set({ n: String(e.target.value || '').trim() }); },
+              delAria: askDel ? 'Tap again to delete' : (r.removeLbl || 'Delete'), delTxt: askDel ? 'Delete?' : '', delPad: askDel ? 8 : 0, delBg: askDel ? '#FBE9E4' : 'transparent', delFg: askDel ? '#9A4A3A' : '#A0877C',
+              remove: () => { if (this.state.iLgDelAsk !== rid) { this.setState({ iLgDelAsk: rid }); clearTimeout(this._lgDelT); this._lgDelT = setTimeout(() => { if (this.state.iLgDelAsk === rid) this.setState({ iLgDelAsk: null }); }, 4000); return; } this.setState({ iLgDelAsk: null }); r.remove(); },
               whatShow: r.what || (ed ? 'add time' : ''), whatC: r.what ? '#2B2722' : '#A89E8E',
               whatAria: ed ? (r.what ? 'Edit ' + r.what : 'Add a time to this entry') : r.what, toggleEd: () => this.setState({ iLgEd: open ? null : ed.key }),
               edHasW: !!(ed && ed.hasW), edHasL: !!(ed && ed.hasW && (g.labels || []).length), edW: ed ? ed.w || '' : '', edT: hm, edL: ed ? ed.l || '' : '',
@@ -11621,7 +11655,7 @@ class Component extends DCLogic {
         const setA = (p2) => this.setState({ iLgAdd: Object.assign({}, A, (this.state.iLgAdd && this.state.iLgAdd.gid === g.id) ? this.state.iLgAdd : {}, p2) });
         return {
           iLgOn: true,
-          iLgRanges: [['week', 'Week'], ['month', 'Month'], ['7d', '7 days'], ['30d', '30 days'], ['12m', '12 months'], ['custom', 'Custom']].map(o => { const sel = LR.mode === o[0]; return { label: o[1], checked: sel ? 'true' : 'false', bg: sel ? '#FFFFFF' : 'transparent', fg: sel ? this.TK.t6E2F43 : '#6B6358', shadow: sel ? '0 1px 2px rgba(0,0,0,0.12)' : 'none', set: () => setLR(o[0] === 'custom' ? { mode: 'custom', from: Math.max(lo, -3650), to: Math.min(0, hi), shift: 0 } : { mode: o[0], shift: 0 }) }; }),
+          iLgRanges: [['week', 'Week'], ['month', 'Month'], ['7d', '7d'], ['30d', '30d'], ['12m', '12m'], ['custom', 'Custom']].map(o => { const sel = LR.mode === o[0]; return { label: o[1], checked: sel ? 'true' : 'false', bg: sel ? '#FFFFFF' : 'transparent', fg: sel ? this.TK.t6E2F43 : '#6B6358', shadow: sel ? '0 1px 2px rgba(0,0,0,0.12)' : 'none', set: () => setLR(o[0] === 'custom' ? { mode: 'custom', from: Math.max(lo, -3650), to: Math.min(0, hi), shift: 0 } : { mode: o[0], shift: 0 }) }; }),
           iLgStep: LR.mode === 'week' || LR.mode === 'month', iLgPrev: () => setLR({ shift: LR.shift + 1 }), iLgNext: () => setLR({ shift: Math.max(0, LR.shift - 1) }), iLgNextDis: LR.shift === 0,
           iLgPer: lPer + ' · ' + lmd(lo) + ' – ' + (hi >= 0 ? 'today' : lmd(hi)),
           iLgCustom: LR.mode === 'custom', iLgCFrom: iso(Math.max(lo, -3650)), iLgCTo: iso(Math.min(0, hi)), iLgCMax: iso(0),
@@ -11631,21 +11665,21 @@ class Component extends DCLogic {
           iLgFoldAll: () => { const p2 = {}; foldKeys.forEach(key => { p2[key] = !anyOpen; }); this.setState({ iLgFold: Object.assign({}, this.state.iLgFold || {}, { [g.id]: Object.assign({}, LF, p2) }) }); }, iLgNoneTxt: 'Nothing logged in this stretch.',
           iLgAddDate: iso(Math.min(0, A.d)), iLgOnDate: (e) => { if (e.target.value) setA({ d: Math.min(0, fromIso(e.target.value)) }); }, iLgToday: iso(0),
           iLgKey: (e) => { if (e.key !== 'Enter') return; e.preventDefault(); setTimeout(() => { try { const b = document.getElementById('lg-add-btn'); if (b) b.click(); } catch (er) {} }, 30); },
-          iLgTime: A.tm || '', iLgOnTime: (e) => setA({ tm: e.target.value }),
-          iLgAmt: A.amt, iLgOnAmt: (e) => setA({ amt: e.target.value }), iLgUnit: k === 'track' && unit === '$' ? '$' : unit,
+          iLgTime: A.tm || '', iLgOnTime: (e) => setA({ tm: e.target.value }), iLgNoteOn: k !== 'track', iLgNote: A.n || '', iLgOnNote: (e) => setA({ n: e.target.value }),
+          iLgAmt: A.amt, iLgOnAmt: (e) => setA({ amt: e.target.value }), iLgUnit: k === 'track' ? (unit === '$' ? '$' : unit) : (this.ntypeOf(g) === 'money' ? 'dollars' : this.numUnitWord(Object.assign({}, g, { unit: unit }))),
           iLgIsTrack: k === 'track', iLgWhat: A.what, iLgOnWhat: (e) => setA({ what: e.target.value }),
           iLgLabelVal: A.l, iLgLabelOpts: [{ v: '', l: 'No label' }].concat((g.labels || []).map(lb => ({ v: lb.l, l: lb.l }))), iLgOnLabel: (e) => setA({ l: e.target.value }), iLgHasLabels: k === 'track' && (g.labels || []).length > 0,
           iLgAddBtn: () => {
             const a2 = (this.state.iLgAdd && this.state.iLgAdd.gid === g.id) ? this.state.iLgAdd : A;
-            const v = parseFloat(String(a2.amt).replace(/,/g, '')); if (!(v >= 0) || String(a2.amt).trim() === '') { this.setError('Add an amount first.'); return; }
+            const v = k === 'track' ? parseFloat(String(a2.amt).replace(/[$,]/g, '')) : this.numParse(g, a2.amt); if (!(v >= 0) || String(a2.amt).trim() === '') { this.setError('Add an amount first.'); return; }
             const d = Math.min(0, a2.d || 0);
-            const tmv = /^(\d{1,2}):(\d{2})/.exec(a2.tm || ''); const tt = tmv ? (+tmv[1]) * 60 + (+tmv[2]) : null; const tO = tt === null ? {} : { t: tt };
+            const tmv = /^(\d{1,2}):(\d{2})/.exec(a2.tm || ''); const tt = tmv ? (+tmv[1]) * 60 + (+tmv[2]) : null; const nt = String(a2.n || '').trim(); const tO = Object.assign(tt === null ? {} : { t: tt }, nt && k !== 'track' ? { n: nt } : {});
             if (k === 'track') { const n5 = this.state.nextId; this.setState({ nextId: n5 + 1, iLgAdd: Object.assign({}, a2, { amt: '', what: '', tm: '' }) }); updG(x => ({ trkSet: true, tlog: (x.tlog || []).concat([Object.assign({ id: 'tl' + n5, d: d, v: v, w: String(a2.what || '').trim(), l: a2.l || '' }, tO)]) })); return; }
             if (k === 'reach') updG(x => ({ entries: (x.entries || []).filter(y => y.d !== d).concat([Object.assign({ d: d, v: v }, tO)]) }));
             else if (k === 'break' || !this.goalHasTotal(g, d)) { const n5 = this.state.nextId; this.setState({ nextId: n5 + 1 });
               updG(x => ({ logs: Object.assign({}, x.logs || {}, { [d]: r2(((x.logs || {})[d] || 0) + v) }), hlog: (x.hlog || []).concat([Object.assign({ id: 'hl' + n5, d: d, v: v }, tO)]) })); }
             else this.goalAddHand(g, d, v);
-            this.setState({ iLgAdd: Object.assign({}, a2, { amt: '', tm: '' }) });
+            this.setState({ iLgAdd: Object.assign({}, a2, { amt: '', tm: '', n: '' }) });
           },
           iLgAddTitle: k === 'reach' ? 'Add a check-in' : k === 'break' ? 'Add to a day' : 'Add an entry'
         };
@@ -11870,6 +11904,7 @@ class Component extends DCLogic {
             num('short', 'Day page name', hb ? hb.title : '', (v) => updHabit({ title: String(v || '').trim() ? v : (g.title || 'Habit') }), 'text'),
             num('daily', 'Daily goal', g.daily, (v) => { const n = Math.max(1, +v || 1); upd({ daily: n }); updHabit({ goal: n }); }),
             num('min', 'Still counts', g.minimum, (v) => upd({ minimum: Math.max(0, +v || 0) })),
+            sel2('ntype', 'Number type', this.ntypeOf(g), [['int', 'Whole number'], ['dec', 'Decimal'], ['money', 'Money ($)'], ['time', 'Time (minutes)']], (v) => upd({ ntype: v })),
             num('unit', 'Measured in', g.unit, (v) => { upd({ unit: v }); const isMin = /^min/i.test(v || '') || !v; updHabit(Object.assign({ unit: v }, isMin ? { perMin: 1 } : (/^steps?$/i.test(v) && hb && (hb.perMin || 1) === 1 ? { perMin: 100 } : {}))); }, 'text'),
             num('quick', 'Quick-add', g.quick, (v) => upd({ quick: Math.max(1, +v || 1) })),
             num('startday', 'Start', toISO(typeof g.startDay === 'number' ? g.startDay : 0), (v) => { if (v) upd({ startDay: fromISO(v) }); }, 'date')
@@ -12021,6 +12056,7 @@ class Component extends DCLogic {
           iTkLabels: days.map(x => ({ pct: (((x.d + 13) * 20 + 10) / 280 * 100).toFixed(2), t: this.DSHORT[this.dowFor(x.d)].charAt(0) })),
           iTkAria: 'Daily totals for the last 14 days. ' + stats.map(x => x.big + ' ' + x.small).join('. '),
           iFields: [
+            sel2('ntype', 'Number type', this.ntypeOf(g), [['int', 'Whole number'], ['dec', 'Decimal'], ['money', 'Money ($)'], ['time', 'Time (minutes)']], (v) => upd({ ntype: v })),
             num('unit', 'Measured in', g.unit, (v) => upd({ unit: v }), 'text'),
             num('daily', 'Daily goal', g.daily || 0, (v) => upd({ daily: Math.max(0, +v || 0) })),
             sel2('aim', 'The goal means', g.aim || 'atLeast', [['atLeast', 'Reach at least this'], ['atMost', 'Stay at or under this']], (v) => upd({ aim: v })),
@@ -12087,6 +12123,7 @@ class Component extends DCLogic {
           iLogKey: (e) => { if (e.key === 'Enter') { this.state.iLogDraft = e.target.value; logNow(); } },
           iLog: logNow,
           iFields: [
+            sel2('ntype', 'Number type', this.ntypeOf(g), [['int', 'Whole number'], ['dec', 'Decimal'], ['money', 'Money ($)'], ['time', 'Time (minutes)']], (v) => upd({ ntype: v })),
             num('unit', 'Measured in', g.unit, (v) => upd({ unit: v }), 'text'),
             num('by', 'By', toISO(tgtD), (v) => { if (v) upd({ target: fromISO(v) }); }, 'date'),
             num('startday', 'Start', toISO(startD), (v) => { if (v) upd({ startDay: fromISO(v) }); }, 'date'),
@@ -12105,6 +12142,7 @@ class Component extends DCLogic {
       const isTasksR = k === 'reach' && g.measure !== 'number';
       {
         const TIP = {
+          ntype: 'How amounts look and what you can type. Whole number: 10,000. Decimal: 199.5. Money: $1,250.00. Time: minutes, shown as 1h 30m.',
           short: 'A shorter name for the Day page, where space is tight.',
           min: 'A smaller amount that still counts as showing up. Days at or above it keep your streak going, even if you miss the full goal.',
           quick: 'How much the + button on the Day page adds with one tap.',
@@ -14205,8 +14243,9 @@ class Component extends DCLogic {
           hasLogged: logged > 0 || hasTot, unitWord: unit, logId: 'glg-' + g.id, logPh: /steps?/i.test(unit) ? 'e.g. 2500' : 'amount',
           logDraft: (s.growLogDraft || {})[g.id] || '',
           onLogDraft: (e) => { const v = e.target.value; this.setState({ growLogDraft: Object.assign({}, this.state.growLogDraft || {}, { [g.id]: v }) }); },
-          logAdd: () => { const v = parseFloat(String(((this.state.growLogDraft || {})[g.id]) || '').replace(/,/g, '')); if (!(v > 0)) return; this.goalAddHand(g, D, v); this.setState({ growPanel: null, growLogDraft: Object.assign({}, this.state.growLogDraft || {}, { [g.id]: '' }) }); this.setToast('Logged ' + fmtN(v) + ' ' + unit + '.'); },
-          logKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); const v = parseFloat(String(e.target.value || '').replace(/,/g, '')); if (!(v > 0)) return; this.goalAddHand(g, D, v); this.setState({ growPanel: null, growLogDraft: Object.assign({}, this.state.growLogDraft || {}, { [g.id]: '' }) }); } },
+          logAdd: () => this.growDayAdd(g, D),
+          logKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.growDayAdd(g, D, /^glg-/.test(e.target.id || '') ? e.target.value : undefined, /^gln-/.test(e.target.id || '') ? e.target.value : undefined); } else if (e.key === 'Escape') this.setState({ growPanel: null }); },
+          noteId: 'gln-' + g.id, noteDraft: (s.growNoteDraft || {})[g.id] || '', onNoteDraft: (e) => this.setState({ growNoteDraft: Object.assign({}, this.state.growNoteDraft || {}, { [g.id]: e.target.value }) }),
           logClear: () => { if (hasTot) this.goalSetTotal(g, D, null); else setLog(g, 0); },
           repText: rp && rp.dows && rp.dows.length ? 'Repeats ' + dowsText(rp.dows) + ' at ' + this.fmtTime(rp.start, false) + ' · ' + this.fmtDur(rp.mins || hb.chunk) : 'Does not repeat',
           repOn: !!(rp && rp.dows && rp.dows.length), repEditing: editing, repClosed: !editing,
@@ -14224,8 +14263,39 @@ class Component extends DCLogic {
         const n = g.logs && typeof g.logs[D] === 'number' ? g.logs[D] : 0;
         return { id: g.id, title: g.title, unit: g.unit || 'times', count: String(n), canLog: D <= 0, notLog: D > 0,
           line: g.mode === 'free' ? 'Aiming for ' + (g.aimFree || 0) + ' free days a week' : 'Limit ' + (g.limit || 0) + ' a week',
-          minus: () => setLog(g, n - 1), plus: () => setLog(g, n + 1) };
+          minus: () => setLog(g, n - 1), plus: () => setLog(g, n + 1),
+          ...(() => { const es = (g.hlog || []).filter(e => e.d === D), last = es[es.length - 1], nt = (last && last.n) || '', open = s.growNoteOpen === g.id;
+            const save = (val) => { const v2 = String(val || '').trim(); this.setState({ growNoteOpen: null, goals: this.state.goals.map(x => { if (x.id !== g.id) return x; const hl = (x.hlog || []).slice(); let idx = -1; hl.forEach((e, ix) => { if (e.d === D) idx = ix; });
+              if (idx >= 0) hl[idx] = Object.assign({}, hl[idx], { n: v2 }); else hl.push({ id: 'hl' + this.state.nextId, d: D, v: n, n: v2 }); return Object.assign({}, x, { hlog: hl }); }), nextId: this.state.nextId + 1 }); };
+            return { canNote: D <= 0 && n > 0, noteOpen: open && n > 0, hasNote: !open && !!nt && n > 0, noteTxt: nt, noteVal: (s.growKNote && s.growKNote.id === g.id) ? s.growKNote.v : nt, onNoteIn: (e) => this.setState({ growKNote: { id: g.id, v: e.target.value } }), noteId: 'gkn-' + g.id, noteFg: nt ? this.TK.t6E2F43 : '#A0877C', noteAria: nt ? 'Edit note' : 'Add a note',
+              noteToggle: () => { this.setState({ growNoteOpen: open ? null : g.id, growKNote: null }); setTimeout(() => { try { const el = document.getElementById('gkn-' + g.id); if (el) el.focus(); } catch (e) {} }, 60); },
+              noteKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); save(e.target.value); } else if (e.key === 'Escape') this.setState({ growNoteOpen: null }); },
+              noteSave: () => { const k2 = this.state.growKNote; save(k2 && k2.id === g.id ? k2.v : nt); } }; })() };
       });
+      const growReach = D <= 0 ? (s.goals || []).filter(g => (g.kind || 'reach') === 'reach' && g.measure === 'number' && g.status === 'active' && !(typeof g.startDay === 'number' && g.startDay > D)).map(g => {
+        const ents = (g.entries || []).filter(e => e.d <= D).slice().sort((a, b) => a.d - b.d), last = ents[ents.length - 1];
+        const st = +g.start || 0, gv = +g.goalV || 0, cur = last ? +last.v : st, up = gv > st, span = Math.abs(gv - st) || 1;
+        const pct = Math.max(0, Math.min(100, Math.round((up ? cur - st : st - cur) / span * 100))), left = up ? gv - cur : cur - gv, met = left <= 0;
+        const ld = last ? this.dateFor(last.d) : null, todayE = ents.find(e => e.d === D);
+        const open = !!(s.growPanel && s.growPanel.id === g.id && s.growPanel.mode === 'reach');
+        const save = (amt, nt) => { const v = this.numParse(g, amt); if (!(v >= 0) || String(amt || '').trim() === '') { this.setError('Add a number first.'); return; } const n2 = String(nt || '').trim();
+          this.setState({ growPanel: null, growReachDraft: Object.assign({}, this.state.growReachDraft || {}, { [g.id]: {} }), goals: this.state.goals.map(x => x.id !== g.id ? x : Object.assign({}, x, { entries: (x.entries || []).filter(y => y.d !== D).concat([Object.assign({ d: D, v: v }, D === 0 ? { t: this.nowMin() } : {}, n2 ? { n: n2 } : {})]) })) });
+          this.setToast('Logged ' + this.numFmt(g, v) + '.'); };
+        const DR = (s.growReachDraft || {})[g.id] || {};
+        const rd = () => { const d2 = (this.state.growReachDraft || {})[g.id] || {}, a = document.getElementById('grv-' + g.id), b = document.getElementById('grn-' + g.id); return [d2.v !== undefined ? d2.v : (a ? a.value : ''), d2.n !== undefined ? d2.n : (b ? b.value : '')]; };
+        const setDR = (p2) => this.setState({ growReachDraft: Object.assign({}, this.state.growReachDraft || {}, { [g.id]: Object.assign({}, ((this.state.growReachDraft || {})[g.id]) || {}, p2) }) });
+        return { id: g.id, title: g.title || 'Finish line', pct: pct, fill: this.TK.t6E2F43,
+          sum: met ? 'You made it!' : up ? this.numFmt(g, cur) + ' of ' + this.numFmt(g, gv) : this.numFmt(g, left) + ' to go',
+          line: last && !last.isStart ? 'Last: ' + this.numFmt(g, cur) + ' · ' + (last.d === 0 ? 'today' : last.d === -1 ? 'yesterday' : this.MONTHS[ld.getMonth()].slice(0, 3) + ' ' + ld.getDate()) + (up && !met ? ' · ' + this.numFmt(g, left) + ' to go' : '') : 'Started at ' + this.numFmt(g, st),
+          noPanel: !open, panel: open, valId: 'grv-' + g.id, noteId: 'grn-' + g.id, unitW: this.numUnitWord(g), pre: this.ntypeOf(g) === 'money' ? '$' : '',
+          valDraft: DR.v !== undefined ? DR.v : (todayE ? this.numTxt(g, todayE.v).replace(/^\$/, '').replace(/,/g, '') : ''), noteDraft: DR.n !== undefined ? DR.n : (todayE ? todayE.n || '' : ''), onVal: (e) => setDR({ v: e.target.value }), onNote: (e) => setDR({ n: e.target.value }), btnLbl: todayE ? 'Update today' : 'Log',
+          aria: (g.title || 'Finish line') + '. ' + (met ? 'Reached.' : this.numFmt(g, Math.abs(left)) + ' to go.'),
+          openLog: () => { this.setState({ growPanel: { id: g.id, mode: 'reach' }, growReachDraft: Object.assign({}, this.state.growReachDraft || {}, { [g.id]: {} }) }); setTimeout(() => { try { const el = document.getElementById('grv-' + g.id); if (el) el.focus(); } catch (e) {} }, 60); },
+          close: () => this.setState({ growPanel: null }),
+          saveBtn: () => { const r = rd(); save(r[0], r[1]); },
+          key: (e) => { if (e.key === 'Enter') { e.preventDefault(); const r = rd(); save(r[0], r[1]); } else if (e.key === 'Escape') this.setState({ growPanel: null }); },
+          openGoal: () => this.setState({ view: 'goals', selGoal: g.id, iTab: 'progress', iSetup: false, sel: null, mobilePage: (this.state.vw || 1194) < 900 ? 'right' : this.state.mobilePage }) };
+      }) : [];
       const growTrack = D <= 0 ? (s.goals || []).filter(g => g.kind === 'track' && g.status === 'active' && !(typeof g.startDay === 'number' && g.startDay > D)).map(g => {
         const v = this.trkSum(g, D), logged = (g.tlog || []).some(e => e.d === D), st = this.trkStatus(g, v, logged);
         return { id: g.id, title: g.title || 'Tracker', total: this.trkTotalTxt(g, v), hasGoal: !!g.daily, pct: st.pct, bar: st.bar, fg: st.over ? this.TK.t6E2F43 : '#2B2722', line: st.line,
@@ -14233,11 +14303,11 @@ class Component extends DCLogic {
           open: () => this.setState({ view: 'goals', selGoal: g.id, iTab: 'progress', iSetup: false, sel: null, trkDraft: null, trkDay: Object.assign({}, this.state.trkDay || {}, { [g.id]: D }), mobilePage: (this.state.vw || 1194) < 900 ? 'right' : this.state.mobilePage }) };
       }) : [];
       return Object.assign(out, {
-        growTrack: growTrack, hasGrowTrack: growTrack.length > 0,
+        growTrack: growTrack, hasGrowTrack: growTrack.length > 0, growReach: growReach, hasGrowReach: growReach.length > 0,
         dtGrow: dayTab === 'grow', dtSchool: dayTab === 'school', dtMeals: dayTab === 'meals', dtJournal: dayTab === 'journal',
         dtShowStats: dayTab === 'list' || dayTab === 'done',
         dtMakers: makers, dtHasMakers: makers.length > 0, dtMkOpen: !!s.growMkOpen, dtMkOpenA: s.growMkOpen ? 'true' : 'false', dtMkChev: s.growMkOpen ? 'none' : 'rotate(-90deg)', dtMkToggle: () => this.setState({ growMkOpen: !this.state.growMkOpen }), dtMkSummary: makers.filter(m => m.when === 'done').length + ' of ' + makers.length + ' done', dtNoRings: intentRings.length === 0,
-        dtGrowEmpty: !growBuild.length && !growBreak.length && !growTrack.length,
+        dtGrowEmpty: !growBuild.length && !growBreak.length && !growTrack.length && !growReach.length,
         growBuild: growBuild, hasGrowBuild: growBuild.length > 0, growBreak: growBreak, hasGrowBreak: growBreak.length > 0,
         growDayWord: D === 0 ? 'today' : D === 1 ? 'tomorrow' : 'on ' + this.DAYS[this.dowFor(D)],
         dtOpenGrow: () => this.setState({ view: 'goals', selGoal: '__glance', sel: null }),
