@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 10:21 PM';</script>
+<script>window.__plannerBuild = 'Dec 28, 10:28 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2216,11 +2216,8 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 </sc-if>
 <sc-if value="{{weekNotPlacing}}" hint-placeholder-val="{{ true }}">
-<div style="min-height: 44px; flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px">
-<span style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 1px">
-<span style="font-family: {{TK.fHead}}; font-style: italic; font-size: calc(17px * {{fsH}}); color: {{TK.t6E2F43}}; line-height: 1.2">Which days have room for my tasks?</span>
-<span style="font-size: calc(11.5px * {{fsK}}); color: {{g7A}}; line-height: 1.35">Drag tasks between days. Tap one to edit it.</span>
-</span>
+<div style="flex: none; display: flex; align-items: center; gap: 10px">
+<span style="flex: 1 1 0; min-width: 110px; font-family: {{TK.fHead}}; font-style: italic; font-size: calc(16px * {{fsH}}); color: {{TK.t6E2F43}}; line-height: 1.2">Which days have room for my tasks?</span>
 <div role="radiogroup" aria-label="Days to show" style="display: flex; flex: none; gap: 2px; background: #EFE7D6; border-radius: 8px; padding: 2px">
 <sc-for list="{{weekShowBtns}}" as="wb" hint-placeholder-count="3">
 <button role="radio" aria-checked="{{wb.checked}}" onClick="{{wb.set}}" style="min-height: 26px; padding: 3px 9px; border: 0; border-radius: 6px; background: {{wb.bg}}; color: {{wb.fg}}; font-size: calc(11px * {{fsH}}); font-weight: 700; box-shadow: {{wb.shadow}}; white-space: nowrap">{{wb.label}}</button>
@@ -2231,14 +2228,14 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <sc-if value="{{weekNoDays}}" hint-placeholder-val="{{ false }}">
 <div style="padding: 24px; text-align: center; font-size: calc(14px * {{fsK}}); color: {{g6B}}; background: #FFFDF7; border-radius: 10px">No days left in this week. Use the arrow to look at next week, or show the whole week.</div>
 </sc-if>
-<div class="scrollbox" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding: 2px 4px 2px 2px">
+<div class="scrollbox" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; padding: 2px 4px 2px 2px">
 <sc-for list="{{weekCols}}" as="wc" hint-placeholder-count="7">
-<div id="{{wc.rowId}}" onDragOver="{{allowDrop}}" onDrop="{{wc.drop}}" style="flex: none; display: flex; gap: 10px; min-height: 62px; box-sizing: border-box; padding: 8px 10px 8px 6px; border-radius: 10px; background: {{wc.bg}}; box-shadow: {{wc.ring}}">
+<div id="{{wc.rowId}}" onDragOver="{{allowDrop}}" onDrop="{{wc.drop}}" style="flex: none; display: flex; gap: 10px; min-height: 52px; box-sizing: border-box; padding: 6px 10px 6px 6px; border-radius: 10px; background: {{wc.bg}}; box-shadow: {{wc.ring}}">
 <button onClick="{{wc.open}}" aria-label="Open {{wc.full}}" title="Open this day" style="width: 44px; flex: none; border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 1px; padding: 2px 0; color: {{wc.dayFg}}">
 <span style="font-size: calc(11px * {{fsH}}); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em">{{wc.dow}}</span>
 <span style="font-family: {{TK.fHead}}; font-size: calc(22px * {{fsH}}); font-weight: 600; line-height: 1">{{wc.date}}</span>
 </button>
-<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
 <div style="display: flex; align-items: center; gap: 10px; min-height: 18px">
 <div aria-hidden="true" style="flex: 1; min-width: 40px; height: 9px; border-radius: 5px; background: #EFE7D6; overflow: hidden; display: flex"><sc-for list="{{wc.bkSegs}}" as="bs" hint-placeholder-count="4"><div style="height: 100%; width: {{bs.w}}%; background: {{bs.bg}}; opacity: {{bs.op}}"></div></sc-for></div>
 <sc-if value="{{wc.showCap}}" hint-placeholder-val="{{ true }}"><span style="flex: none; font-size: calc(12px * {{fsH}}); font-weight: 700; color: {{wc.capColor}}; white-space: nowrap">{{wc.openLabel}}</span></sc-if>
