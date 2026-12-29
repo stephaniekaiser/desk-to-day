@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 3:12 PM';</script>
+<script>window.__plannerBuild = 'Dec 28, 5:55 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -5412,6 +5412,7 @@ class Component extends DCLogic {
       zoom: 'whole',
       view: 'day',
       listTab: 'week',
+      selCourse: (() => { try { return window.localStorage.getItem('planner.selCourse') || null; } catch (e) { return null; } })(),
       trayOpen: (() => { try { return window.localStorage.getItem('planner.trayOpen') === '1'; } catch (e) { return false; } })(),
       day: 0,
       sel: null,
@@ -5632,6 +5633,7 @@ class Component extends DCLogic {
     this.setState({ courses: courses, tasks: tasks });
   }
   componentDidUpdate(prevProps, prevState) {
+    if (this.state.selCourse && this.state.selCourse !== this._savedSelCourse) { this._savedSelCourse = this.state.selCourse; try { window.localStorage.setItem('planner.selCourse', this.state.selCourse); } catch (e) {} }
     if (this.ready && this.state.goals !== this._hlGoals) { try { this.hlogSweep(); } catch (e) {} }
     if (this.ready && !this._stepsMoving && this.state.courses !== this._mcRef) { this._mcRef = this.state.courses; if ((this.state.courses || []).some(c => (c.assignments || []).some(a => (a.checklist || []).length))) { this._stepsMoving = true; setTimeout(() => this.migrateSteps(), 0); } }
     // (prevState is not always passed in this runtime, so never read it unguarded: an error here would skip saving below)
@@ -12556,7 +12558,7 @@ class Component extends DCLogic {
       };
       if (!isSchool) return base;
       const courses = s.courses || [];
-      const sel = s.schoolNew ? null : (courses.find(c => c.id === s.selCourse) || courses[0] || null);
+      const sel = s.schoolNew ? null : (courses.find(c => c.id === s.selCourse) || courses.find(c => !c.finished) || courses[0] || null);
       const isNew = !!s.schoolNew || !courses.length;
       const toneFg = { good: this.TK.t6E2F43, bad: '#9A4A3A', idle: '#7A7064' };
       const nw = s.schoolNew || { mode: 'quick', title: '', book: '', isbn: '', lessons: '', subs: '', hours: '', paste: '', goalId: '', importText: '', importName: '', target: '' };
