@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 7:20 PM';</script>
+<script>window.__plannerBuild = 'Dec 28, 8:24 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -1040,6 +1040,8 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <sc-if value="{{trayOpen}}" hint-placeholder-val="{{ true }}">
 <div class="scrollbox" style="max-height: {{trayWkMaxH}}; flex: 1; min-height: 0; overflow-y: auto; padding: 0 6px 6px">
 <sc-for list="{{trayRows}}" as="tr" hint-placeholder-count="3">
+<sc-if value="{{tr.isHead}}" hint-placeholder-val="{{ false }}"><button onClick="{{tr.hToggle}}" aria-expanded="{{tr.hExp}}" style="width: 100%; display: flex; align-items: center; gap: 6px; min-height: 32px; border: 0; border-top: 1px solid #E8DFCC; background: transparent; padding: 0 4px; text-align: left; color: #4A443B"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; transform: {{tr.hChev}}"><path d="M6 9l6 6 6-6"></path></svg><span style="font-size: calc(11.5px * {{fsH}}); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase">{{tr.hLabel}}</span><span style="margin-left: auto; font-size: calc(11.5px * {{fsH}}); color: {{g7A}}; white-space: nowrap">{{tr.hMeta}}</span></button></sc-if>
+<sc-if value="{{tr.isTask}}" hint-placeholder-val="{{ true }}">
 <div draggable="true" onDragStart="{{tr.dragStart}}" onDragEnd="{{dragEnd}}" style="display: flex; align-items: center; gap: 6px; min-height: calc(36px * {{rowK}}); padding: 0 2px 0 4px; border-top: 1px solid #E8DFCC; cursor: grab">
 <sc-if value="{{tr.isBig3}}" hint-placeholder-val="{{ false }}">
 <svg role="img" aria-label="Week Maker" width="11" height="11" viewBox="0 0 24 24" fill="#D9AE1E" stroke="#8A6D0B" stroke-width="1.2" stroke-linejoin="round" style="flex: none"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"></path></svg>
@@ -1056,6 +1058,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
 </button>
 </div>
+</sc-if>
 </sc-for>
 <sc-if value="{{trayEmpty}}" hint-placeholder-val="{{ false }}">
 <div style="font-size: calc(12px * {{fsK}}); color: {{g7A}}; padding: 8px 4px">{{trayEmptyMsg}}</div>
@@ -1099,6 +1102,8 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <sc-if value="{{trayOpen}}" hint-placeholder-val="{{ true }}">
 <div class="scrollbox" style="max-height: {{trayMaxH}}; flex: 1; min-height: 0; overflow-y: auto; padding: 0 6px 6px">
 <sc-for list="{{trayRows}}" as="tr" hint-placeholder-count="3">
+<sc-if value="{{tr.isHead}}" hint-placeholder-val="{{ false }}"><button onClick="{{tr.hToggle}}" aria-expanded="{{tr.hExp}}" style="width: 100%; display: flex; align-items: center; gap: 6px; min-height: 32px; border: 0; border-top: 1px solid #E8DFCC; background: transparent; padding: 0 4px; text-align: left; color: #4A443B"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; transform: {{tr.hChev}}"><path d="M6 9l6 6 6-6"></path></svg><span style="font-size: calc(11.5px * {{fsH}}); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase">{{tr.hLabel}}</span><span style="margin-left: auto; font-size: calc(11.5px * {{fsH}}); color: {{g7A}}; white-space: nowrap">{{tr.hMeta}}</span></button></sc-if>
+<sc-if value="{{tr.isTask}}" hint-placeholder-val="{{ true }}">
 <div draggable="true" onDragStart="{{tr.dragStart}}" onDragEnd="{{dragEnd}}" style="display: flex; align-items: center; gap: 6px; min-height: calc(36px * {{rowK}}); padding: 0 2px 0 4px; border-top: 1px solid #E8DFCC; cursor: grab">
 <sc-if value="{{tr.isBig3}}" hint-placeholder-val="{{ false }}">
 <svg role="img" aria-label="Week Maker" width="11" height="11" viewBox="0 0 24 24" fill="#D9AE1E" stroke="#8A6D0B" stroke-width="1.2" stroke-linejoin="round" style="flex: none"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"></path></svg>
@@ -1115,6 +1120,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
 </button>
 </div>
+</sc-if>
 </sc-for>
 <sc-if value="{{trayEmpty}}" hint-placeholder-val="{{ false }}">
 <div style="font-size: calc(12px * {{fsK}}); color: {{g7A}}; padding: 8px 4px">{{trayEmptyMsg}}</div>
@@ -9639,16 +9645,17 @@ class Component extends DCLogic {
           add: () => { this.moveTask(t.id, { bucket: 'week', weekOf: listWs }); this.setToast(t.title + ' added to ' + this.weekName(listWs).toLowerCase().replace('week of', 'the week of') + '.'); },
           dragStart: (e) => { this.drag = { kind: 'task', id: t.id }; try { e.dataTransfer.setData('text/plain', t.id); e.dataTransfer.effectAllowed = 'move'; } catch (err) {} }
         };
-      }) : isDay ? s.tasks.filter(t => { if (t.done || t.bucket !== 'week' || this.effWeek(t) !== trayWs || sm[t.id]) return false; const d0 = dayOf(t); return d0 !== s.day && (d0 === null || d0 === undefined || d0 < 0); })
+      }) : isDay ? s.tasks.filter(t => { if (t.done || t.bucket !== 'week' || this.effWeek(t) !== trayWs || sm[t.id]) return false; const d0 = dayOf(t); return d0 !== s.day && (d0 === null || d0 === undefined || d0 < 0 || d0 > s.day); })
       .map((t, i) => ({ t: t, i: i, d: dayOf(t) }))
-      .sort((a, b) => ((a.d === null ? -1 : a.d) - (b.d === null ? -1 : b.d)) || a.i - b.i)
+      .map(x => Object.assign(x, { d: x.d === undefined ? null : x.d }))
+      .sort((a, b) => { const k = (x) => x.d === null || x.d < 0 ? -1 : x.d; return (k(a) - k(b)) || ((a.d === null ? -1 : a.d) - (b.d === null ? -1 : b.d)) || a.i - b.i; })
       .map(x => {
         const t = x.t;
         const fl = this.flagInfo(t.flag);
         return {
           id: t.id, title: t.title, dur: this.fmtDur(t.mins),
-          when: x.d === null ? '' : this.DSHORT[this.dowFor(x.d)],
-          hasWhen: x.d !== null,
+          when: x.d === null || x.d > s.day ? '' : this.DSHORT[this.dowFor(x.d)],
+          hasWhen: x.d !== null && x.d < s.day, grpD: x.d !== null && x.d > s.day ? x.d : null, mins: t.mins || 0,
           hasFlag: !!fl, flagLabel: fl ? fl.label : '', flagBg: fl ? fl.bg : 'transparent', flagFg: fl ? fl.fg : '#2B2722',
           isBig3: !!(this._b3 && this._b3[t.id]), edit: () => this.openTaskEdit(t.id),
           add: () => {
@@ -9661,6 +9668,22 @@ class Component extends DCLogic {
           }
         };
       }) : [];
+    // Day page "From this week": loose tasks first, then later days of the week under foldable headings.
+    const trayCountN = trayList.length;
+    if (isDay && trayList.some(r => r.grpD !== null)) {
+      const out = [], fold = s.trayFold || {};
+      let cur, curFolded = false;
+      trayList.forEach(r => {
+        if (r.grpD === null) { out.push(Object.assign({ isHead: false, isTask: true }, r)); return; }
+        if (cur !== r.grpD) { cur = r.grpD; const d = r.grpD, key = 'd' + d, grp = trayList.filter(x => x.grpD === d), mins = grp.reduce((q, x) => q + x.mins, 0);
+          const folded = key in fold ? fold[key] : d > s.day + 1;
+          out.push({ isHead: true, isTask: false, id: 'h' + d, hLabel: d === s.day + 1 ? (s.day === 0 ? 'Tomorrow' : this.DAYS[this.dowFor(d)]) : this.DSHORT[this.dowFor(d)] + ' ' + this.MONTHS[this.dateFor(d).getMonth()].slice(0, 3) + ' ' + this.dateFor(d).getDate(),
+            hMeta: grp.length + (grp.length === 1 ? ' task' : ' tasks') + ' · ' + this.fmtDur(mins), hExp: folded ? 'false' : 'true', hChev: folded ? 'rotate(-90deg)' : 'none',
+            hToggle: () => this.setState({ trayFold: Object.assign({}, this.state.trayFold || {}, { [key]: !folded }) }) }); curFolded = folded; }
+        if (!curFolded) out.push(Object.assign({ isHead: false, isTask: true }, r));
+      });
+      trayList.length = 0; out.forEach(x => trayList.push(x));
+    } else trayList.forEach(r => { r.isHead = false; r.isTask = true; });
     const leftMins = leftTasks0.reduce((a, t) => a + t.mins, 0);
     const unschedMins = leftTasks.filter(t => !sm[t.id]).reduce((a, t) => a + t.mins, 0);
     const doneTasks = isDay ? s.tasks.filter(t => t.done && t.doneDay === s.day) : (isWeek ? s.tasks.filter(t => t.done && typeof t.doneDay === 'number' && t.doneDay >= listWs && t.doneDay < listWs + 7) : s.tasks.filter(t => (allMode || t.bucket === leftBucket) && t.done && (s.settings.showDoneFor === 'week' ? (!allMode || (typeof t.doneDay === 'number' && t.doneDay >= -6)) : t.doneDay === 0)));
@@ -14412,7 +14435,7 @@ class Component extends DCLogic {
       leftLabel: isDesk ? 'My Desk' : (isWeek ? 'My week' : (s.day === 0 ? 'Today\'s list' : this.DAYS[this.dowFor(s.day)] + '\'s list')),
       trayRows: trayList, trayHas: trayList.length > 0, trayEmpty: !trayList.length,
       trayOpen: isWeek ? !!s.trayOpenWeek : !!s.trayOpen, trayExpanded: (isWeek ? s.trayOpenWeek : s.trayOpen) ? 'true' : 'false',
-      trayCount: trayList.length + (trayList.length === 1 ? ' task' : ' tasks'),
+      trayCount: trayCountN + (trayCountN === 1 ? ' task' : ' tasks'),
       trayChevron: (isWeek ? s.trayOpenWeek : s.trayOpen) ? 'rotate(180deg)' : 'none',
       toggleTray: () => { if (!isWeek) { try { window.localStorage.setItem('planner.trayOpen', s.trayOpen ? '0' : '1'); } catch (e) {} } this.setState(isWeek ? { trayOpenWeek: !s.trayOpenWeek } : { trayOpen: !s.trayOpen }); },
       trayHot: s.dropKey === 'tray' ? '#FCE9A6' : (this.themeDef(s.settings.theme).art === 'img' ? 'rgba(255,253,251,0.92)' : '#F6F1E6'),
@@ -14427,7 +14450,7 @@ class Component extends DCLogic {
         if (id) { if (isWeek) this.backToDesk(id); else this.backToWeek(id); } else this.setState({ dropKey: null, sel: null });
       },
       trayTitle: isWeek ? 'From my desk' : 'From this week',
-      trayEmptyMsg: isWeek ? 'Your desk is empty. Drag a task here to send it back.' : 'Everything for this week is already on a day. Drag a task here to take it off this day.',
+      trayEmptyMsg: isWeek ? 'Your desk is empty. Drag a task here to send it back.' : 'Nothing else this week.',
       rightLabel: s.view === 'meals' ? 'Meal details' : s.view === 'journal' ? 'Journal entry' : s.view === 'school' ? 'Course plan' : isDesk ? 'Weekly planning' : (isWeek ? 'Week at a glance' : 'Day page'),
       isWeek: isWeek,
       weekKey: weekKeyNames.concat(weekKeyEv ? [{ l: 'Events', bg: '#B3A27F' }] : []).concat(weekKeyOut ? [{ l: 'Outside my day', bg: 'repeating-linear-gradient(45deg, #D9D2C4 0 3px, #F4EFE5 3px 6px)' }] : []).concat(weekKeyPast ? [{ l: 'Already passed', bg: '#E2DACA' }] : []).concat([{ l: 'Tasks', bg: this.TK.t6E2F43 }, { l: 'Open', bg: '#EFE7D6' }]),
