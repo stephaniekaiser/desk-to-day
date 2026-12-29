@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 10:37 PM';</script>
+<script>window.__plannerBuild = 'Dec 28, 10:48 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2293,7 +2293,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </button>
 </div>
 </header>
-<p style="margin: 0; padding-left: 16px; font-size: calc(13px * {{fsK}}); color: {{g6B}}">Drag tasks from your list into a week. Use the arrows, or tap the week name to jump ahead.</p>
+
 <div style="flex: none; background: {{b3Bg}}; border: 1px solid {{b3Line}}; border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px">
 <div style="display: flex; align-items: baseline; gap: 8px">
 <span style="font-size: calc(12px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{b3Ink}}">Week Makers</span>
@@ -2318,13 +2318,12 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 
 <sc-for list="{{deskZones}}" as="dz" hint-placeholder-count="4">
 <div onDragOver="{{dz.over}}" onDrop="{{dz.drop}}" style="flex: {{dz.flex}}; min-height: 0; display: flex; flex-direction: column; gap: 4px; background: {{dz.bg}}; border: 1px solid {{dz.border}}; border-radius: 12px; padding: 10px 12px">
-<div style="display: flex; align-items: center; gap: 8px">
+<div style="display: flex; align-items: baseline; gap: 8px">
 <span style="font-size: calc(12px * {{fsH}}); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: {{TK.t6E2F43}}">{{dz.title}}</span>
-<label for="plan-group" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Group planned tasks by</label><select id="plan-group" value="{{dz.planGroupVal}}" onChange="{{dz.onPlanGroup}}" style="height: 28px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; color: #2B2722; font-family: inherit; font-size: calc(12px * {{fsH}}); font-weight: 700; padding: 0 6px"><option value="list">By list</option><option value="day">By day</option><option value="cat">By category</option></select>
-<button onClick="{{dz.foldAll}}" aria-label="{{dz.foldLabel}}" title="{{dz.foldLabel}}" style="width: 30px; height: 30px; flex: none; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{dz.foldD}}"></path></svg></button>
 <span style="margin-left: auto; font-size: calc(12px * {{fsH}}); font-weight: 700; color: #4A443B">{{dz.total}}</span>
 </div>
-<div style="font-size: calc(12px * {{fsK}}); color: {{dz.noteColor}}">{{dz.note}}</div>
+<div style="display: flex; align-items: center; gap: 6px"><label for="plan-group" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Group planned tasks by</label><select id="plan-group" value="{{dz.planGroupVal}}" onChange="{{dz.onPlanGroup}}" style="height: 28px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; color: #2B2722; font-family: inherit; font-size: calc(12px * {{fsH}}); font-weight: 700; padding: 0 6px"><option value="list">By list</option><option value="day">By day</option><option value="cat">By category</option></select><button onClick="{{dz.foldAll}}" aria-label="{{dz.foldLabel}}" title="{{dz.foldLabel}}" style="width: 30px; height: 30px; flex: none; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{dz.foldD}}"></path></svg></button><sc-if value="{{dz.cleanShow}}" hint-placeholder-val="{{ false }}"><button onClick="{{openCleanup}}" aria-label="End-of-week cleanup" title="End-of-week cleanup" style="width: 30px; height: 30px; flex: none; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 3l-7.5 7.5"></path><path d="M9.5 9.5c-2.5 0-4.5 2-5 4.5l-1 6.5 3-1 1-2 1 2 2-1 1-2 1 1.5 2-1c1-2.5.5-5-1.5-6.5z"></path></svg></button></sc-if><span title="{{dz.roomTip}}" style="margin-left: auto; font-size: calc(12px * {{fsK}}); color: {{dz.roomColor}}; white-space: nowrap">{{dz.roomTxt}}</span></div>
+
 <div class="scrollbox" style="flex: 1; min-height: 0; overflow-y: auto">
 <sc-for list="{{dz.rows}}" as="z" hint-placeholder-count="2">
 <sc-if value="{{z.isHead}}" hint-placeholder-val="{{ false }}">
@@ -2360,15 +2359,13 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </sc-if>
 </div>
 <sc-if value="{{dz.hasCleanup}}" hint-placeholder-val="{{ true }}">
-<sc-if value="{{cleanupClosed}}" hint-placeholder-val="{{ true }}">
-<button onClick="{{openCleanup}}" style="align-self: flex-start; height: 36px; padding: 0 12px; border-radius: 18px; border: 1.5px solid #6B6358; background: transparent; font-size: calc(12px * {{fsK}}); font-weight: 700; color: #4A443B">End-of-week cleanup</button>
-</sc-if>
+
 <sc-if value="{{cleanupOpen}}" hint-placeholder-val="{{ false }}">
 <div style="background: #FBF7EE; border: 1.5px solid #D8CDB6; border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px">
 <div style="font-size: calc(13px * {{fsK}}); color: #2B2722">{{cleanupMsg}}</div>
 <div style="display: flex; gap: 6px; flex-wrap: wrap">
 <button onClick="{{cleanupKeep}}" style="height: 36px; padding: 0 12px; border-radius: 8px; border: 0; background: {{TK.t6E2F43}}; color: #FFFFFF; font-size: calc(12px * {{fsK}}); font-weight: 700">Keep them for next week</button>
-<button onClick="{{cleanupBack}}" style="height: 36px; padding: 0 12px; border-radius: 8px; border: 1.5px solid {{TK.t6E2F43}}; background: transparent; color: {{TK.t6E2F43}}; font-size: calc(12px * {{fsK}}); font-weight: 700">Back to My Desk</button>
+<button onClick="{{cleanupBack}}" style="height: 36px; padding: 0 12px; border-radius: 8px; border: 1.5px solid {{TK.t6E2F43}}; background: transparent; color: {{TK.t6E2F43}}; font-size: calc(12px * {{fsK}}); font-weight: 700">{{cleanBackLbl}}</button>
 <button onClick="{{cleanupCancel}}" style="height: 36px; padding: 0 12px; border-radius: 8px; border: 0; background: transparent; color: {{g6B}}; font-size: calc(12px * {{fsK}}); font-weight: 700">Not yet</button>
 </div>
 </div>
@@ -10240,6 +10237,10 @@ class Component extends DCLogic {
       deskZone.note = 'About ' + this.fmtDur(deskUsable) + ' of room that week' + bufText + ', after fixed time.' + (deskZone.mins > deskUsable ? ' This is more than fits.' : '');
       deskZone.noteColor = deskZone.mins > deskUsable ? '#7A3208' : '#6B6358';
     }
+    { const over = deskZone.mins - deskUsable; deskZone.roomTxt = over > 0 ? this.fmtDur(over) + ' over' : (this.fmtDur(deskUsable) || '0m') + ' of room'; deskZone.roomColor = over > 0 ? '#B03A2E' : '#6B6358';
+      deskZone.roomTip = 'About ' + this.fmtDur(deskUsable) + ' of open time ' + (deskWs === curWs0 ? 'left this week' : 'that week') + bufText + ', after fixed time.';
+      const cd = s.settings.cleanupDay, ws0 = s.settings.weekStart || 0, rel = (d) => (d - ws0 + 7) % 7;
+      deskZone.cleanShow = deskWs === curWs0 && typeof cd === 'number' && cd >= 0 && rel(this.dowFor(0)) >= (rel(cd) === 0 ? 6 : rel(cd)); }
     const deskZones = [Object.assign(deskZone, { title: deskZone.count + (deskZone.count === 1 ? ' task' : ' tasks') + ' planned', hasPicker: false, emptyText: 'Nothing planned for this week yet. Drag tasks here from your list.', flex: 1, hasCleanup: deskWs === curWs0 })];
     const dwd = this.dateFor(deskWs), dwe = this.dateFor(deskWs + 6);
     const deskVals = {
@@ -14821,12 +14822,18 @@ class Component extends DCLogic {
         ? weekZone.count + (weekZone.count === 1 ? ' task is' : ' tasks are') + " still open from this week. That's normal. Where should they go?"
         : 'Nothing left over this week. Nice work.'),
       openCleanup: () => this.setState({ cleanup: true }),
-      cleanupCancel: () => this.setState({ cleanup: false }),
+      cleanupCancel: () => this.setState({ cleanup: false, cleanAsk: null }),
       cleanupKeep: () => { this.setState({ cleanup: false }); this.setToast('Rolled over to next week.'); },
       cleanupBack: () => {
-        this.setState({ tasks: this.state.tasks.map(t => t.bucket === 'week' && !t.done ? Object.assign({}, t, { bucket: 'desk' }) : t), cleanup: false });
-        this.setToast('Back on My Desk, no guilt attached.');
+        const ws0 = this.weekStartOff(0), sm0 = this.schedMap();
+        const ids = this.state.tasks.filter(t => t.bucket === 'week' && !t.done && this.effWeek(t) === ws0 && !t.noEarly && (() => { const d = this.effDay(t, sm0); return d === null || d === undefined || d < 0; })()).map(t => t.id);
+        if (!ids.length) { this.setState({ cleanup: false }); this.setToast('Nothing from past days to move. Tasks planned for days ahead stay put.'); return; }
+        if (this.state.cleanAsk !== ids.length) { this.setState({ cleanAsk: ids.length }); return; }
+        ids.forEach(id => this.moveTask(id, { bucket: 'desk', dayAssign: null }));
+        this.setState({ cleanup: false, cleanAsk: null });
+        this.setToast(ids.length + (ids.length === 1 ? ' task' : ' tasks') + ' back on My Desk, no guilt attached.');
       },
+      cleanBackLbl: s.cleanAsk ? 'Tap again: move ' + s.cleanAsk + (s.cleanAsk === 1 ? ' task' : ' tasks') + ' to My Desk' : 'Back to My Desk',
       blocks: blocks, slots: slots, hours: hours, bands: bands, offBands: offBands, strips: strips,
       tlHeight: tlH + 16,
       bandPe: sel ? 'none' : 'auto',
