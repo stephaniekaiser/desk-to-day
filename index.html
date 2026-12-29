@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 6:19 PM';</script>
+<script>window.__plannerBuild = 'Dec 28, 6:27 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -11392,14 +11392,16 @@ class Component extends DCLogic {
         const r2 = (q) => Math.round(q * 100) / 100;
         // One row per timed entry, plus an "Earlier" row for any amount logged before entries had times.
         const timedRows = (d, T, plain) => {
-          const es = (g.hlog || []).filter(e => e.d === d).slice().sort((a, b) => (typeof a.t === 'number' ? a.t : -1) - (typeof b.t === 'number' ? b.t : -1));
+          const es = (g.hlog || []).filter(e => e.d === d && (+e.v || 0) > 0).slice().sort((a, b) => (typeof a.t === 'number' ? a.t : -1) - (typeof b.t === 'number' ? b.t : -1));
           const S = es.reduce((q, e) => q + (+e.v || 0), 0);
           const setDay = (x, nv) => { const lg = Object.assign({}, x.logs || {}); if (nv > 0) lg[d] = r2(nv); else delete lg[d]; return lg; };
           const rest = r2(T - S);
-          if (rest > 0 || !es.length) add(d, Object.assign({ what: es.length ? 'Earlier' : plain, unit: unit, val: es.length ? rest : T, removeLbl: 'Clear',
+          const lump = es.length ? rest : T;
+          if (rest > 0 || !es.length) add(d, Object.assign({ what: 'Logged', unit: unit, val: lump, removeLbl: 'Delete',
+            ed: lump > 0 ? { key: 'hr' + d, t: undefined, set: (p2) => { if (typeof p2.t !== 'number') return; const n6 = this.state.nextId; this.setState({ nextId: n6 + 1, iLgEd: 'hlhl' + n6 }); updG(x => ({ hlog: (x.hlog || []).concat([{ id: 'hl' + n6, d: d, v: lump, t: p2.t }]) })); } } : null,
             remove: () => updG(x => es.length ? { logs: setDay(x, S) } : { logs: setDay(x, 0), hlog: (x.hlog || []).filter(y => y.d !== d) }) },
             numIn(es.length ? rest : T, (n) => updG(x => ({ logs: setDay(x, S + n) })))));
-          es.forEach(e => add(d, Object.assign({ what: tm(e) || 'No time', unit: unit, val: +e.v || 0, removeLbl: 'Delete',
+          es.forEach(e => add(d, Object.assign({ what: tm(e) ? 'Logged · ' + tm(e) : 'Logged', unit: unit, val: +e.v || 0, removeLbl: 'Delete',
             ed: { key: 'hl' + e.id, t: e.t, set: (p2) => updG(x => ({ hlog: (x.hlog || []).map(y => y.id === e.id ? Object.assign({}, y, p2) : y) })) },
             remove: () => updG(x => ({ hlog: (x.hlog || []).filter(y => y.id !== e.id), logs: setDay(x, ((x.logs || {})[d] || 0) - (+e.v || 0)) })) },
             numIn(e.v, (n) => updG(x => ({ hlog: (x.hlog || []).map(y => y.id === e.id ? Object.assign({}, y, { v: n }) : y), logs: setDay(x, ((x.logs || {})[d] || 0) + n - (+e.v || 0)) }))))));
@@ -11425,11 +11427,11 @@ class Component extends DCLogic {
           Object.keys(g.logs || {}).map(Number).forEach(d => { const v = g.logs[d]; if (typeof v !== 'number') return;
             timedRows(d, v, 'Count'); });
         } else if (k === 'track') {
-          (g.tlog || []).forEach(e => add(e.d, Object.assign({ what: [tm(e), e.l, e.w].filter(Boolean).join(' · ') || 'Entry', unit: unit === '$' ? '' : unit, pre: unit === '$' ? '$' : '', val: +e.v || 0, removeLbl: 'Delete',
+          (g.tlog || []).forEach(e => add(e.d, Object.assign({ what: ([e.l, e.w].filter(Boolean).join(' · ') || 'Logged') + (tm(e) ? ' · ' + tm(e) : ''), unit: unit === '$' ? '' : unit, pre: unit === '$' ? '$' : '', val: +e.v || 0, removeLbl: 'Delete',
             ed: { key: 'tl' + e.id, t: e.t, w: e.w || '', l: e.l || '', hasW: true, set: (p2) => updG(x => ({ tlog: (x.tlog || []).map(y => y.id === e.id ? Object.assign({}, y, p2) : y) })) },
             remove: () => updG(x => ({ tlog: (x.tlog || []).filter(y => y.id !== e.id) })) }, numIn(e.v, (n) => updG(x => ({ tlog: (x.tlog || []).map(y => y.id === e.id ? Object.assign({}, y, { v: n }) : y) }))))));
         } else {
-          (g.entries || []).forEach(e => add(e.d, Object.assign({ what: tm(e) ? 'Check-in · ' + tm(e) : 'Check-in', unit: unit, val: e.v, removeLbl: 'Delete',
+          (g.entries || []).forEach(e => add(e.d, Object.assign({ what: tm(e) ? 'Logged · ' + tm(e) : 'Logged', unit: unit, val: e.v, removeLbl: 'Delete',
             ed: { key: 'en' + e.d, t: e.t, set: (p2) => updG(x => ({ entries: (x.entries || []).map(y => y.d === e.d ? Object.assign({}, y, p2) : y) })) },
             remove: () => updG(x => ({ entries: (x.entries || []).filter(y => y.d !== e.d) })) }, numIn(e.v, (n) => updG(x => ({ entries: (x.entries || []).map(y => y.d === e.d ? Object.assign({}, y, { v: n }) : y) }))))));
         }
