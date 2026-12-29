@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 9:54 PM';</script>
+<script>window.__plannerBuild = 'Dec 28, 9:57 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -229,12 +229,14 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <sc-if value="{{wrCatsNone}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: calc(13px * {{fsK}}); color: {{g7A}}">{{wrNoneTxt}}</p></sc-if>
 </div>
 <div style="background: #FFFFFF; border: 1px solid #E6DCC8; border-radius: 12px; padding: 10px 12px">
-<div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px"><span style="font-size: calc(11.5px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4A443B">Planned vs done</span><span style="margin-left: auto; font-size: calc(12px * {{fsH}}); color: {{g7A}}">{{wrPvHead}}</span></div>
+<button onClick="{{wrPvCardTog}}" aria-expanded="{{wrPvCardExp}}" style="width: 100%; display: flex; align-items: center; gap: 6px; border: 0; background: transparent; padding: 0; text-align: left; color: #4A443B"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; transform: {{wrPvCardChev}}"><path d="M6 9l6 6 6-6"></path></svg><span style="font-size: calc(11.5px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase">Planned vs done</span><span style="margin-left: auto; font-size: calc(12px * {{fsH}}); color: {{g7A}}">{{wrPvHead}}</span></button>
+<sc-if value="{{wrPvCardOpen}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 6px">
 <sc-if value="{{wrPvNone}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: calc(13px * {{fsK}}); color: {{g7A}}">{{wrPvNoneTxt}}</p></sc-if>
 <sc-for list="{{wrPvRows}}" as="pr" hint-placeholder-count="4">
-<button onClick="{{pr.tap}}" aria-expanded="{{pr.exp}}" style="width: 100%; display: flex; align-items: center; gap: 8px; min-height: 32px; border: 0; border-top: 1px solid #F1EBDD; background: transparent; padding: 0; text-align: left; color: #2B2722; font-size: calc(12.5px * {{fsK}})"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#8A8174" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; transform: {{pr.chev}}"><path d="M6 9l6 6 6-6"></path></svg><span style="width: 74px; flex: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{pr.name}}</span><span style="flex: 1; height: 8px; border-radius: 4px; background: #F1EBDD; overflow: hidden; display: flex"><span style="width: {{pr.w}}; background: {{pr.color}}"></span></span><span style="flex: none; min-width: 104px; text-align: right; color: #4A443B">{{pr.txt}}</span></button>
+<button onClick="{{pr.tap}}" aria-expanded="{{pr.exp}}" style="width: 100%; display: flex; align-items: center; gap: 8px; min-height: 32px; border: 0; border-top: 1px solid #F1EBDD; background: transparent; padding: 0; text-align: left; color: #2B2722; font-size: calc(12.5px * {{fsK}})"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#8A8174" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; transform: {{pr.chev}}"><path d="M6 9l6 6 6-6"></path></svg><span style="width: 74px; flex: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{pr.name}}</span><span style="flex: 1; height: 8px; border-radius: 4px; background: #F1EBDD; overflow: hidden; display: flex"><span style="width: {{pr.w}}; background: {{pr.color}}"></span></span><span style="flex: none; min-width: 92px; text-align: right; font-size: calc(12px * {{fsK}}); color: {{g6B}}">{{pr.txt}}</span></button>
 <sc-if value="{{pr.open}}" hint-placeholder-val="{{ false }}"><div style="background: #FAF6EF; border-radius: 8px; padding: 2px 10px; margin: 0 0 6px 19px"><sc-for list="{{pr.items}}" as="pi" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 8px; min-height: 28px; border-top: 1px solid #F1EBDD; font-size: calc(12.5px * {{fsK}})"><sc-if value="{{pi.done}}" hint-placeholder-val="{{ false }}"><span aria-label="Done" style="flex: none; color: #3F7A5A; font-weight: 700">✓</span></sc-if><sc-if value="{{pi.notDone}}" hint-placeholder-val="{{ true }}"><span aria-label="Still to do" style="flex: none; color: #9A8F7C">○</span></sc-if><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: {{pi.deco}}; color: {{pi.fg}}">{{pi.t}}</span><span style="flex: none; color: {{g7A}}">{{pi.sub}}</span></div></sc-for></div></sc-if>
 </sc-for>
+</div></sc-if>
 </div>
 </div>
 </sc-if>
@@ -10327,6 +10329,7 @@ class Component extends DCLogic {
             bar: on ? this.TK.tC9849A : '#E8CBD3', ring: on ? 'inset 0 0 0 2px ' + this.TK.t6E2F43 : 'none', pressed: on ? 'true' : 'false', tap: () => this.setState({ wrDay: this.state.wrDay === d ? null : d, wrCatOpen: null, wrPvOpen: null }) }; }),
           wrCatsOn: wTot > 0, wrCatsNone: wTot === 0, wrSegs: wSegs, wrWentHead: (selName || 'This week') + ' · ' + this.fmtDur(wTot), wrNoneTxt: selD === null ? 'Nothing done yet this week.' : 'Nothing done on ' + selName + '.',
           wrList: wList, wrListOn: wList.length > 0, wrListName: openW ? keyLbl(openW) : '',
+          wrPvCardOpen: !!s.wrPvCard, wrPvCardExp: s.wrPvCard ? 'true' : 'false', wrPvCardChev: s.wrPvCard ? 'none' : 'rotate(-90deg)', wrPvCardTog: () => this.setState({ wrPvCard: !this.state.wrPvCard }),
           wrPvRows: pvRows, wrPvOn: pvRows.length > 0, wrPvNone: !pvRows.length, wrPvHead: (this.fmtDur(pvDone) || '0m') + ' done of ' + (this.fmtDur(pvPlan) || '0m') + ' planned', wrPvNoneTxt: 'No tasks planned ' + (selD === null ? 'this week.' : 'for ' + selName + '.'),
           wrSelOn: selD !== null, wrSelTxt: 'Showing ' + selName + ' · tap the day again for the whole week', wrClearSel: () => this.setState({ wrDay: null, wrCatOpen: null, wrPvOpen: null }),
           wrWeekName: wsName, wrPrev: () => this.setState({ weekAnchor: ws - 7, wrDay: null, wrCatOpen: null, wrPvOpen: null }), wrNext: () => this.setState({ weekAnchor: ws + 7, wrDay: null, wrCatOpen: null, wrPvOpen: null })
