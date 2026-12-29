@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 7:11 PM';</script>
+<script>window.__plannerBuild = 'Dec 28, 7:20 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2993,12 +2993,17 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <button id="lg-add-btn" onClick="{{iLgAddBtn}}" style="height: 32px; flex: none; padding: 0 14px; border: 0; border-radius: 8px; background: {{TK.t6E2F43}}; color: #FFFFFF; font-size: calc(13px * {{fsH}}); font-weight: 700">Add</button>
 </div>
 </div>
-<div style="display: flex; align-items: center; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
 <span style="font-size: calc(15px * {{fsK}}); font-weight: 700; color: #2B2722">Every entry</span><span style="flex: 1"></span>
-<div role="radiogroup" aria-label="How far back" style="display: flex; gap: 2px; background: #EFE7D6; border-radius: 8px; padding: 2px">
-<sc-for list="{{iLgRanges}}" as="rg" hint-placeholder-count="3"><button role="radio" aria-checked="{{rg.checked}}" onClick="{{rg.set}}" style="height: 26px; padding: 0 10px; border: 0; border-radius: 6px; background: {{rg.bg}}; color: {{rg.fg}}; box-shadow: {{rg.shadow}}; font-size: calc(12px * {{fsK}}); font-weight: 700">{{rg.label}}</button></sc-for>
+<div role="radiogroup" aria-label="Time frame" style="display: flex; gap: 2px; background: #EFE7D6; border-radius: 8px; padding: 2px">
+<sc-for list="{{iLgRanges}}" as="rg" hint-placeholder-count="5"><button role="radio" aria-checked="{{rg.checked}}" onClick="{{rg.set}}" style="height: 26px; padding: 0 9px; border: 0; border-radius: 6px; background: {{rg.bg}}; color: {{rg.fg}}; box-shadow: {{rg.shadow}}; font-size: calc(12px * {{fsK}}); font-weight: 700">{{rg.label}}</button></sc-for>
 </div>
 </div>
+<sc-if value="{{iLgCustom}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<label for="ilg-from" style="font-size: calc(12px * {{fsK}}); color: #4A443B">From</label><input id="ilg-from" type="date" max="{{iLgCMax}}" value="{{iLgCFrom}}" onChange="{{iLgOnCFrom}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722; background: #FFFFFF">
+<label for="ilg-to" style="font-size: calc(12px * {{fsK}}); color: #4A443B">To</label><input id="ilg-to" type="date" max="{{iLgCMax}}" value="{{iLgCTo}}" onChange="{{iLgOnCTo}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722; background: #FFFFFF">
+</div></sc-if>
+<div style="display: flex; align-items: center; gap: 6px"><sc-if value="{{iLgStep}}" hint-placeholder-val="{{ true }}"><button onClick="{{iLgM15 6l-6 6 6 6rev}}" aria-label="Earlier" style="width: 28px; height: 28px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 14px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button></sc-if><span style="flex: 1; min-width: 0; font-size: calc(12px * {{fsK}}); color: {{g6B}}">{{iLgPer}}</span><sc-if value="{{iLgStep}}" hint-placeholder-val="{{ true }}"><button onClick="{{iLgNext}}" aria-label="Later" disabled="{{iLgNextDis}}" style="width: 28px; height: 28px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 14px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></sc-if></div>
 <sc-if value="{{iLgNone}}" hint-placeholder-val="{{ false }}"><p style="margin: 0 2px; font-size: calc(13.5px * {{fsK}}); color: {{g7A}}">{{iLgNoneTxt}}</p></sc-if>
 <sc-for list="{{iLgDays}}" as="ld" hint-placeholder-count="3">
 <section style="flex: none; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #EDE5D4; border-radius: 12px; padding: 8px 14px 4px">
@@ -11407,13 +11412,25 @@ class Component extends DCLogic {
         if (!on) return { iLgOn: false };
         const iso = (d) => { const x = this.dateFor(d); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
         const fromIso = (v) => this.offFromISO(v);
-        const R0 = s.iLgRange || '4w', lo = R0 === '4w' ? -27 : R0 === '3m' ? -89 : -1e9;
+        // Same time frames as Progress (Week, Month, Year, All, Custom), sharing the same choice per intention.
+        const LR = Object.assign({ mode: (s.settings && s.settings.growRange) || 'week', shift: 0, from: null, to: null }, (s.iRng || {})[g.id] || {});
+        if (['week', 'month', 'year', 'start', 'custom'].indexOf(LR.mode) < 0) { LR.mode = (s.settings && s.settings.growRange) || 'week'; LR.shift = 0; }
+        const setLR = (p2) => this.setState({ iRng: Object.assign({}, this.state.iRng || {}, { [g.id]: Object.assign({}, LR, p2) }) });
+        const lt0 = this.dateFor(0); lt0.setHours(0, 0, 0, 0);
+        const lOff = (dt) => Math.round((dt - lt0) / 86400000);
+        const lmd = (d) => this.MONTHS[this.dateFor(d).getMonth()].slice(0, 3) + ' ' + this.dateFor(d).getDate();
+        let lo, hi, lPer = '';
+        if (LR.mode === 'week') { lo = this.weekStartOff(0) - LR.shift * 7; hi = lo + 6; lPer = LR.shift === 0 ? 'This week' : LR.shift === 1 ? 'Last week' : LR.shift + ' weeks ago'; }
+        else if (LR.mode === 'month') { const a = new Date(lt0.getFullYear(), lt0.getMonth() - LR.shift, 1); lo = lOff(a); hi = lOff(new Date(a.getFullYear(), a.getMonth() + 1, 0)); lPer = LR.shift === 0 ? 'This month' : LR.shift === 1 ? 'Last month' : this.MONTHS[a.getMonth()] + ' ' + a.getFullYear(); }
+        else if (LR.mode === 'year') { const y = lt0.getFullYear() - LR.shift; lo = lOff(new Date(y, 0, 1)); hi = lOff(new Date(y, 11, 31)); lPer = LR.shift === 0 ? 'This year' : String(y); }
+        else if (LR.mode === 'custom') { lo = typeof LR.from === 'number' ? LR.from : -27; hi = typeof LR.to === 'number' ? Math.min(0, LR.to) : 0; if (lo > hi) { const x = lo; lo = hi; hi = x; } lPer = 'Custom'; }
+        else { lo = -1e9; hi = 0; lPer = 'All'; }
         const unit = String(g.unit || (k === 'break' ? (g.unit || 'times') : '')).trim();
         const fmt = (v) => k === 'track' ? this.trkFmt(g, v) : (Math.round(v * 100) / 100).toLocaleString('en-US') + (unit ? ' ' + unit : '');
         const updG = (fn) => this.setState({ goals: this.state.goals.map(x => x.id === g.id ? Object.assign({}, x, fn(x)) : x) });
         const dayLbl = (d) => { const dt = this.dateFor(d); return (d === 0 ? 'Today · ' : d === -1 ? 'Yesterday · ' : '') + this.DAYS[dt.getDay()] + ', ' + this.MONTHS[dt.getMonth()] + ' ' + dt.getDate() + (dt.getFullYear() !== new Date().getFullYear() ? ', ' + dt.getFullYear() : ''); };
         const days = {};
-        const add = (d, row) => { if (d < lo || d > 0) return; (days[d] = days[d] || []).push(row); };
+        const add = (d, row) => { if (d < lo || d > hi || d > 0) return; (days[d] = days[d] || []).push(row); };
         const numIn = (val, fn) => ({ editable: true, amtVal: String(val), onAmt: (e) => { const v = parseFloat(String(e.target.value).replace(/,/g, '')); if (v >= 0) fn(v); } });
         const tm = (e) => typeof e.t === 'number' ? this.fmtClock(e.t, false) : '';
         const r2 = (q) => Math.round(q * 100) / 100;
@@ -11483,8 +11500,12 @@ class Component extends DCLogic {
         const setA = (p2) => this.setState({ iLgAdd: Object.assign({}, A, (this.state.iLgAdd && this.state.iLgAdd.gid === g.id) ? this.state.iLgAdd : {}, p2) });
         return {
           iLgOn: true,
-          iLgRanges: [['4w', '4 weeks'], ['3m', '3 months'], ['all', 'All']].map(o => { const sel = R0 === o[0]; return { label: o[1], checked: sel ? 'true' : 'false', bg: sel ? '#FFFFFF' : 'transparent', fg: sel ? this.TK.t6E2F43 : '#6B6358', shadow: sel ? '0 1px 2px rgba(0,0,0,0.12)' : 'none', set: () => this.setState({ iLgRange: o[0] }) }; }),
-          iLgDays: dl, iLgNone: !dl.length, iLgNoneTxt: 'Nothing logged ' + (R0 === 'all' ? 'yet.' : 'in this stretch.'),
+          iLgRanges: [['week', 'Week'], ['month', 'Month'], ['year', 'Year'], ['start', 'All'], ['custom', 'Custom']].map(o => { const sel = LR.mode === o[0]; return { label: o[1], checked: sel ? 'true' : 'false', bg: sel ? '#FFFFFF' : 'transparent', fg: sel ? this.TK.t6E2F43 : '#6B6358', shadow: sel ? '0 1px 2px rgba(0,0,0,0.12)' : 'none', set: () => setLR(o[0] === 'custom' ? { mode: 'custom', from: Math.max(lo, -3650), to: Math.min(0, hi), shift: 0 } : { mode: o[0], shift: 0 }) }; }),
+          iLgStep: LR.mode === 'week' || LR.mode === 'month' || LR.mode === 'year', iLgPrev: () => setLR({ shift: LR.shift + 1 }), iLgNext: () => setLR({ shift: Math.max(0, LR.shift - 1) }), iLgNextDis: LR.shift === 0,
+          iLgPer: lPer + (LR.mode === 'start' ? '' : ' · ' + lmd(lo) + ' – ' + (hi >= 0 ? 'today' : lmd(hi))),
+          iLgCustom: LR.mode === 'custom', iLgCFrom: iso(Math.max(lo, -3650)), iLgCTo: iso(Math.min(0, hi)), iLgCMax: iso(0),
+          iLgOnCFrom: (e) => { if (e.target.value) setLR({ from: fromIso(e.target.value) }); }, iLgOnCTo: (e) => { if (e.target.value) setLR({ to: fromIso(e.target.value) }); },
+          iLgDays: dl, iLgNone: !dl.length, iLgNoneTxt: 'Nothing logged ' + (LR.mode === 'start' ? 'yet.' : 'in this stretch.'),
           iLgAddDate: iso(Math.min(0, A.d)), iLgOnDate: (e) => { if (e.target.value) setA({ d: Math.min(0, fromIso(e.target.value)) }); }, iLgToday: iso(0),
           iLgKey: (e) => { if (e.key !== 'Enter') return; e.preventDefault(); setTimeout(() => { try { const b = document.getElementById('lg-add-btn'); if (b) b.click(); } catch (er) {} }, 30); },
           iLgTime: A.tm || '', iLgOnTime: (e) => setA({ tm: e.target.value }),
