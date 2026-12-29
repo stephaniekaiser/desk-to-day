@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 10:28 PM';</script>
+<script>window.__plannerBuild = 'Dec 28, 10:30 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -1474,8 +1474,8 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <div class="scrollbox" style="flex: 1; min-height: 0; overflow-y: auto; padding-right: 4px; display: flex; flex-direction: column; gap: 24px">
 <sc-for list="{{iGroups}}" as="ig" hint-placeholder-count="3">
 <div style="display: flex; flex-direction: column; gap: 2px">
-<div style="display: flex; align-items: baseline; gap: 8px; padding: 0 4px 4px"><span style="font-size: calc(11px * {{fsH}}); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{g6B}}">{{ig.name}}</span><span style="font-size: calc(11px * {{fsK}}); color: {{g9A}}">{{ig.count}}</span></div>
-<sc-for list="{{ig.cards}}" as="ic" hint-placeholder-count="1">
+<sc-if value="{{ig.plain}}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: baseline; gap: 8px; padding: 0 4px 4px"><span style="font-size: calc(11px * {{fsH}}); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{g6B}}">{{ig.name}}</span><span style="font-size: calc(11px * {{fsK}}); color: {{g9A}}">{{ig.count}}</span></div></sc-if><sc-if value="{{ig.foldable}}" hint-placeholder-val="{{ false }}"><button onClick="{{ig.fTog}}" aria-expanded="{{ig.fExp}}" style="display: flex; align-items: center; gap: 6px; border: 0; background: transparent; padding: 0 4px 4px; text-align: left; color: {{g6B}}"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; transform: {{ig.fChev}}"><path d="M6 9l6 6 6-6"></path></svg><span style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: calc(11px * {{fsH}}); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{g6B}}">{{ig.name}}</span><span style="font-size: calc(11px * {{fsK}}); color: {{g9A}}">{{ig.count}}</span></span></button></sc-if>
+<sc-if value="{{ig.showCards}}" hint-placeholder-val="{{ true }}"><sc-for list="{{ig.cards}}" as="ic" hint-placeholder-count="1">
 <div draggable="true" onDragStart="{{ic.dragStart}}" onDragEnd="{{ic.dragEnd}}" onDragOver="{{ic.over}}" onDrop="{{ic.drop}}" style="flex: none; display: flex; align-items: stretch; gap: 2px; border-radius: 10px; box-shadow: {{ic.dropShadow}}">
 <span aria-hidden="true" title="Drag to reorder" style="width: 14px; flex: none; align-self: stretch; display: flex; align-items: center; justify-content: center; color: {{TK.tC9849A}}; cursor: grab"><svg width="8" height="14" viewBox="0 0 12 18" fill="currentColor"><circle cx="3" cy="3" r="1.6"></circle><circle cx="9" cy="3" r="1.6"></circle><circle cx="3" cy="9" r="1.6"></circle><circle cx="9" cy="9" r="1.6"></circle><circle cx="3" cy="15" r="1.6"></circle><circle cx="9" cy="15" r="1.6"></circle></svg></span>
 <button onClick="{{ic.select}}" aria-current="{{ic.current}}" style="opacity: {{ic.op}}; flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 6px 10px; border: 1px solid {{ic.rowBorder}}; border-radius: 10px; background: {{ic.rowBg}}; text-align: left; color: #2B2722">
@@ -1496,7 +1496,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <button onClick="{{ic.remove}}" style="height: 30px; padding: 0 12px; border: 0; border-radius: 8px; background: #9A4A3A; color: #FFFFFF; font-size: calc(12.5px * {{fsK}}); font-weight: 700">Remove</button>
 </div>
 </sc-if>
-</sc-for>
+</sc-for></sc-if>
 
 
 <sc-if value="{{ic.hasBar}}" hint-placeholder-val="{{ false }}">
@@ -11264,13 +11264,15 @@ class Component extends DCLogic {
     };
     const iGroups = ['build', 'break', 'track', 'reach'].map(k => ({
       name: KIND[k].group, icon: KIND[k].icon, hint: KIND[k].hint,
-      cards: goals.filter(g => kindOf(g) === k && g.status === 'active').map(iCard), count: String(goals.filter(g => kindOf(g) === k && g.status === 'active').length)
+      cards: goals.filter(g => kindOf(g) === k && g.status === 'active').map(iCard), count: String(goals.filter(g => kindOf(g) === k && g.status === 'active').length),
+      foldable: false, plain: true, showCards: true
     })).filter(x => x.cards.length);
     const iDueList = goals.filter(iDue);
     const iLogDone = iDueList.filter(iLogged).length;
     const iLogSum = { on: iDueList.length > 0, text: iDueList.length && iLogDone === iDueList.length ? 'All logged today' : iLogDone + ' of ' + iDueList.length + ' logged today', dots: iDueList.map(g => ({ on: iLogged(g), bg: iLogged(g) ? '#2F7A4A' : 'transparent', bd: iLogged(g) ? '#2F7A4A' : '#B9AF9C', tip: (g.title || 'Untitled') + (iLogged(g) ? ': logged' : ': not logged yet') })) };
     const restI = goals.filter(g => g.status !== 'active');
-    if (restI.length) iGroups.push({ name: 'Someday, paused & done', icon: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7v5l3 2', hint: '', count: String(restI.length), cards: restI.map(iCard) });
+    if (restI.length) { const rOpen = !!s.iRestOpen; iGroups.push({ name: 'Someday, paused & done', icon: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7v5l3 2', hint: '', count: String(restI.length), cards: restI.map(iCard),
+      foldable: true, plain: false, showCards: rOpen, fExp: rOpen ? 'true' : 'false', fChev: rOpen ? 'none' : 'rotate(-90deg)', fTog: () => this.setState({ iRestOpen: !this.state.iRestOpen }) }); }
     const newI = (k) => {
       const n3 = this.state.nextId;
       const cols = this.COLOR_ORDER;
