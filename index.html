@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 9:23 PM';</script>
+<script>window.__plannerBuild = 'Dec 28, 9:48 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -197,7 +197,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <header style="display: flex; flex-direction: column; gap: 4px">
 <div style="font-size: calc(12px * {{fsH}}); letter-spacing: 0.14em; text-transform: uppercase; color: {{g6B}}; font-weight: 700; margin-bottom: 4px">Week of {{weekShort}}</div>
 <h1 style="margin: 0; padding-right: 172px; font-family: {{TK.fHead}}; font-weight: 600; font-size: calc(32px * {{fsH}}); line-height: 1.1; color: {{TK.t6E2F43}}">My week so far</h1>
-<p style="margin: 0; font-size: calc(14px * {{fsK}}); color: {{g6B}}">Plan on the Desk; this page shows how the week is shaping up.</p>
+<div style="display: flex; align-items: center; gap: 8px; margin-top: 2px"><button onClick="{{wrM15 6l-6 6 6 6rev}}" aria-label="M15 6l-6 6 6 6revious week" style="width: 28px; height: 28px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 14px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button><span style="font-size: calc(14px * {{fsK}}); font-weight: 700; color: #4A443B; white-space: nowrap">{{wrWeekName}}</span><button onClick="{{wrNext}}" aria-label="Next week" style="width: 28px; height: 28px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 14px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button><span style="font-size: calc(12.5px * {{fsK}}); color: {{g7A}}; min-width: 0">Plan on the Desk; this page shows how the week went.</span></div>
 </header>
 <div class="scrollbox" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 2px 2px 8px">
 <div style="background: #FFFFFF; border: 1px solid #E6DCC8; border-radius: 12px; padding: 10px 12px">
@@ -214,18 +214,27 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 <div style="background: #FFFFFF; border: 1px solid #E6DCC8; border-radius: 12px; padding: 10px 12px">
 <div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px"><span style="font-size: calc(11.5px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4A443B">Finished this week</span><span style="margin-left: auto; font-size: calc(12px * {{fsH}}); color: {{g7A}}">{{wrDoneHead}}</span></div>
-<div role="img" aria-label="Tasks finished each day this week" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; align-items: end; height: 64px">
-<sc-for list="{{wrDays}}" as="wd" hint-placeholder-count="7"><div title="{{wd.tip}}" style="height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px"><span style="font-size: 10.5px; color: {{g7A}}">{{wd.n}}</span><div style="width: 100%; height: {{wd.h}}; background: #C9A0AC; border-radius: 4px 4px 0 0"></div></div></sc-for>
+<div role="group" aria-label="Tasks finished each day. Tap a day to see just that day" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; height: 84px">
+<sc-for list="{{wrDays}}" as="wd" hint-placeholder-count="7"><button onClick="{{wd.tap}}" aria-pressed="{{wd.pressed}}" title="{{wd.tip}}" aria-label="{{wd.tip}}" style="height: 100%; border: 0; background: transparent; padding: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 2px"><span style="font-size: 10.5px; color: {{g7A}}">{{wd.n}}</span><span style="width: 100%; height: calc({{wd.h}} * 0.68); background: {{wd.bar}}; box-shadow: {{wd.ring}}; border-radius: 4px 4px 0 0"></span><span style="margin-top: 3px; font-size: calc(11px * {{fsH}}); font-weight: {{wd.bw}}; color: {{wd.today}}">{{wd.lbl}}</span></button></sc-for>
 </div>
-<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 4px"><sc-for list="{{wrDays}}" as="wd" hint-placeholder-count="7"><span style="text-align: center; font-size: calc(11px * {{fsH}}); font-weight: 700; color: {{wd.today}}">{{wd.lbl}}</span></sc-for></div>
+<sc-if value="{{wrSelOn}}" hint-placeholder-val="{{ false }}"><button onClick="{{wrClearSel}}" style="margin-top: 6px; border: 0; background: transparent; padding: 0; font-size: calc(12px * {{fsK}}); color: {{TK.t6E2F43}}; text-align: left">{{wrSelTxt}}</button></sc-if>
 </div>
 <div style="background: #FFFFFF; border: 1px solid #E6DCC8; border-radius: 12px; padding: 10px 12px">
-<div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px"><span style="font-size: calc(11.5px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4A443B">Where my time went</span><span style="margin-left: auto; font-size: calc(12px * {{fsH}}); color: {{g7A}}">Done + planned</span></div>
+<div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px"><span style="font-size: calc(11.5px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4A443B">Where my time went</span><span style="margin-left: auto; font-size: calc(12px * {{fsH}}); color: {{g7A}}">{{wrWentHead}}</span></div>
 <sc-if value="{{wrCatsOn}}" hint-placeholder-val="{{ true }}">
-<div role="img" aria-label="Time by category this week" style="display: flex; height: 12px; border-radius: 6px; overflow: hidden; margin-bottom: 8px"><sc-for list="{{wrSegs}}" as="sg" hint-placeholder-count="4"><span style="width: {{sg.w}}; background: {{sg.color}}"></span></sc-for></div>
-<div style="display: flex; flex-wrap: wrap; gap: 4px 12px"><sc-for list="{{wrSegs}}" as="sg" hint-placeholder-count="4"><span style="display: inline-flex; align-items: center; gap: 5px; font-size: calc(12px * {{fsK}}); color: #4A443B"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 2px; background: {{sg.color}}"></span>{{sg.label}}</span></sc-for></div>
+<div aria-hidden="true" style="display: flex; height: 14px; border-radius: 7px; overflow: hidden; margin-bottom: 8px"><sc-for list="{{wrSegs}}" as="sg" hint-placeholder-count="4"><span onClick="{{sg.tap}}" style="width: {{sg.w}}; background: {{sg.color}}; box-shadow: {{sg.ring}}; cursor: pointer"></span></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 2px 4px"><sc-for list="{{wrSegs}}" as="sg" hint-placeholder-count="4"><button onClick="{{sg.tap}}" aria-pressed="{{sg.pressed}}" style="display: inline-flex; align-items: center; gap: 5px; border: 0; border-radius: 10px; background: {{sg.lbg}}; padding: 3px 7px; font-size: calc(12px * {{fsK}}); font-weight: {{sg.lw}}; color: #4A443B"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 2px; background: {{sg.color}}"></span>{{sg.label}}</button></sc-for></div>
+<sc-if value="{{wrListOn}}" hint-placeholder-val="{{ false }}"><div role="list" aria-label="{{wrListName}}" style="margin-top: 8px; background: #FAF6EF; border-radius: 8px; padding: 2px 10px"><sc-for list="{{wrList}}" as="wi" hint-placeholder-count="2"><div role="listitem" style="display: flex; align-items: center; gap: 8px; min-height: 30px; border-top: 1px solid #F1EBDD; font-size: calc(12.5px * {{fsK}}); color: #2B2722"><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{wi.t}}</span><span style="flex: none; color: {{g7A}}">{{wi.sub}}</span></div></sc-for></div></sc-if>
 </sc-if>
-<sc-if value="{{wrCatsNone}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: calc(13px * {{fsK}}); color: {{g7A}}">Nothing planned or finished this week yet.</p></sc-if>
+<sc-if value="{{wrCatsNone}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: calc(13px * {{fsK}}); color: {{g7A}}">{{wrNoneTxt}}</p></sc-if>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E6DCC8; border-radius: 12px; padding: 10px 12px">
+<div style="display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px"><span style="font-size: calc(11.5px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #4A443B">Planned vs done</span><span style="margin-left: auto; font-size: calc(12px * {{fsH}}); color: {{g7A}}">{{wrPvHead}}</span></div>
+<sc-if value="{{wrPvNone}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: calc(13px * {{fsK}}); color: {{g7A}}">{{wrPvNoneTxt}}</p></sc-if>
+<sc-for list="{{wrPvRows}}" as="pr" hint-placeholder-count="4">
+<button onClick="{{pr.tap}}" aria-expanded="{{pr.exp}}" style="width: 100%; display: flex; align-items: center; gap: 8px; min-height: 32px; border: 0; border-top: 1px solid #F1EBDD; background: transparent; padding: 0; text-align: left; color: #2B2722; font-size: calc(12.5px * {{fsK}})"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#8A8174" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; transform: {{pr.chev}}"><path d="M6 9l6 6 6-6"></path></svg><span style="width: 74px; flex: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{pr.name}}</span><span style="flex: 1; height: 8px; border-radius: 4px; background: #F1EBDD; overflow: hidden; display: flex"><span style="width: {{pr.w}}; background: {{pr.color}}"></span></span><span style="flex: none; min-width: 104px; text-align: right; color: #4A443B">{{pr.txt}}</span></button>
+<sc-if value="{{pr.open}}" hint-placeholder-val="{{ false }}"><div style="background: #FAF6EF; border-radius: 8px; padding: 2px 10px; margin: 0 0 6px 19px"><sc-for list="{{pr.items}}" as="pi" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 8px; min-height: 28px; border-top: 1px solid #F1EBDD; font-size: calc(12.5px * {{fsK}})"><sc-if value="{{pi.done}}" hint-placeholder-val="{{ false }}"><span aria-label="Done" style="flex: none; color: #3F7A5A; font-weight: 700">✓</span></sc-if><sc-if value="{{pi.notDone}}" hint-placeholder-val="{{ true }}"><span aria-label="Still to do" style="flex: none; color: #9A8F7C">○</span></sc-if><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: {{pi.deco}}; color: {{pi.fg}}">{{pi.t}}</span><span style="flex: none; color: {{g7A}}">{{pi.sub}}</span></div></sc-for></div></sc-if>
+</sc-for>
 </div>
 </div>
 </sc-if>
@@ -357,7 +366,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <sc-if value="{{deskNoSel}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; align-items: center; gap: 6px; margin-top: 6px">
 <label for="desk-show" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Show</label>
-<select id="desk-show" value="{{deskShowVal}}" onChange="{{onDeskShow}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsH}}); font-weight: 600; color: #2B2722; flex: none"><option value="desk">Unplanned</option><option value="planned">Planned</option><option value="all">All</option><option value="done">Done</option></select>
+<select id="desk-show" value="{{deskShowVal}}" onChange="{{onDeskShow}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsH}}); font-weight: 600; color: #2B2722; flex: none"><option value="desk">Unplanned</option><option value="planned">Planned</option><option value="all">All</option><option value="done">Done</option></select><sc-if value="{{deskDoneMode}}" hint-placeholder-val="{{ false }}"><label for="desk-done-group" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Group finished tasks</label><select id="desk-done-group" value="{{deskDoneGroupVal}}" onChange="{{onDeskDoneGroup}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsH}}); font-weight: 600; color: #2B2722; flex: none"><option value="day">By day</option><option value="cat">By category</option></select></sc-if>
 <sc-if value="{{deskGroupOn}}" hint-placeholder-val="{{ true }}"><label for="desk-group" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Group by</label></sc-if>
 <sc-if value="{{deskWhenOpt}}" hint-placeholder-val="{{ false }}"><select id="desk-group" value="{{deskGroupVal}}" onChange="{{onDeskGroup}}" style="outline-color: {{TK.tA0526A}}; height: 30px; max-width: 132px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722"><option value="when">By when</option><option value="category">By category</option><option value="size">By size</option><option value="age">By age</option><option value="flag">By flag</option><option value="none">My order</option></select></sc-if><sc-if value="{{deskNoWhen}}" hint-placeholder-val="{{ true }}"><select id="desk-group" value="{{deskGroupVal}}" onChange="{{onDeskGroup}}" style="outline-color: {{TK.tA0526A}}; height: 30px; max-width: 132px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722"><option value="category">By category</option><option value="size">By size</option><option value="age">By age</option><option value="flag">By flag</option><option value="none">My order</option></select></sc-if>
 <sc-if value="{{deskQShown}}" hint-placeholder-val="{{ false }}">
@@ -1004,6 +1013,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </sc-if>
 <sc-if value="{{dayDoneMode}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; gap: 18px">
+<div role="radiogroup" aria-label="Group finished tasks" style="align-self: flex-start; display: flex; gap: 2px; background: #EFE7D6; border-radius: 8px; padding: 2px"><sc-for list="{{dayDoneByCat}}" as="dc" hint-placeholder-count="2"><button role="radio" aria-checked="{{dc.on}}" onClick="{{dc.set}}" style="height: 26px; padding: 0 10px; border: 0; border-radius: 6px; background: {{dc.bg}}; color: {{dc.fg}}; box-shadow: {{dc.shadow}}; font-size: calc(12px * {{fsK}}); font-weight: 700">{{dc.label}}</button></sc-for></div>
 <sc-for list="{{dayDoneGroups}}" as="dg" hint-placeholder-count="2">
 <div style="display: flex; flex-direction: column">
 <div style="display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 4px 2px; border-bottom: 1px solid {{TK.tE2B9C4}}">
@@ -9623,14 +9633,16 @@ class Component extends DCLogic {
       const N = this.THEME.sec.N, byDay = {};
       // Only this week (your week start); older finished tasks are in See everything. Newest finished first within a day.
       const wk0 = this.weekStartOff(0);
-      s.tasks.filter(t => t.done && typeof t.doneDay === 'number' && t.doneDay >= wk0 && (!deskQ || qWhy(t))).forEach(t => { const k = t.doneDay; (byDay[k] = byDay[k] || []).push(t); });
+      const byCatMode = s.settings.deskDoneGroup === 'cat';
+      s.tasks.filter(t => t.done && typeof t.doneDay === 'number' && t.doneDay >= wk0 && (!deskQ || qWhy(t))).forEach(t => { const k = byCatMode ? (t.cat && this.CATS[t.cat] ? t.cat : '_') : t.doneDay; (byDay[k] = byDay[k] || []).push(t); });
       Object.keys(byDay).forEach(k => byDay[k].sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0)));
-      const keys = Object.keys(byDay).filter(k => k !== 'x').map(Number).sort((a, b) => b - a);
-      if (byDay.x) keys.push('x');
-      const dayName = (d) => d === 'x' ? 'Earlier' : d === 0 ? 'Today' : d === -1 ? 'Yesterday' : d === 1 ? 'Tomorrow' : this.DSHORT[this.dowFor(d)] + ' ' + this.MONTHS[this.dateFor(d).getMonth()] + ' ' + this.dateFor(d).getDate();
+      const sumM = (k) => byDay[k].reduce((q, t) => q + (t.mins || 0), 0);
+      const keys = byCatMode ? Object.keys(byDay).sort((a, b) => (a === '_') - (b === '_') || sumM(b) - sumM(a)) : Object.keys(byDay).filter(k => k !== 'x').map(Number).sort((a, b) => b - a);
+      if (!byCatMode && byDay.x) keys.push('x');
+      const dayName = (d) => byCatMode ? (d === '_' ? 'No category' : this.CATS[d].name) : d === 'x' ? 'Earlier' : d === 0 ? 'Today' : d === -1 ? 'Yesterday' : d === 1 ? 'Tomorrow' : this.DSHORT[this.dowFor(d)] + ' ' + this.MONTHS[this.dateFor(d).getMonth()] + ' ' + this.dateFor(d).getDate();
       deskDoneGroups = keys.map(k => {
         const list = byDay[k];
-        return { name: dayName(k), meta: list.length + ' done', act: () => this.undoneMany(list.map(t => t.id)), actAria: 'Un-check all ' + list.length + ' finished on ' + dayName(k),
+        return { name: dayName(k), meta: list.length + ' done' + (byCatMode ? ' · ' + this.fmtDur(sumM(k)) : ''), act: () => this.undoneMany(list.map(t => t.id)), actAria: 'Un-check all ' + list.length + ' finished on ' + dayName(k),
           rows: list.map(t => { const w = deskQ ? qWhy(t) : ''; return { title: (t.groupId && s.groups[t.groupId] && String(t.title || '').indexOf(s.groups[t.groupId].title) !== 0 ? s.groups[t.groupId].title + ' · ' : '') + t.title, when: (w && w !== 'title' ? w + ' · ' : '') + this.fmtDur(t.mins || 0), undo: () => this.setTaskDone(t.id, false, null, true) }; }) };
       });
       deskDoneEmpty = !keys.length;
@@ -10251,19 +10263,73 @@ class Component extends DCLogic {
         const perDay = [0, 1, 2, 3, 4, 5, 6].map(k => doneW.filter(t => t.doneDay === ws + k).length);
         const mx = Math.max(1, ...perDay);
         const doneMins = doneW.reduce((a, t) => a + (t.mins || 0), 0);
-        const inWeek = s.tasks.filter(t => (t.done ? (typeof t.doneDay === 'number' && t.doneDay >= ws && t.doneDay < ws + 7) : (t.bucket === 'week' && this.effWeek(t) === ws)));
-        const byCat = {}; inWeek.forEach(t => { const k = t.cat && this.CATS[t.cat] ? t.cat : '_'; byCat[k] = (byCat[k] || 0) + (t.mins || 0); });
-        const tot = Object.values(byCat).reduce((a, b) => a + b, 0);
-        let cats = Object.keys(byCat).filter(k => k !== '_').sort((a, b) => byCat[b] - byCat[a]);
-        let other = byCat._ || 0; if (cats.length > 4) { cats.slice(4).forEach(k => { other += byCat[k]; }); cats = cats.slice(0, 4); }
-        const segs = cats.map(k => ({ w: tot ? (100 * byCat[k] / tot).toFixed(1) + '%' : '0%', color: this.CATS[k].color, label: this.CATS[k].name + ' ' + this.fmtDur(byCat[k]) }));
-        if (other) segs.push({ w: (100 * other / tot).toFixed(1) + '%', color: '#B9AF9C', label: (cats.length ? 'Other ' : 'No category ') + this.fmtDur(other) });
+        // Selected day (tap a day bar) narrows the time and planned-vs-done cards to that day.
+        const selD = typeof s.wrDay === 'number' && s.wrDay >= ws && s.wrDay < ws + 7 ? s.wrDay : null;
+        const inSel = (d) => typeof d === 'number' && (selD !== null ? d === selD : (d >= ws && d < ws + 7));
+        const dname = (d) => this.DSHORT[this.dowFor(d)];
+        const catKey = (c) => c && this.CATS[c] ? 'c:' + c : 'c:_';
+        const catLbl = (k) => k === 'c:_' ? 'Other' : this.CATS[k.slice(2)].name;
+        const catCol = (k) => k === 'c:_' ? '#B9AF9C' : this.CATS[k.slice(2)].color;
+        // Where my time went: checked-off tasks + calendar time that has passed (events, done habit blocks, fixed schedule except "free to plan over").
+        const went = {}, wentItems = {};
+        const addW = (k, mins, item) => { if (!(mins > 0)) return; went[k] = (went[k] || 0) + mins; (wentItems[k] = wentItems[k] || []).push(item); };
+        s.tasks.forEach(t => { if (t.done && inSel(t.doneDay)) addW(catKey(t.cat), t.mins || 0, { t: t.title, sub: dname(t.doneDay) + ' · ' + this.fmtDur(t.mins || 0), done: true, d: t.doneDay }); });
+        const nowM = this.nowFor(0);
+        for (let d = ws; d < ws + 7; d++) {
+          if (!inSel(d) || d > 0) continue;
+          this.dayItems(d).forEach(b => {
+            const mins = b.mins || 0, ended = d < 0 || (b.start + mins) <= nowM;
+            if (b.taskId) return;
+            if (b.habitId) { if (b.done) addW(catKey(this.itemCat(b)), mins, { t: b.title || 'Habit', sub: dname(d) + ' · ' + this.fmtDur(mins), done: true, d: d }); return; }
+            if (b.event && ended) addW(catKey(this.itemCat(b)), mins, { t: b.title || 'Event', sub: dname(d) + ' ' + this.fmtTime(b.start, false) + ' · ' + this.fmtDur(mins), done: true, d: d });
+          });
+          (s.commitments || []).forEach(c => {
+            if (c.counts === false || (c.days || []).indexOf(this.dowFor(d)) < 0 || (c.skips || []).indexOf(d) >= 0 || this.cOffTo(c, d)) return;
+            const len = ((c.end - c.start) + 1440) % 1440 || 1440;
+            const mins = d < 0 ? len : Math.max(0, Math.min(len, nowM - c.start));
+            addW('f:' + c.id, mins, { t: c.title || 'Fixed', sub: dname(d) + ' · ' + this.fmtDur(mins), done: true, d: d });
+          });
+        }
+        const wTot = Object.values(went).reduce((a, b) => a + b, 0);
+        let wKeys = Object.keys(went).sort((a, b) => went[b] - went[a]);
+        if (wKeys.length > 6) { const rest = wKeys.slice(5); wKeys = wKeys.slice(0, 5); went['c:_'] = (went['c:_'] || 0); rest.forEach(k => { if (k === 'c:_') return; went['c:_'] += went[k]; wentItems['c:_'] = (wentItems['c:_'] || []).concat(wentItems[k]); }); if (wKeys.indexOf('c:_') < 0) wKeys.push('c:_'); }
+        const fxById = {}; (s.commitments || []).forEach(c => { fxById[c.id] = c; });
+        const keyLbl = (k) => k.charAt(0) === 'f' ? ((fxById[k.slice(2)] || {}).title || 'Fixed') + ' (schedule)' : catLbl(k);
+        const keyCol = (k) => k.charAt(0) === 'f' ? ((this.COLORS[(fxById[k.slice(2)] || {}).color] || this.COLORS.gray).swatch) : catCol(k);
+        const openW = s.wrCatOpen && went[s.wrCatOpen] ? s.wrCatOpen : null;
+        const wSegs = wKeys.map(k => ({ w: (100 * went[k] / wTot).toFixed(2) + '%', color: keyCol(k), label: keyLbl(k) + ' ' + this.fmtDur(went[k]), on: openW === k, ring: openW === k ? 'inset 0 0 0 2px ' + this.TK.t6E2F43 : 'none', lbg: openW === k ? this.TK.tF6EDEF : 'transparent', lw: openW === k ? 700 : 400,
+          pressed: openW === k ? 'true' : 'false', tap: () => this.setState({ wrCatOpen: this.state.wrCatOpen === k ? null : k }) }));
+        const wList = openW ? (wentItems[openW] || []).slice().sort((a, b) => b.d - a.d).slice(0, 40).map(x => ({ t: x.t, sub: x.sub })) : [];
+        // Planned vs done (tasks only): planned = everything set for this week (or the selected day), done = checked off.
+        const pv = {}, pvItems = {};
+        s.tasks.forEach(t => {
+          let d = null, inIt = false;
+          if (t.done) { inIt = inSel(t.doneDay); d = t.doneDay; }
+          else if (t.bucket === 'week' && this.effWeek(t) === ws) { d = this.effDay(t, sm); inIt = selD === null ? true : d === selD; }
+          if (!inIt) return;
+          const k = catKey(t.cat), m = t.mins || 0;
+          pv[k] = pv[k] || { plan: 0, done: 0 }; pv[k].plan += m; if (t.done) pv[k].done += m;
+          (pvItems[k] = pvItems[k] || []).push({ t: t.title, sub: (t.done ? 'Done ' + dname(t.doneDay) : (typeof d === 'number' ? dname(d) : 'No day')) + ' · ' + this.fmtDur(m), done: !!t.done, notDone: !t.done, deco: t.done ? 'line-through' : 'none', fg: t.done ? '#8A8170' : '#2B2722' });
+        });
+        const pvKeys = Object.keys(pv).sort((a, b) => pv[b].plan - pv[a].plan);
+        const pvPlan = pvKeys.reduce((q, k) => q + pv[k].plan, 0), pvDone = pvKeys.reduce((q, k) => q + pv[k].done, 0);
+        const openP = s.wrPvOpen && pv[s.wrPvOpen] ? s.wrPvOpen : null;
+        const pvRows = pvKeys.map(k => ({ name: catLbl(k), color: catCol(k), w: pv[k].plan ? Math.round(100 * pv[k].done / pv[k].plan) + '%' : '0%', txt: (this.fmtDur(pv[k].done) || '0m') + ' of ' + (this.fmtDur(pv[k].plan) || '0m'),
+          open: openP === k, exp: openP === k ? 'true' : 'false', chev: openP === k ? 'none' : 'rotate(-90deg)', tap: () => this.setState({ wrPvOpen: this.state.wrPvOpen === k ? null : k }),
+          items: openP === k ? pvItems[k].slice().sort((a, b) => (a.done ? 1 : 0) - (b.done ? 1 : 0)) : [] }));
+        const wsName = ws === this.weekStartOff(0) ? 'This week' : ws === this.weekStartOff(0) - 7 ? 'Last week' : ws === this.weekStartOff(0) + 7 ? 'Next week' : 'Week of ' + this.MONTHS[this.dateFor(ws).getMonth()].slice(0, 3) + ' ' + this.dateFor(ws).getDate();
+        const selName = selD === null ? '' : (selD === 0 ? 'Today' : this.DAYS[this.dowFor(selD)]);
         return {
           weekReview: true, notWeekReview: false,
           wrB3: b3Rows, wrB3Has: b3Rows.length > 0, wrB3None: !b3Rows.length, wrB3Head: b3Rows.length ? b3Rows.filter(r => r.done).length + ' of ' + b3Rows.length + ' done' : '',
           wrDoneHead: doneW.length ? doneW.length + (doneW.length === 1 ? ' task' : ' tasks') + ' · ' + this.fmtDur(doneMins) : 'Nothing yet',
-          wrDays: perDay.map((n, k) => ({ h: n ? Math.max(8, Math.round(100 * n / mx)) + '%' : '0%', lbl: this.DSHORT[this.dowFor(ws + k)].charAt(0), tip: this.DSHORT[this.dowFor(ws + k)] + ': ' + n + ' done', n: n ? String(n) : '', today: ws + k === 0 ? '#6E2F43' : '#7A7064' })),
-          wrCatsOn: tot > 0, wrCatsNone: tot === 0, wrSegs: segs
+          wrDays: perDay.map((n, k) => { const d = ws + k, on = selD === d; return { h: n ? Math.max(8, Math.round(100 * n / mx)) + '%' : '0%', lbl: this.DSHORT[this.dowFor(d)].charAt(0), tip: this.DSHORT[this.dowFor(d)] + ': ' + n + ' done. Tap to see just this day', n: n ? String(n) : '', today: on || d === 0 ? '#6E2F43' : '#7A7064', bw: on ? 700 : 400,
+            bar: on ? this.TK.tC9849A : '#E8CBD3', ring: on ? 'inset 0 0 0 2px ' + this.TK.t6E2F43 : 'none', pressed: on ? 'true' : 'false', tap: () => this.setState({ wrDay: this.state.wrDay === d ? null : d, wrCatOpen: null, wrPvOpen: null }) }; }),
+          wrCatsOn: wTot > 0, wrCatsNone: wTot === 0, wrSegs: wSegs, wrWentHead: (selName || 'This week') + ' · ' + this.fmtDur(wTot), wrNoneTxt: selD === null ? 'Nothing done yet this week.' : 'Nothing done on ' + selName + '.',
+          wrList: wList, wrListOn: wList.length > 0, wrListName: openW ? keyLbl(openW) : '',
+          wrPvRows: pvRows, wrPvOn: pvRows.length > 0, wrPvNone: !pvRows.length, wrPvHead: (this.fmtDur(pvDone) || '0m') + ' done of ' + (this.fmtDur(pvPlan) || '0m') + ' planned', wrPvNoneTxt: 'No tasks planned ' + (selD === null ? 'this week.' : 'for ' + selName + '.'),
+          wrSelOn: selD !== null, wrSelTxt: 'Showing ' + selName + ' · tap the day again for the whole week', wrClearSel: () => this.setState({ wrDay: null, wrCatOpen: null, wrPvOpen: null }),
+          wrWeekName: wsName, wrPrev: () => this.setState({ weekAnchor: ws - 7, wrDay: null, wrCatOpen: null, wrPvOpen: null }), wrNext: () => this.setState({ weekAnchor: ws + 7, wrDay: null, wrCatOpen: null, wrPvOpen: null })
         };
       })(),
       ...(() => {
@@ -14682,7 +14748,7 @@ class Component extends DCLogic {
       qaCatOpts: [{ v: '', l: 'No category' }].concat(this.CAT_ORDER.map(k => ({ v: k, l: this.CATS[k].name }))),
       onQaCat: (e) => this.setSetting({ quickCat: e.target.value || '' }),
       deskQKey: (e) => { if (e.key === 'Escape') this.setState({ deskQ: '' }); },
-      deskElse: deskElsewhere, deskHasElse: deskElsewhere.length > 0, deskDoneMode: doneMode, deskDoneGroups: deskDoneGroups, deskDoneEmpty: doneMode && deskDoneEmpty, deskDoneEmptyMsg: deskDoneEmptyMsg,
+      deskElse: deskElsewhere, deskHasElse: deskElsewhere.length > 0, deskDoneMode: doneMode, deskDoneGroupVal: s.settings.deskDoneGroup === 'cat' ? 'cat' : 'day', onDeskDoneGroup: (e) => this.setSetting({ deskDoneGroup: e.target.value === 'cat' ? 'cat' : 'day' }), deskDoneGroups: deskDoneGroups, deskDoneEmpty: doneMode && deskDoneEmpty, deskDoneEmptyMsg: deskDoneEmptyMsg,
       deskGroupVal: this._deskGby || 'category',
       onDeskGroup: (e) => { const v = e.target.value; if (this.state.settings.deskShow === 'all' || this.state.settings.deskShow === 'planned') this.setSetting({ deskGroupAll: v || 'when' }); else this.setSetting({ deskGroup: v || 'category' }); },
       deskShowBtns: [['desk', 'Unplanned'], ['planned', 'Planned'], ['all', 'All'], ['done', 'Done']].map(o => { const on = (['all', 'planned', 'done'].indexOf(s.settings.deskShow) >= 0 ? s.settings.deskShow : 'desk') === o[0]; return { label: o[1], checked: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? this.TK.t6E2F43 : '#6B6358', shadow: on ? '0 1px 2px rgba(0,0,0,0.15)' : 'none', set: () => this.setSetting({ deskShow: o[0] }) }; }),
@@ -14702,10 +14768,13 @@ class Component extends DCLogic {
       dayDoneRows: dayDoneList.map(t => ({ title: t.title, when: dayTab === 'doneWeek' ? (t.doneDay === 0 ? 'Today' : this.DSHORT[this.dowFor(t.doneDay)]) : '', undo: () => this.setTaskDone(t.id, false, null) })),
       dayDoneEmpty: !dayDoneList.length,
       dayDoneEmptyMsg: dayTab === 'doneWeek' ? 'Nothing checked off yet this week. The first one is the hardest.' : 'Nothing checked off yet ' + (s.day === 0 ? 'today' : 'this day') + '. Pick one small thing.',
-      dayDoneGroups: [
+      dayDoneByCat: [['day', 'By day'], ['cat', 'By category']].map(o => { const on = (s.settings.dayDoneGroup === 'cat' ? 'cat' : 'day') === o[0]; return { label: o[1], on: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? this.TK.t6E2F43 : '#6B6358', shadow: on ? '0 1px 2px rgba(0,0,0,0.12)' : 'none', set: () => this.setSetting({ dayDoneGroup: o[0] }) }; }),
+      dayDoneGroups: (s.settings.dayDoneGroup === 'cat' ? (() => { const m = {}; doneWeekAll.forEach(t => { const k = t.cat && this.CATS[t.cat] ? t.cat : '_'; (m[k] = m[k] || []).push(t); }); const sm2 = (k) => m[k].reduce((q, t) => q + (t.mins || 0), 0);
+          const ks = Object.keys(m).sort((a, b) => (a === '_') - (b === '_') || sm2(b) - sm2(a)); return ks.length ? ks.map(k => ({ name: k === '_' ? 'No category' : this.CATS[k].name, list: m[k], emptyMsg: '', extra: ' · ' + this.fmtDur(sm2(k)) })) : [{ name: 'This week', list: [], emptyMsg: 'Nothing checked off yet this week.' }]; })()
+        : [
         { name: s.day === 0 ? 'Today' : this.DAYS[this.dowFor(s.day)], list: doneDayAll, emptyMsg: 'Nothing checked off yet. Pick one small thing.' },
         { name: 'Earlier this week', list: doneWeekAll.filter(t => t.doneDay !== s.day), emptyMsg: 'Nothing else yet this week.' }
-      ].map(g => ({ name: g.name, meta: g.list.length ? g.list.length + (g.list.length === 1 ? ' task' : ' tasks') : '', empty: !g.list.length, emptyMsg: g.emptyMsg,
+      ]).map(g => ({ name: g.name, meta: g.list.length ? g.list.length + (g.list.length === 1 ? ' task' : ' tasks') + (g.extra || '') : '', empty: !g.list.length, emptyMsg: g.emptyMsg,
         rows: g.list.map(t => ({ title: t.title, when: t.doneDay === s.day ? '' : this.DSHORT[this.dowFor(t.doneDay)] + ' ' + this.dateFor(t.doneDay).getDate(), undo: () => this.setTaskDone(t.id, false, null), open: () => this.openTaskEdit(t.id) })) })),
       dayTabs: [['list', s.day === 0 ? 'Today' : this.DSHORT[this.dowFor(s.day)], '', ''], ['done', 'Done', doneDayN ? String(doneDayN) : '', '']].concat(
         [['makers', 'Week Makers', dayTabVals.makersLeft ? String(dayTabVals.makersLeft) : '', 'M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'], ['grow', 'Grow', '', this.ICONS.garden], ['school', 'School', dayTabVals.schoolLeft ? String(dayTabVals.schoolLeft) : '', this.ICONS.school], ['meals', 'Meals', dayTabVals.mealsN ? String(dayTabVals.mealsN) : '', this.ICONS.food], ['journal', 'Journal', '', 'M5 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5zM8.5 3v18M11.5 8h3.5M11.5 11.5h2.5']]
