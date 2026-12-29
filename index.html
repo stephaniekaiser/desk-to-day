@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 10:00 PM';</script>
+<script>window.__plannerBuild = 'Dec 28, 10:04 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -10788,8 +10788,9 @@ class Component extends DCLogic {
         ...(() => {
           // Busy past days: one line of finished tasks, then "+N more" (tap to show them all).
           // Today: every task still to do shows; finished ones get one line, then "+N done".
-          const nOpen = off === 0 ? chips.length - doneHere.length : 0;
-          if (off > 0 || chips.length < 2 || (off === 0 && doneHere.length < 2)) return { chips: chips, moreOn: false, lessOn: false };
+          // Every day: one line of tasks (still-to-do first), then "+N more" to see the rest.
+          const nOpen = 0;
+          if (chips.length < 2) return { chips: chips, moreOn: false, lessOn: false };
           const open = !!(s.wkMore && s.wkMore[off]);
           const vw = s.vw || 1194, k = this.tK();
           const rowW = vw < 900 ? vw - 190 : Math.max(260, (vw - 90) / 2 - 120);
@@ -10798,7 +10799,7 @@ class Component extends DCLogic {
           for (; n < chips.length; n++) { const w = chipW(chips[n]); if (n > nOpen && used + w > rowW) break; used += w; }
           if (chips.length - n < 2) return { chips: chips, moreOn: false, lessOn: false };
           const tog = () => this.setState(st => ({ wkMore: Object.assign({}, st.wkMore || {}, { [off]: !open }) }));
-          return open ? { chips: chips, moreOn: false, lessOn: true, moreTap: tog } : { chips: chips.slice(0, n), moreOn: true, lessOn: false, moreLabel: '+' + (chips.length - n) + (off === 0 ? ' done' : ' more'), moreAria: 'Show ' + (chips.length - n) + ' more finished tasks', moreTap: tog };
+          return open ? { chips: chips, moreOn: false, lessOn: true, moreTap: tog } : { chips: chips.slice(0, n), moreOn: true, lessOn: false, moreLabel: '+' + (chips.length - n) + ' more', moreAria: 'Show ' + (chips.length - n) + ' more tasks', moreTap: tog };
         })(),
         rowId: off === 0 ? 'wk-today' : '',
         habitLabel: hb ? (hPlanV ? kfmt(hDoneV) + '/' + kfmt(hPlanV) : 'no walks') : '',
