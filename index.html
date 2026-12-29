@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 28, 6:27 PM';</script>
+<script>window.__plannerBuild = 'Dec 28, 6:57 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2648,35 +2648,60 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <sc-if value="{{iTabProgress}}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{iIsBuild}}" hint-placeholder-val="{{ true }}">
 <section aria-label="How it's going" style="flex: none; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
-<div role="radiogroup" aria-label="Time frame" style="display: flex; gap: 2px; background: {{TK.tF6EDEF}}; border-radius: 8px; padding: 2px">
-<sc-for list="{{iTrModes}}" as="tm" hint-placeholder-count="5"><button role="radio" aria-checked="{{tm.on}}" onClick="{{tm.set}}" style="height: 26px; padding: 0 9px; border: 0; border-radius: 6px; background: {{tm.bg}}; color: {{tm.fg}}; box-shadow: {{tm.shadow}}; font-size: calc(12px * {{fsK}}); font-weight: 700; white-space: nowrap">{{tm.label}}</button></sc-for>
+<div role="radiogroup" aria-label="Time frame" style="align-self: flex-start; display: flex; gap: 2px; background: {{TK.tF6EDEF}}; border-radius: 8px; padding: 2px">
+<sc-for list="{{iBzModes}}" as="bm" hint-placeholder-count="5"><button role="radio" aria-checked="{{bm.on}}" onClick="{{bm.set}}" style="height: 26px; padding: 0 9px; border: 0; border-radius: 6px; background: {{bm.bg}}; color: {{bm.fg}}; box-shadow: {{bm.shadow}}; font-size: calc(12px * {{fsK}}); font-weight: 700; white-space: nowrap">{{bm.label}}</button></sc-for>
 </div>
-
-</div>
-<sc-if value="{{iTrCustom}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
-<label for="itr-from" style="font-size: calc(12px * {{fsK}}); color: #4A443B">From</label>
-<input id="itr-from" type="date" required min="{{iTrMin}}" max="{{iTrMax}}" value="{{iTrFrom}}" onChange="{{iTrOnFrom}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722; background: #FFFFFF">
-<label for="itr-to" style="font-size: calc(12px * {{fsK}}); color: #4A443B">To</label>
-<input id="itr-to" type="date" required min="{{iTrMin}}" max="{{iTrMax}}" value="{{iTrTo}}" onChange="{{iTrOnTo}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722; background: #FFFFFF">
+<sc-if value="{{iBzCustom}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+<label for="ibz-from" style="font-size: calc(12px * {{fsK}}); color: #4A443B">From</label><input id="ibz-from" type="date" required min="{{iBzMin}}" max="{{iBzMax}}" value="{{iBzFrom}}" onChange="{{iBzOnFrom}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722; background: #FFFFFF">
+<label for="ibz-to" style="font-size: calc(12px * {{fsK}}); color: #4A443B">To</label><input id="ibz-to" type="date" required min="{{iBzMin}}" max="{{iBzMax}}" value="{{iBzTo}}" onChange="{{iBzOnTo}}" style="outline-color: {{TK.tA0526A}}; height: 30px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; padding: 0 6px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722; background: #FFFFFF">
 </div></sc-if>
-<div style="display: flex; align-items: center; gap: 6px"><sc-if value="{{iTrStep}}" hint-placeholder-val="{{ false }}"><button onClick="{{iTrPrev}}" disabled="{{iTrPrevDis}}" aria-label="Earlier" style="width: 28px; height: 28px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 14px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button></sc-if><span style="flex: 1; min-width: 0; font-size: calc(12px * {{fsK}}); color: {{g6B}}">{{iTrRange}}</span><sc-if value="{{iTrStep}}" hint-placeholder-val="{{ false }}"><button onClick="{{iTrNext}}" disabled="{{iTrNextDis}}" aria-label="Later" style="width: 28px; height: 28px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 14px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></sc-if></div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
-<sc-for list="{{iTrStats}}" as="ts" hint-placeholder-count="4"><div style="background: {{TK.tF6EDEF}}; border-radius: 8px; padding: 6px 9px; display: flex; flex-direction: column"><span style="font-family: {{TK.fHead}}; font-size: calc(17px * {{fsK}}); font-weight: 600; color: {{TK.t6E2F43}}; line-height: 1.15">{{ts.big}}</span><span style="font-size: calc(10.5px * {{fsK}}); color: {{g7A}}; line-height: 1.25">{{ts.small}}</span></div></sc-for>
-</div>
-<svg role="img" aria-label="{{iTrAria}}" viewBox="0 0 280 80" style="width: 100%; height: auto; display: block">
-<line x1="0" x2="280" y1="78" y2="78" stroke="#E6DCC8" stroke-width="1"></line>
-<sc-if value="{{iTrHasMin}}" hint-placeholder-val="{{ false }}"><line x1="0" x2="280" y1="{{iTrMinY}}" y2="{{iTrMinY}}" stroke="#B9AF9C" stroke-width="1" stroke-dasharray="2 3"></line></sc-if>
-<sc-for list="{{iTrBars}}" as="tb" hint-placeholder-count="14"><rect x="{{tb.x}}" y="{{tb.y}}" width="{{tb.w}}" height="{{tb.h}}" rx="2" style="fill: {{tb.fill}}"><title>{{tb.tip}}</title></rect></sc-for>
-<sc-for list="{{iTrChecks}}" as="tc" hint-placeholder-count="4"><path d="{{tc.d}}" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="stroke: {{TK.tA0526A}}"><title>{{tc.tip}}</title></path></sc-for>
-<sc-if value="{{iTrHasLine}}" hint-placeholder-val="{{ false }}"><line x1="0" x2="280" y1="{{iTrLineY}}" y2="{{iTrLineY}}" stroke-width="1.2" stroke-dasharray="4 3" style="stroke: {{iTrLineCol}}"></line></sc-if>
+<div style="display: flex; align-items: center; gap: 6px"><sc-if value="{{iBzStep}}" hint-placeholder-val="{{ true }}"><button onClick="{{iBzPrev}}" disabled="{{iBzPrevDis}}" aria-label="Earlier" style="width: 28px; height: 28px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 14px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button></sc-if><span style="flex: 1; min-width: 0; font-size: calc(12px * {{fsK}}); color: {{g6B}}">{{iBzRange}}</span><sc-if value="{{iBzStep}}" hint-placeholder-val="{{ true }}"><button onClick="{{iBzNext}}" disabled="{{iBzNextDis}}" aria-label="Later" style="width: 28px; height: 28px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 14px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button></sc-if></div>
+<div role="list" aria-label="Rings" style="display: grid; grid-template-columns: {{iBzRingCols}}; gap: 2px">
+<sc-for list="{{iBzRings}}" as="rg" hint-placeholder-count="7"><div role="listitem" title="{{rg.tip}}" aria-label="{{rg.tip}}" style="display: flex; flex-direction: column; align-items: center; min-width: 0">
+<div style="position: relative; width: {{rg.box}}px; height: {{rg.box}}px">
+<svg aria-hidden="true" viewBox="0 0 40 40" style="width: 100%; height: 100%; display: block">
+<circle cx="20" cy="20" r="16" fill="none" stroke="#EFE7D6" stroke-width="5" stroke-dasharray="{{rg.dash}}"></circle>
+<sc-if value="{{rg.hasArc}}" hint-placeholder-val="{{ true }}"><circle cx="20" cy="20" r="16" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="{{rg.da}}" transform="rotate(-90 20 20)" style="stroke: {{rg.col}}"></circle></sc-if>
+<sc-if value="{{rg.hasOver}}" hint-placeholder-val="{{ false }}"><circle cx="20" cy="20" r="16" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="{{rg.oda}}" transform="rotate(-90 20 20)" style="stroke: {{rg.overCol}}"></circle></sc-if>
 </svg>
-<div aria-hidden="true" style="position: relative; height: 14px; margin-top: -6px"><sc-for list="{{iTrLabels}}" as="tl" hint-placeholder-count="7"><span style="position: absolute; top: 0; left: {{tl.pct}}%; transform: translateX(-50%); font-size: calc(10px * {{fsK}}); color: {{g8A}}; white-space: nowrap">{{tl.t}}</span></sc-for></div>
-<div style="display: flex; gap: 12px; flex-wrap: wrap; font-size: calc(11px * {{fsK}}); color: {{g7A}}">
-<sc-for list="{{iTrLegend}}" as="lg" hint-placeholder-count="3"><span style="display: flex; align-items: center; gap: 5px"><sc-if value="{{lg.notCheck}}" hint-placeholder-val="{{ true }}"><span style="width: 12px; height: {{lg.h}}; border-radius: 2px; background: {{lg.bg}}; border-top: {{lg.bt}}"></span></sc-if>{{lg.label}}</span></sc-for>
+<span aria-hidden="true" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; font-size: calc({{rg.fs}}px * {{fsK}}); font-weight: 700; color: #2B2722">{{rg.center}}</span>
+</div>
+<span aria-hidden="true" style="margin-top: 2px; font-size: calc(10.5px * {{fsK}}); font-weight: {{rg.l1w}}; color: {{rg.l1c}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%">{{rg.l1}}</span>
+<span aria-hidden="true" style="font-size: calc(10px * {{fsK}}); color: #9A8F7C; min-height: 1.2em; white-space: nowrap">{{rg.l2}}</span>
+</div></sc-for>
+</div>
+<div style="position: relative">
+<svg role="img" aria-label="{{iBzAria}}" viewBox="0 0 300 110" style="width: 100%; height: auto; display: block">
+<sc-for list="{{iBzSeps}}" as="sp" hint-placeholder-count="3"><line x1="{{sp.x}}" x2="{{sp.x}}" y1="8" y2="94" stroke="#F1EBDD" stroke-width="1"></line></sc-for>
+<sc-if value="{{iBzStart}}" hint-placeholder-val="{{ false }}"><line x1="{{iBzStartX}}" x2="{{iBzStartX}}" y1="8" y2="94" stroke="#B5A88F" stroke-width="1" stroke-dasharray="2 2"></line></sc-if>
+<line x1="0" x2="252" y1="{{iBzTgtY}}" y2="{{iBzTgtY}}" stroke-width="1.2" stroke-dasharray="5 3" style="stroke: {{TK.tA0526A}}"></line>
+<sc-if value="{{iBzHasMn}}" hint-placeholder-val="{{ true }}"><line x1="0" x2="252" y1="{{iBzMnY}}" y2="{{iBzMnY}}" stroke="#B5A88F" stroke-width="1.2" stroke-dasharray="2 3"></line></sc-if>
+<sc-for list="{{iBzGhosts}}" as="gh" hint-placeholder-count="4"><rect x="{{gh.x}}" y="88" width="{{gh.w}}" height="6" rx="2" fill="none" stroke="#E2D8C4" stroke-dasharray="2 2"></rect></sc-for>
+<sc-for list="{{iBzBars}}" as="bb" hint-placeholder-count="5"><g><title>{{bb.tip}}</title><rect x="{{bb.x}}" y="{{bb.y}}" width="{{bb.w}}" height="{{bb.h}}" rx="2" stroke-width="1" style="fill: {{bb.fill}}; stroke: {{bb.stroke}}"></rect></g></sc-for>
+<sc-if value="{{iBzOvShow}}" hint-placeholder-val="{{ false }}"><polyline points="{{iBzOvLine}}" fill="none" stroke="#3F7A5A" stroke-width="1.8"></polyline><sc-for list="{{iBzOvPts}}" as="op" hint-placeholder-count="2"><circle cx="{{op.x}}" cy="{{op.y}}" r="2.6" fill="#3F7A5A"></circle></sc-for></sc-if>
+<line x1="0" x2="252" y1="94" y2="94" stroke="#E2D8C4" stroke-width="1"></line>
+
+</svg>
+<div aria-hidden="true" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none">
+<span style="position: absolute; white-space: nowrap; line-height: 1; left: 85.6%; top: {{iBzTgtTp}}%; font-size: calc(10px * {{fsK}}); color: {{TK.tA0526A}}">{{iBzTgtL}}</span>
+<sc-if value="{{iBzHasMn}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; white-space: nowrap; line-height: 1; left: 85.6%; top: {{iBzMnTp}}%; font-size: calc(10px * {{fsK}}); color: #7A7064">{{iBzMnL}}</span></sc-if>
+<sc-if value="{{iBzStart}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; white-space: nowrap; line-height: 1; left: {{iBzStartPl}}%; top: 2%; font-size: calc(9px * {{fsK}}); color: #9A8F7C">Started</span></sc-if>
+<sc-for list="{{iBzBars}}" as="bv" hint-placeholder-count="5"><span style="position: absolute; white-space: nowrap; line-height: 1; left: {{bv.vl}}%; top: {{bv.vtp}}%; transform: translateX(-50%); font-size: calc(10px * {{fsK}}); color: #2B2722">{{bv.vt}}</span></sc-for>
+<sc-if value="{{iBzOvShow}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; white-space: nowrap; line-height: 1; left: {{iBzOvPl}}%; top: {{iBzOvTp}}%; font-size: calc(9.5px * {{fsK}}); color: #3F7A5A; background: rgba(255,253,249,0.8); padding: 0 2px; border-radius: 3px">{{iBzOvLast}}</span></sc-if>
+<sc-for list="{{iBzLabels}}" as="bl" hint-placeholder-count="7"><span style="position: absolute; white-space: nowrap; line-height: 1; left: {{bl.pl}}%; top: 89%; transform: {{bl.tx}}; font-size: calc(10px * {{fsK}}); color: #6B6358">{{bl.t}}</span></sc-for>
 </div>
 </div>
+<div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: calc(11px * {{fsK}}); color: {{g7A}}">
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 2px; background: {{TK.tA0526A}}"></span>Reached goal</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 2px; background: {{TK.tE2B9C4}}"></span>Still counts</span>
+<span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #D9CFBC"></span>Under</span>
+</div>
+<sc-if value="{{iBzHasHelped}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: calc(12px * {{fsK}}); color: #4A443B">
+<button role="switch" aria-checked="{{iBzOvOn}}" onClick="{{iBzOvToggle}}" style="display: flex; align-items: center; gap: 8px; border: 0; background: transparent; padding: 0; min-height: 30px; color: #4A443B; font-size: calc(12px * {{fsK}})"><span aria-hidden="true" style="width: 30px; height: 18px; border-radius: 9px; position: relative; flex: none; background: {{iBzOvBg}}"><span style="position: absolute; top: 2px; left: {{iBzOvKx}}px; width: 14px; height: 14px; border-radius: 7px; background: #FFFFFF"></span></span>Show with what it helps</button>
+<sc-if value="{{iBzOvMany}}" hint-placeholder-val="{{ false }}"><label for="ibz-ov" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Which one</label><select id="ibz-ov" value="{{iBzOvSel}}" onChange="{{iBzOvPick}}" style="height: 28px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 6px; font: inherit; font-size: calc(12px * {{fsK}}); color: #2B2722"><sc-for list="{{iBzOvOpts}}" as="oo" hint-placeholder-count="2"><option value="{{oo.v}}">{{oo.l}}</option></sc-for></select></sc-if>
+<sc-if value="{{iBzOvShow}}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 5px; color: #3F7A5A"><span style="width: 12px; height: 2px; background: #3F7A5A"></span>{{iBzOvName}}</span></sc-if>
+<sc-if value="{{iBzOvNone}}" hint-placeholder-val="{{ false }}"><span style="color: {{g7A}}">Nothing logged for {{iBzOvName}} in this stretch.</span></sc-if>
+</div></sc-if>
 <div style="display: flex; align-items: center; gap: 8px; border-top: 1px solid #EFE7D6; padding: 8px 2px 0">
 <span style="flex: 1; font-size: calc(13px * {{fsK}}); color: #2B2722"><strong>Today:</strong> {{iTodayText}}</span>
 <sc-for list="{{iQuick}}" as="qk" hint-placeholder-count="2">
@@ -11482,6 +11507,112 @@ class Component extends DCLogic {
       const sel2 = (id, label, val, opts, fn) => ({ id: 'if-' + id, label: label, isInput: false, isSelect: true, type: '', value: val, set: (e) => fn(e.target.value), opts: opts.map(o => ({ v: o[0], l: o[1] })) });
       const toISO = (d) => { const x = this.dateFor(d); return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0'); };
       const fromISO = (v) => { const q = v.split('-'); const dt = new Date(+q[0], +q[1] - 1, +q[2]); const base = this.dateFor(0); base.setHours(0, 0, 0, 0); return Math.round((dt - base) / 86400000); };
+
+      // Building progress: rings on top (days in Week, 4 summary rings otherwise) and a bar chart below, with an optional line for what it helps.
+      const bviz = () => {
+        const tgt = g.daily || 1, mn = Math.max(1, Math.min(g.minimum || 1, tgt));
+        const st0 = typeof g.startDay === 'number' ? Math.min(0, g.startDay) : 0;
+        const keys = [].concat(Object.keys(g.logs || {}), Object.keys(g.totals || {})).map(Number).filter(n => !isNaN(n) && n <= 0);
+        const first = Math.min(st0, keys.length ? Math.min.apply(null, keys) : 0);
+        const R = Object.assign({ mode: (s.settings && s.settings.growRange) || 'week', shift: 0, from: null, to: null }, (s.iRng || {})[g.id] || {});
+        if (['week', 'month', 'year', 'start', 'custom'].indexOf(R.mode) < 0) { R.mode = (s.settings && s.settings.growRange) || 'week'; R.shift = 0; }
+        const setR = (p2) => this.setState({ iRng: Object.assign({}, this.state.iRng || {}, { [g.id]: Object.assign({}, R, p2) }) });
+        const t0 = this.dateFor(0); t0.setHours(0, 0, 0, 0);
+        const offOf = (dt) => Math.round((dt - t0) / 86400000);
+        const md = (d) => this.MONTHS[this.dateFor(d).getMonth()].slice(0, 3) + ' ' + this.dateFor(d).getDate();
+        let pFrom, pTo, perTxt = '';
+        if (R.mode === 'week') { pFrom = this.weekStartOff(0) - R.shift * 7; pTo = pFrom + 6; perTxt = R.shift === 0 ? 'This week' : R.shift === 1 ? 'Last week' : R.shift + ' weeks ago'; }
+        else if (R.mode === 'month') { const a = new Date(t0.getFullYear(), t0.getMonth() - R.shift, 1); pFrom = offOf(a); pTo = offOf(new Date(a.getFullYear(), a.getMonth() + 1, 0)); perTxt = R.shift === 0 ? 'This month' : R.shift === 1 ? 'Last month' : this.MONTHS[a.getMonth()] + ' ' + a.getFullYear(); }
+        else if (R.mode === 'year') { const y = t0.getFullYear() - R.shift; pFrom = offOf(new Date(y, 0, 1)); pTo = offOf(new Date(y, 11, 31)); perTxt = R.shift === 0 ? 'This year' : String(y); }
+        else if (R.mode === 'custom') { pFrom = typeof R.from === 'number' ? R.from : first; pTo = typeof R.to === 'number' ? Math.min(0, R.to) : 0; if (pFrom > pTo) { const x = pFrom; pFrom = pTo; pTo = x; } perTxt = 'Custom'; }
+        else { pFrom = first; pTo = 0; perTxt = 'All'; }
+        const canStep = R.mode === 'week' || R.mode === 'month' || R.mode === 'year';
+        const val = (d) => d > 0 ? 0 : buildVal(g, d);
+        const colOfV = (v) => v >= tgt ? this.TK.tA0526A : v >= mn ? this.TK.tE2B9C4 : '#D9CFBC';
+        const nTot = pTo - pFrom + 1;
+        const past = []; for (let d = pFrom; d <= Math.min(0, pTo); d++) past.push({ d: d, v: val(d) });
+        // rings
+        const rings = [];
+        if (R.mode === 'week') {
+          const r = 16, C = 2 * Math.PI * r;
+          for (let i = 0; i < 7; i++) { const d = pFrom + i, fut = d > 0, v = val(d), f = Math.min(1, v / tgt), over = Math.min(1, Math.max(0, (v - tgt) / tgt));
+            rings.push({ box: 46, da: (f * C).toFixed(1) + ' ' + C.toFixed(1), col: colOfV(v), hasArc: !fut && v > 0, hasOver: over > 0, oda: (over * C).toFixed(1) + ' ' + C.toFixed(1), overCol: this.TK.t6E2F43, fs: 10,
+              dash: fut ? '3 3' : 'none', center: fut ? '' : v > 0 ? kShort(v) : '–', l1: this.DSHORT[this.dowFor(d)], l1w: d === 0 ? 700 : 400, l1c: d === 0 ? this.TK.t6E2F43 : '#6B6358', l2: fut || v <= 0 ? '' : Math.round(v / tgt * 100) + '%',
+              tip: md(d) + ': ' + (fut ? 'not yet' : Math.round(v).toLocaleString('en-US') + ' ' + (g.unit || '') + ' · ' + Math.round(v / tgt * 100) + '% of goal') }); }
+        } else {
+          const r = 16, C = 2 * Math.PI * r, logged = past.filter(x => x.v > 0), sumL = logged.reduce((q, x) => q + x.v, 0), avg = logged.length ? sumL / logged.length : 0;
+          const defs = [
+            { n: logged.length, of: nTot, l1: 'days logged', col: '#C9B9A4' },
+            { n: past.filter(x => x.v >= mn).length, of: nTot, l1: 'at ' + kShort(mn) + '+', col: this.TK.tE2B9C4 },
+            { n: past.filter(x => x.v >= tgt).length, of: nTot, l1: 'at goal', col: this.TK.tA0526A },
+            { n: avg, of: tgt, l1: 'avg logged day', col: colOfV(avg), isAvg: true }];
+          defs.forEach((x, i) => { const f = Math.min(1, x.of ? x.n / x.of : 0);
+            rings.push({ box: 52, da: (f * C).toFixed(1) + ' ' + C.toFixed(1), col: x.col, hasArc: f > 0, hasOver: false, oda: '0 100', overCol: 'none', dash: 'none', fs: 11,
+              center: x.isAvg ? (avg > 0 ? kShort(avg) : '–') : String(x.n), l1: x.l1, l1w: 400, l1c: '#6B6358', l2: x.isAvg ? Math.round(avg / tgt * 100) + '% of goal' : 'of ' + x.of,
+              tip: x.isAvg ? 'Average on days you logged: ' + Math.round(avg).toLocaleString('en-US') + ' ' + (g.unit || '') : x.n + ' of ' + x.of + ' ' + x.l1 }); });
+        }
+        // buckets for the bar chart
+        let unit = 'day';
+        if (R.mode === 'year') unit = 'month';
+        else if (R.mode === 'start' || R.mode === 'custom') unit = nTot <= 92 ? 'day' : nTot <= 548 ? 'week' : 'month';
+        const bk = [];
+        if (unit === 'day') { for (let d = pFrom; d <= pTo; d++) bk.push({ d0: d, d1: d }); }
+        else if (unit === 'week') { let w = this.weekStartOff(pFrom); while (w <= pTo) { bk.push({ d0: Math.max(w, pFrom), d1: Math.min(w + 6, pTo) }); w += 7; } }
+        else { const a = this.dateFor(pFrom); let y = a.getFullYear(), m = a.getMonth(); while (true) { const d0 = offOf(new Date(y, m, 1)), d1 = offOf(new Date(y, m + 1, 0)); if (d0 > pTo) break; bk.push({ d0: Math.max(d0, pFrom), d1: Math.min(d1, pTo), y: y, m: m }); m++; if (m > 11) { m = 0; y++; } } }
+        bk.forEach(b => { let sum = 0, n = 0; for (let d = b.d0; d <= Math.min(0, b.d1); d++) { const v = val(d); if (v > 0) { sum += v; n++; } } b.v = unit === 'day' ? val(b.d0) : (n ? sum / n : 0); b.fut = b.d0 > 0; b.today = b.d0 <= 0 && b.d1 >= 0; });
+        const W = 252, top = 12, base = 94;
+        const maxV = Math.max(tgt * 1.12, ...bk.map(b => b.v));
+        const Y = (v) => +(base - v / maxV * (base - top)).toFixed(1);
+        const slot = W / Math.max(1, bk.length), bw = Math.max(2, Math.min(28, slot * 0.7));
+        const showVals = bk.length <= 14;
+        const bars = [], ghosts = [], labels = [], seps = [];
+        bk.forEach((b, i) => { const cx = slot * i + slot / 2;
+          if (b.fut && bk.length <= 31) ghosts.push({ x: (cx - bw / 2).toFixed(1), w: bw.toFixed(1) });
+          if (!b.fut && b.v > 0) bars.push({ x: (cx - bw / 2).toFixed(1), y: Y(b.v), w: bw.toFixed(1), h: Math.max(1, base - Y(b.v)).toFixed(1), fill: colOfV(b.v), stroke: b.today ? this.TK.t6E2F43 : 'none',
+            tip: (unit === 'day' ? md(b.d0) : unit === 'week' ? 'Week of ' + md(b.d0) : this.MONTHS[b.m] + ' ' + b.y) + ': ' + Math.round(b.v).toLocaleString('en-US') + ' ' + (g.unit || '') + (unit === 'day' ? '' : ' a day on days logged'), vl: (cx / 300 * 100).toFixed(2), vtp: ((Y(b.v) - 12) / 110 * 100).toFixed(2), vt: showVals ? kShort(b.v) : '' });
+          let t = '';
+          if (unit === 'day') { const dt = this.dateFor(b.d0);
+            if (bk.length <= 7) t = this.DSHORT[dt.getDay()];
+            else if (bk.length <= 14) t = this.DSHORT[dt.getDay()].charAt(0) + ' ' + dt.getDate();
+            else if (dt.getDay() === (s.settings.weekStart || 0) || i === 0) { t = (i === 0 || dt.getDate() <= 7) ? md(b.d0) : String(dt.getDate()); if (i > 0) seps.push({ x: (slot * i).toFixed(1) }); } }
+          else if (unit === 'week') { const dt = this.dateFor(b.d0); if (i === 0 || dt.getDate() <= 7) { t = this.MONTHS[dt.getMonth()].slice(0, 3); if (i > 0) seps.push({ x: (slot * i).toFixed(1) }); } }
+          else { t = bk.length <= 12 && R.mode === 'year' ? this.MONTHS[b.m].charAt(0) : (b.m === 0 || i === 0 ? this.MONTHS[b.m].slice(0, 3) + " '" + String(b.y).slice(2) : (bk.length <= 18 ? this.MONTHS[b.m].charAt(0) : '')); }
+          if (t) { const left = unit === 'day' && bk.length > 14; labels.push({ t: t, pl: ((left ? slot * i + 1 : cx) / 300 * 100).toFixed(2), tx: left ? 'none' : 'translateX(-50%)' }); }
+        });
+        const startIn = st0 > pFrom && st0 <= pTo;
+        const startX = startIn ? (slot * bk.findIndex(b => st0 >= b.d0 && st0 <= b.d1)).toFixed(1) : '0';
+        // overlay: what this habit helps
+        const helped = (s.goals || []).filter(x => x.id !== g.id && (x.helpers || []).indexOf(g.id) >= 0);
+        const ovSel = (s.iOv || {})[g.id], ovOn = !!ovSel && helped.some(x => x.id === ovSel);
+        const hg = ovOn ? helped.find(x => x.id === ovSel) : null;
+        let ovPts = [], ovLast = '';
+        if (hg) { const hk = kindOf(hg);
+          const hv = (d) => { if (hk === 'reach') { const e = (hg.entries || []).find(y => y.d === d); return e ? +e.v : null; } if (hk === 'track') { const es = (hg.tlog || []).filter(y => y.d === d); return es.length ? es.reduce((q, y) => q + (+y.v || 0), 0) : null; } const v = hk === 'break' ? brkVal(hg, d) : buildVal(hg, d); return v > 0 || (hk === 'break' && hg.logs && typeof hg.logs[d] === 'number') ? v : null; };
+          bk.forEach((b, i) => { if (b.fut) return; let sum = 0, n = 0, lastV = null; for (let d = b.d0; d <= Math.min(0, b.d1); d++) { const v = hv(d); if (v !== null) { sum += v; n++; lastV = v; } } if (n) ovPts.push({ i: i, v: hk === 'reach' && unit === 'day' ? lastV : sum / n }); });
+          if (ovPts.length) { const lo = Math.min(...ovPts.map(q => q.v)), hi = Math.max(...ovPts.map(q => q.v)), span = hi - lo || 1;
+            ovPts = ovPts.map(q => ({ x: (slot * q.i + slot / 2).toFixed(1), y: (top + 8 + (1 - (q.v - lo) / span) * (base - top - 24)).toFixed(1), v: q.v }));
+            ovLast = String(Math.round(ovPts[ovPts.length - 1].v * 10) / 10); } }
+        const ovUnit = hg ? (hg.unit || '') : '';
+        return {
+          iBzModes: [['week', 'Week'], ['month', 'Month'], ['year', 'Year'], ['start', 'All'], ['custom', 'Custom']].map(o => { const on = R.mode === o[0]; return { label: o[1], on: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? this.TK.t6E2F43 : '#6B6358', shadow: on ? '0 1px 3px rgba(0,0,0,0.12)' : 'none', set: () => setR(o[0] === 'custom' ? { mode: 'custom', from: pFrom, to: Math.min(0, pTo), shift: 0 } : { mode: o[0], shift: 0 }) }; }),
+          iBzStep: canStep, iBzPrev: () => setR({ shift: R.shift + 1 }), iBzNext: () => setR({ shift: Math.max(0, R.shift - 1) }), iBzPrevDis: pFrom <= first, iBzNextDis: R.shift === 0,
+          iBzRange: perTxt + ' · ' + md(pFrom) + ' – ' + (pTo === 0 ? 'today' : md(pTo)),
+          iBzCustom: R.mode === 'custom', iBzFrom: toISO(pFrom), iBzTo: toISO(Math.min(0, pTo)), iBzMin: toISO(Math.min(first, -3650)), iBzMax: toISO(0),
+          iBzOnFrom: (e) => { if (e.target.value) setR({ from: fromISO(e.target.value) }); }, iBzOnTo: (e) => { if (e.target.value) setR({ to: fromISO(e.target.value) }); },
+          iBzRings: rings, iBzRingCols: 'repeat(' + rings.length + ', minmax(0, 1fr))',
+          iBzTgtTp: ((Y(tgt) - 6) / 110 * 100).toFixed(2), iBzMnTp: ((Y(mn) - 6) / 110 * 100).toFixed(2), iBzStartPl: (+startX / 300 * 100 + 0.6).toFixed(2),
+          iBzBars: bars, iBzGhosts: ghosts, iBzLabels: labels, iBzSeps: seps, iBzTgtY: Y(tgt), iBzMnY: Y(mn), iBzHasMn: mn < tgt, iBzTgtL: kShort(tgt) + ' goal', iBzMnL: kShort(mn),
+          iBzStart: startIn, iBzStartX: startX,
+          iBzHasHelped: helped.length > 0, iBzOvOn: ovOn ? 'true' : 'false', iBzOvShow: ovOn && ovPts.length > 0, iBzOvPts: ovPts, iBzOvLine: ovPts.map(q => q.x + ',' + q.y).join(' '),
+          iBzOvLast: ovLast + (ovUnit ? ' ' + ovUnit : ''), iBzOvPl: ovPts.length ? (Math.min(240, +ovPts[ovPts.length - 1].x + 5) / 300 * 100).toFixed(2) : '0', iBzOvTp: ovPts.length ? ((+ovPts[ovPts.length - 1].y - 6) / 110 * 100).toFixed(2) : '0',
+          iBzOvName: hg ? hg.title : (helped[0] ? helped[0].title : ''), iBzOvMany: helped.length > 1, iBzOvOpts: helped.map(x => ({ v: x.id, l: x.title })), iBzOvSel: ovSel || (helped[0] ? helped[0].id : ''),
+          iBzOvToggle: () => this.setState({ iOv: Object.assign({}, this.state.iOv || {}, { [g.id]: ovOn ? '' : (ovSel && helped.some(x => x.id === ovSel) ? ovSel : (helped[0] ? helped[0].id : '')) }) }),
+          iBzOvPick: (e) => this.setState({ iOv: Object.assign({}, this.state.iOv || {}, { [g.id]: e.target.value }) }),
+          iBzOvNone: ovOn && !ovPts.length,
+          iBzOvBg: ovOn ? this.TK.t6E2F43 : '#D8CDB6', iBzOvKx: ovOn ? 14 : 2,
+          iBzAria: 'Bar chart of ' + (g.unit || 'amounts') + ', ' + perTxt + '. Goal ' + kShort(tgt) + '.'
+        };
+      };
       const trend = (isB) => {
         const st0 = typeof g.startDay === 'number' ? Math.min(0, g.startDay) : 0;
         const R = Object.assign({ mode: (s.settings && s.settings.growRange) || 'week', shift: 0, from: null, to: null }, (s.iRng || {})[g.id] || {});
@@ -11565,7 +11696,7 @@ class Component extends DCLogic {
         const Y = (v) => Math.round(70 - v / maxV * 66);
         const hb = s.habits.find(h => h.id === g.habitId);
         const updHabit = (p) => { if (hb) this.setState({ habits: this.state.habits.map(h => h.id === hb.id ? Object.assign({}, h, p) : h) }); };
-        Object.assign(iVals, trend(true), {
+        Object.assign(iVals, trend(true), bviz(), {
           iIsBuild: true,
           iStats: [
             { big: b.hit + ' / 14', small: 'days at ' + kShort(b.tgt) + ' ' + (g.unit || '') },
