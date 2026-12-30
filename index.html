@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 29, 7:58 PM';</script>
+<script>window.__plannerBuild = 'Dec 30, 8:28 AM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -8638,6 +8638,7 @@ class Component extends DCLogic {
 
   // ---------- break it up ----------
   openBreak(t) {
+    this._sheetFrom = { page: this.state.mobilePage, view: this.state.view, edit: t.id };
     this.setState({
       sheet: {
         taskId: t.id, groupId: null, title: t.title, est: t.mins, mode: 'equal',
@@ -8653,6 +8654,7 @@ class Component extends DCLogic {
   }
   openGroupEdit(gid) {
     const s = this.state;
+    this._sheetFrom = { page: s.mobilePage, view: s.view, edit: s.editing || (this._sheetFromEdit || null) }; this._sheetFromEdit = null;
     const g = s.groups[gid];
     const pieces = this.openPieces(gid);
     const est = pieces.reduce((a, t) => a + t.mins, 0) || 30;
@@ -8700,6 +8702,14 @@ class Component extends DCLogic {
     const slicey = sh.steps.some(x => /(?:Slice \d+ of \d+|\(\d+\/\d+\))$/.test((x.title || '').trim()));
     return sh.steps.map((st, i) => ({ title: (st.title || '').trim() || (slicey ? ((sh.title || '').trim() || 'Slice') + ' (' + (i + 1) + '/' + sh.steps.length + ')' : 'Step ' + (i + 1)), mins: st.mins, srcId: st.srcId || null }));
   }
+  // After the Break-it-up sheet closes, go back to where you were: same page, same task open (or its replacement).
+  sheetReturn(editId) {
+    const f = this._sheetFrom; this._sheetFrom = null; if (!f) return;
+    const st = { mobilePage: f.page };
+    const id = editId !== undefined ? editId : f.edit;
+    if (id && this.state.tasks.some(t => t.id === id)) st.editing = id;
+    this.setState(st);
+  }
   applySheet() {
     const s = this.state;
     const sh = s.sheet;
@@ -8717,7 +8727,7 @@ class Component extends DCLogic {
       groups[gid] = { id: gid, title: (sh.title || '').trim() || t.title, mins: sh.est };
       const days = this.sheetDays(sh, pieces.length);
       const landPri = (t.dayAssign === null || t.dayAssign === undefined) ? this.state.settings.defaultPri : t.pri;
-      const made = pieces.map((p, i) => { const nt = { id: gid + '-' + i, title: p.title, mins: p.mins, pri: t.pri, bucket: t.bucket, groupId: gid }; ['cat', 'flag'].forEach(k => { if (t[k]) nt[k] = t[k]; }); const d = days[i]; if (d !== null && d !== undefined) { nt.dayAssign = d; nt.bucket = 'week'; nt.weekOf = this.weekStartOff(d); nt.pri = landPri; } else if (t.dayAssign !== null && t.dayAssign !== undefined) { nt.dayAssign = t.dayAssign; nt.weekOf = t.weekOf; } else if (t.weekOf !== undefined) { nt.weekOf = t.weekOf; } return nt; });
+      const made = pieces.map((p, i) => { const nt = { id: gid + '-' + i, title: p.title, mins: p.mins, pri: t.pri, bucket: t.bucket, groupId: gid }; ['cat', 'flag', 'courseId', 'assignmentId', 'workDesc', 'noEarly'].forEach(k => { if (t[k]) nt[k] = t[k]; }); const d = days[i]; if (d !== null && d !== undefined) { nt.dayAssign = d; nt.bucket = 'week'; nt.weekOf = this.weekStartOff(d); nt.pri = landPri; } else if (t.dayAssign !== null && t.dayAssign !== undefined) { nt.dayAssign = t.dayAssign; nt.weekOf = t.weekOf; } else if (t.weekOf !== undefined) { nt.weekOf = t.weekOf; } return nt; });
       tasks.splice(idx, 1, ...made);
     } else {
       const gid = sh.groupId;
@@ -8735,6 +8745,7 @@ class Component extends DCLogic {
         const src = srcId && byIdS[srcId] && !used[srcId] ? byIdS[srcId] : null;
         const nt = { id: src ? src.id : gid + '-' + n + '-' + i, title: p.title, mins: p.mins, pri: anyPiece.pri, bucket: anyPiece.bucket, weekOf: anyPiece.weekOf, groupId: gid };
         if (src) { used[src.id] = true; KEEP.forEach(k => { if (src[k] !== undefined) nt[k] = src[k]; }); }
+        ['courseId', 'assignmentId', 'workDesc', 'noEarly'].forEach(k => { const v = src && src[k] !== undefined ? src[k] : anyPiece[k]; if (v !== undefined && v !== null) nt[k] = v; });
         return nt;
       });
       tasks = before.concat(made, after).map(t => t.groupId === gid ? Object.assign({}, t, { flag: sh.flag || null, cat: sh.cat || null }) : t);
@@ -8752,6 +8763,7 @@ class Component extends DCLogic {
       tasks = tasks.map(t => ren[t.id] && ren[t.id] !== t.title ? Object.assign({}, t, { title: ren[t.id] }) : t);
     }
     this.setState({ tasks: tasks, groups: groups, sheet: null, nextId: n + 1 });
+    { const gidR = sh.taskId ? 'g' + n : sh.groupId, keepId = this._sheetFrom && this._sheetFrom.edit, f0 = tasks.find(t => t.id === keepId) || tasks.find(t => t.groupId === gidR && !t.done); setTimeout(() => this.sheetReturn(f0 ? f0.id : null), 0); }
     this.setToast(sh.groupId ? 'Saved "' + ((sh.title || '').trim() || 'task') + '".' : pieces.length + ' pieces ready. Start with the first one.');
   }
   // In the task editor: a finished or planned piece can be reopened (back into the steps) or removed.
@@ -8786,11 +8798,13 @@ class Component extends DCLogic {
     let merged;
     if (!others.length) {
       merged = { id: 'm' + s.nextId, title: g.title, mins: sum, pri: open[0].pri, bucket: open[0].bucket, weekOf: open[0].weekOf, cat: open[0].cat || null, flag: open[0].flag || null, note: g.note || '' };
+      ['courseId', 'assignmentId', 'workDesc', 'noEarly'].forEach(k => { const src0 = open.find(t => t[k] !== undefined && t[k] !== null); if (src0) merged[k] = src0[k]; });
       if (extra) Object.keys(extra).forEach(k => { if (extra[k] !== undefined) merged[k] = extra[k]; });
       delete groups[gid];
     } else {
       // finished and planned pieces keep their history as their own tasks; everything else becomes one task again
       merged = { id: 'm' + s.nextId, title: g.title, mins: sum, pri: open[0].pri, bucket: open[0].bucket, weekOf: open[0].weekOf, cat: open[0].cat || null, flag: open[0].flag || null, note: g.note || '' };
+      ['courseId', 'assignmentId', 'workDesc', 'noEarly'].forEach(k => { const src0 = open.find(t => t[k] !== undefined && t[k] !== null); if (src0) merged[k] = src0[k]; });
       if (extra) Object.keys(extra).forEach(k => { if (extra[k] !== undefined) merged[k] = extra[k]; });
       if (extra && typeof extra.mins === 'number') merged.mins = sum || extra.mins;
       for (let i = 0; i < rest.length; i++) if (rest[i].groupId === gid) { const x = Object.assign({}, rest[i]); delete x.groupId; if (String(x.title || '').indexOf(g.title) !== 0) x.title = g.title + ' · ' + x.title; rest[i] = x; }
@@ -9255,7 +9269,7 @@ class Component extends DCLogic {
       canSplit: t.mins > 30 && !t.groupId && !sc,
       edHead: t.groupId && s.groups[t.groupId] ? 'Slice details' : 'Task details',
       inGroup: !!(t.groupId && s.groups[t.groupId]), groupName: t.groupId && s.groups[t.groupId] ? s.groups[t.groupId].title : '',
-      editGroup: () => { const gid = t.groupId; thenDo(() => { this.setState({ editing: null, editDraft: null }); setTimeout(() => this.openGroupEdit(gid), 0); }); },
+      editGroup: () => { const gid = t.groupId; this._sheetFromEdit = t.id; thenDo(() => { this.setState({ editing: null, editDraft: null }); setTimeout(() => this.openGroupEdit(gid), 0); }); },
       grpSum: (() => { if (!t.groupId) return ''; const ps = s.tasks.filter(x => x.groupId === t.groupId); const dn = ps.filter(x => x.done).length; return this.fmtDur(ps.reduce((a, x) => a + (x.mins || 0), 0)) + ' · ' + dn + ' of ' + ps.length + ' done'; })(),
       grpPieces: !t.groupId ? [] : (() => { const smp = this.schedMap(); return s.tasks.filter(x => x.groupId === t.groupId).map(x => {
         const cur = x.id === t.id, scx = smp[x.id];
@@ -10426,7 +10440,7 @@ class Component extends DCLogic {
         shCatOpts: [{ v: '', l: 'No category' }].concat(this.CAT_ORDER.map(k => ({ v: k, l: this.CATS[k].name }))),
         shNote: sh.note || '', onShNote: (e) => this.patchSheet({ note: e.target.value }),
         sheetCanMerge: !!sh.groupId && this.openPieces(sh.groupId).length > 0,
-        sheetMerge: () => { const c = this.state.sheet; if (!c || !c.groupId) return; this.mergeBack(c.groupId, { title: (c.title || '').trim() || undefined, mins: c.est + 0, flag: c.flag || null, cat: c.cat || null, note: c.note || '' }); this.setState({ sheet: null }); },
+        sheetMerge: () => { const c = this.state.sheet; if (!c || !c.groupId) return; const mid = 'm' + this.state.nextId; this.mergeBack(c.groupId, { title: (c.title || '').trim() || undefined, mins: c.est + 0, flag: c.flag || null, cat: c.cat || null, note: c.note || '' }); this.setState({ sheet: null }); setTimeout(() => this.sheetReturn(mid), 0); },
         sheetTitle: sh.title,
         sheetIsGroup: !!sh.groupId, sheetNotGroup: !sh.groupId,
         sheetKicker: sh.groupId ? 'Edit the whole task' : 'Break it up',
@@ -10505,7 +10519,7 @@ class Component extends DCLogic {
         stepsTotalText: totalText,
         stepsTotalColor: '#2B2722',
         applyLabel: sh.groupId ? 'Save' : 'Make ' + pieces.length + (pieces.length === 1 ? ' piece' : ' pieces'),
-        closeSheet: () => this.setState({ sheet: null }),
+        closeSheet: () => { this.setState({ sheet: null }); setTimeout(() => this.sheetReturn(), 0); },
         applySheet: () => this.applySheet()
       };
     }
@@ -14730,8 +14744,8 @@ class Component extends DCLogic {
       tIn: s.touch ? 48 : 36, tFs: s.touch ? 17 : 15, tAreaFs: s.touch ? 16 : 13.5, tAddH: s.touch ? 44 : 30,
       leftW: narrow ? 'auto' : 'clamp(460px, 44%, 680px)',
       leftFlex: narrow ? '1 1 auto' : 'none',
-      leftDisp: isMonth ? 'none' : (!narrow || s.mobilePage === 'left' ? 'block' : 'none'),
-      rightDisp: isMonth || !narrow || s.mobilePage === 'right' ? 'block' : 'none',
+      leftDisp: isMonth ? 'none' : (!narrow || s.mobilePage === 'left' || s.sheet ? 'block' : 'none'),
+      rightDisp: isMonth || !narrow || (s.mobilePage === 'right' && !s.sheet) ? 'block' : 'none',
       spineDisp: narrow || isMonth ? 'none' : 'flex',
       rightRadius: narrow || isMonth ? '10px' : '3px 10px 10px 3px',
       showGoRight: false,
