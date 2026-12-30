@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 30, 8:28 AM';</script>
+<script>window.__plannerBuild = 'Dec 30, 8:35 AM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -1274,18 +1274,10 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </sc-if>
 <p style="margin: 0; font-size: calc(14px * {{fsK}}); color: {{g6B}}">{{sheetSub}}</p>
 </header>
-<div style="display: flex; flex-direction: column; gap: 4px">
-<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
-<label for="sheet-h" style="font-size: calc(13px * {{fsK}}); font-weight: 700; color: #2B2722; margin-right: 4px">Total time</label>
-<input id="sheet-h" type="number" onFocus="{{selAll}}" inputmode="numeric" min="0" max="99" value="{{totH}}" onChange="{{ndIn}}" onInput="{{ndIn}}" onBlur="{{onTotH}}" onKeyDown="{{ndKey}}" style="outline-color: {{TK.tA0526A}}; width: 56px; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; padding: 0 8px; font: inherit; font-size: calc(14px * {{fsK}}); font-weight: 700; color: #2B2722; background: #FFFFFF">
-<span style="display: flex; flex-direction: column; gap: 0px; flex: none"><button onClick="{{totUp}}" aria-label="One hour more total" style="width: 26px; height: 15px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 6px 6px 0 0"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"></path></svg></button><button onClick="{{totDown}}" aria-label="One hour less total" style="width: 26px; height: 15px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center; border-top: 0; border-radius: 0 0 6px 6px"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button></span>
-<span style="font-size: calc(13px * {{fsK}}); color: {{g6B}}">h</span>
-<label for="sheet-m" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Minutes</label>
-<select id="sheet-m" value="{{totM}}" onChange="{{onTotM}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; padding: 0 4px; font: inherit; font-size: calc(14px * {{fsK}}); font-weight: 700; color: #2B2722; background: #FFFFFF"><option value="0">00</option><option value="15">15</option><option value="30">30</option><option value="45">45</option></select>
-<span style="font-size: calc(13px * {{fsK}}); color: {{g6B}}">m</span>
-</div>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid #F1EBDD"><span style="font-size: calc(14px * {{fsK}}); color: #2B2722">Total time</span><span role="group" aria-label="Total time" style="display: inline-flex; align-items: center; flex: none; height: 36px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 18px; background: #FFFFFF"><button onClick="{{stTotDn}}" aria-label="Less" style="width: 36px; height: 34px; flex: none; border: 0; background: transparent; color: {{TK.t6E2F43}}; font-size: calc(17px * {{fsH}}); font-weight: 700; padding: 0; display: flex; align-items: center; justify-content: center">−</button><label for="sheet-tot" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Total time</label><input id="sheet-tot" type="text" onFocus="{{selAll}}" value="{{stTotV}}" onChange="{{stTotIn}}" onKeyDown="{{stKey}}" style="width: 70px; height: 30px; box-sizing: border-box; border: 0; background: transparent; text-align: center; font: inherit; font-size: calc(14.5px * {{fsK}}); font-weight: 700; color: #2B2722; outline-color: {{TK.tA0526A}}; border-radius: 6px"><button onClick="{{stTotUp}}" aria-label="More" style="width: 36px; height: 34px; flex: none; border: 0; background: transparent; color: {{TK.t6E2F43}}; font-size: calc(17px * {{fsH}}); font-weight: 700; padding: 0; display: flex; align-items: center; justify-content: center">+</button></span></div>
 <sc-if value="{{hasLocked}}" hint-placeholder-val="{{ false }}">
-<span style="font-size: calc(12px * {{fsK}}); color: {{g7A}}">{{lockedNote}}</span>
+<span style="font-size: calc(12px * {{fsK}}); color: {{g7A}}; padding-top: 4px">{{lockedNote}}</span>
 </sc-if>
 </div>
 <sc-if value="{{sheetIsGroup}}" hint-placeholder-val="{{ false }}">
@@ -1298,32 +1290,14 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <label for="sheet-note" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Notes for the whole task</label>
 <textarea id="sheet-note" rows="2" value="{{shNote}}" onChange="{{onShNote}}" onInput="{{onShNote}}" placeholder="Notes for the whole task…" style="outline-color: {{TK.tA0526A}}; flex: none; box-sizing: border-box; width: 100%; resize: vertical; border: 1px solid #E6DCC8; border-radius: 10px; padding: 8px 10px; font: inherit; font-size: calc(13.5px * {{fsH}}); color: #2B2722; background: #FFFDF7"></textarea>
 </sc-if>
-<div role="tablist" aria-label="How to break it up" style="align-self: flex-start; display: flex; gap: 2px; background: #EFE7D6; border-radius: 8px; padding: 2px">
-<button role="tab" aria-selected="{{eqSel}}" onClick="{{modeEqual}}" style="height: 30px; padding: 0 14px; border: 0; border-radius: 6px; background: {{eqBg}}; color: {{eqFg}}; font-size: calc(13px * {{fsTab}}); font-weight: 700; box-shadow: {{eqShadow}}">Equal slices</button>
-<button role="tab" aria-selected="{{stSel}}" onClick="{{modeSteps}}" style="height: 30px; padding: 0 14px; border: 0; border-radius: 6px; background: {{stBg}}; color: {{stFg}}; font-size: calc(13px * {{fsTab}}); font-weight: 700; box-shadow: {{stShadow}}">Name the steps</button>
-</div>
+<div role="tablist" aria-label="How to break it up" style="display: flex; gap: 20px; border-bottom: 1px solid #E6DCC8"><button role="tab" aria-selected="{{eqSel}}" onClick="{{modeEqual}}" style="height: 34px; padding: 0; border: 0; border-bottom: 2px solid {{eqLine}}; margin-bottom: -1px; background: transparent; color: {{eqTabC}}; font-size: calc(13.5px * {{fsTab}}); font-weight: 700">Equal slices</button><button role="tab" aria-selected="{{stSel}}" onClick="{{modeSteps}}" style="height: 34px; padding: 0; border: 0; border-bottom: 2px solid {{stLine}}; margin-bottom: -1px; background: transparent; color: {{stTabC}}; font-size: calc(13.5px * {{fsTab}}); font-weight: 700">My own steps</button></div>
 
 <sc-if value="{{sheetEqual}}" hint-placeholder-val="{{ true }}">
-<div style="flex: {{eqFlex}}; min-height: 0; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; align-items: center; gap: 10px">
-<label for="sheet-slice" style="font-size: calc(13px * {{fsK}}); font-weight: 700; color: #2B2722; margin-right: 4px">Slice size</label>
-<input id="sheet-slice" type="number" onFocus="{{selAll}}" inputmode="numeric" min="0" max="12" value="{{sliceH}}" onChange="{{ndIn}}" onInput="{{ndIn}}" onBlur="{{onSliceH}}" onKeyDown="{{ndKey}}" style="outline-color: {{TK.tA0526A}}; width: 56px; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; padding: 0 8px; font: inherit; font-size: calc(14px * {{fsK}}); font-weight: 700; color: #2B2722; background: #FFFFFF">
-<span style="display: flex; flex-direction: column; gap: 0px; flex: none"><button onClick="{{sliceUp}}" aria-label="One hour more per slice" style="width: 26px; height: 15px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 6px 6px 0 0"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"></path></svg></button><button onClick="{{sliceDown}}" aria-label="One hour less per slice" style="width: 26px; height: 15px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center; border-top: 0; border-radius: 0 0 6px 6px"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></button></span>
-<span style="font-size: calc(13px * {{fsK}}); color: {{g6B}}">h</span>
-<label for="sheet-slice-m" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Slice minutes</label>
-<select id="sheet-slice-m" value="{{sliceM}}" onChange="{{onSliceM}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; padding: 0 4px; font: inherit; font-size: calc(14px * {{fsK}}); font-weight: 700; color: #2B2722; background: #FFFFFF"><option value="0">00</option><option value="15">15</option><option value="30">30</option><option value="45">45</option></select>
-<span style="font-size: calc(13px * {{fsK}}); color: {{g6B}}">m</span>
-</div>
-<div style="background: #FFFFFF; border: 1px solid {{TK.tEBC3CD}}; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
-<div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap">
-<span style="font-family: {{TK.fHead}}; font-size: calc(22px * {{fsH}}); font-weight: 600; color: {{TK.t6E2F43}}">{{bdHead}}</span>
-<span style="font-size: calc(13px * {{fsK}}); color: {{g6B}}">{{bdSub}}</span>
-</div>
-<div aria-hidden="true" style="display: flex; gap: 2px; height: 12px">
-<sc-for list="{{bdSegs}}" as="sg" hint-placeholder-count="6"><span style="flex: {{sg.flex}} 1 0px; min-width: 2px; background: {{sg.bg}}; border: {{sg.border}}; box-sizing: border-box; border-radius: 3px"></span></sc-for>
-</div>
-<span style="font-size: calc(12px * {{fsK}}); color: {{g7A}}">{{sliceHint}}</span>
-</div>
+<div style="flex: {{eqFlex}}; min-height: 0; display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid #F1EBDD"><span style="font-size: calc(14px * {{fsK}}); color: #2B2722">Slices</span><span role="group" aria-label="Number of slices" style="display: inline-flex; align-items: center; flex: none; height: 36px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 18px; background: #FFFFFF"><button onClick="{{stCntDn}}" aria-label="Less" style="width: 36px; height: 34px; flex: none; border: 0; background: transparent; color: {{TK.t6E2F43}}; font-size: calc(17px * {{fsH}}); font-weight: 700; padding: 0; display: flex; align-items: center; justify-content: center">−</button><label for="sheet-cnt" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Number of slices</label><input id="sheet-cnt" type="text" onFocus="{{selAll}}" value="{{stCntV}}" onChange="{{stCntIn}}" onKeyDown="{{stKey}}" style="width: 70px; height: 30px; box-sizing: border-box; border: 0; background: transparent; text-align: center; font: inherit; font-size: calc(14.5px * {{fsK}}); font-weight: 700; color: #2B2722; outline-color: {{TK.tA0526A}}; border-radius: 6px"><button onClick="{{stCntUp}}" aria-label="More" style="width: 36px; height: 34px; flex: none; border: 0; background: transparent; color: {{TK.t6E2F43}}; font-size: calc(17px * {{fsH}}); font-weight: 700; padding: 0; display: flex; align-items: center; justify-content: center">+</button></span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid #F1EBDD; border-bottom: 0"><span style="display: flex; flex-direction: column"><span style="font-size: calc(14px * {{fsK}}); color: #2B2722">Each slice</span><span style="font-size: calc(11.5px * {{fsK}}); color: {{g7A}}">changes the number of slices</span></span><span role="group" aria-label="Length of each slice" style="display: inline-flex; align-items: center; flex: none; height: 36px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 18px; background: #FFFFFF"><button onClick="{{stEachDn}}" aria-label="Less" style="width: 36px; height: 34px; flex: none; border: 0; background: transparent; color: {{TK.t6E2F43}}; font-size: calc(17px * {{fsH}}); font-weight: 700; padding: 0; display: flex; align-items: center; justify-content: center">−</button><label for="sheet-each" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Length of each slice</label><input id="sheet-each" type="text" onFocus="{{selAll}}" value="{{stEachV}}" onChange="{{stEachIn}}" onKeyDown="{{stKey}}" style="width: 70px; height: 30px; box-sizing: border-box; border: 0; background: transparent; text-align: center; font: inherit; font-size: calc(14.5px * {{fsK}}); font-weight: 700; color: #2B2722; outline-color: {{TK.tA0526A}}; border-radius: 6px"><button onClick="{{stEachUp}}" aria-label="More" style="width: 36px; height: 34px; flex: none; border: 0; background: transparent; color: {{TK.t6E2F43}}; font-size: calc(17px * {{fsH}}); font-weight: 700; padding: 0; display: flex; align-items: center; justify-content: center">+</button></span></div>
+<div aria-hidden="true" style="display: flex; gap: 3px; height: 12px; margin-top: 6px"><sc-for list="{{bdSegs}}" as="sg" hint-placeholder-count="4"><span style="flex: {{sg.flex}} 1 0px; min-width: 2px; background: {{sg.bg}}; border-radius: 3px"></span></sc-for></div>
+<span style="margin-top: 8px; font-size: calc(12.5px * {{fsK}}); color: {{g6B}}">{{stSum}}</span>
 </div>
 </sc-if>
 
@@ -8642,7 +8616,7 @@ class Component extends DCLogic {
     this.setState({
       sheet: {
         taskId: t.id, groupId: null, title: t.title, est: t.mins, mode: 'equal',
-        slice: t.mins >= 240 ? 60 : 30,
+        slice: t.mins >= 240 ? 60 : 30, count: Math.max(1, Math.round(t.mins / (t.mins >= 240 ? 60 : 30))),
         steps: [{ id: 's1', title: '', mins: 30 }, { id: 's2', title: '', mins: 30 }]
       },
       editing: null, sel: null
@@ -8693,10 +8667,11 @@ class Component extends DCLogic {
   patchSheet(p) { this.setState({ sheet: Object.assign({}, this.state.sheet, p) }); }
   piecesFromSheet(sh) {
     if (sh.mode === 'equal') {
-      const n = Math.max(1, Math.ceil(sh.est / sh.slice));
-      const out = [];
-      const nmS = (sh.title || '').trim();
-      for (let i = 0; i < n; i++) out.push({ title: (nmS || 'Slice') + ' (' + (i + 1) + '/' + n + ')', mins: Math.min(sh.slice, sh.est - i * sh.slice) });
+      const n = Math.max(1, sh.count || Math.round(sh.est / (sh.slice || 30)) || 1);
+      const out = [], nmS = (sh.title || '').trim();
+      // Even slices: split the total into n parts on 5-minute steps; any extra 5s go to the first slices.
+      const base = Math.max(5, Math.floor(sh.est / n / 5) * 5); let extra = Math.max(0, Math.round((sh.est - base * n) / 5));
+      for (let i = 0; i < n; i++) { const add = extra > 0 ? 5 : 0; extra--; out.push({ title: (nmS || 'Slice') + ' (' + (i + 1) + '/' + n + ')', mins: base + add }); }
       return out;
     }
     const slicey = sh.steps.some(x => /(?:Slice \d+ of \d+|\(\d+\/\d+\))$/.test((x.title || '').trim()));
@@ -10416,7 +10391,30 @@ class Component extends DCLogic {
       const okC = this.TK.t6E2F43, warnC = this.TK.tC9849A, overC = '#9A4A3A';
       sheetVals = {
         sheetOpen: true,
-        bdSegs: segList,
+        bdSegs: sh.mode === 'equal' ? pieces.map(pc => ({ flex: pc.mins, bg: this.TK.tC9849A, border: '0' })) : segList,
+        ...(() => {
+          const pd = (str, hoursIfSmall) => { const t = String(str || '').trim().toLowerCase(); let m = /^(\d+):(\d{1,2})$/.exec(t); if (m) return (+m[1]) * 60 + (+m[2]);
+            const h = /(\d+(?:\.\d+)?)\s*h/.exec(t), mm = /(\d+)\s*m/.exec(t); if (h || mm) return Math.round((h ? +h[1] * 60 : 0) + (mm ? +mm[1] : 0));
+            const n = parseFloat(t); if (!(n > 0)) return NaN; return hoursIfSmall && n <= 12 ? Math.round(n * 60) : Math.round(n); };
+          const cnt = pieces.length, each = pieces.length ? pieces[0].mins : sh.est;
+          const stepOf = (m, up) => { const x = up ? m : m - 1; return x < 30 ? 5 : x < 120 ? 15 : 30; };
+          const setEach = (sz) => { const c = this.state.sheet; sz = Math.max(5, Math.round(sz / 5) * 5); this.patchSheet({ count: Math.max(1, Math.min(50, Math.round(c.est / sz))), slice: sz }); };
+          const setCnt = (n) => { const c = this.state.sheet; n = Math.max(1, Math.min(50, Math.round(n))); this.patchSheet({ count: n, slice: Math.max(5, Math.round(c.est / n / 5) * 5) }); };
+          const setTot = (t) => { t = Math.max(15, Math.min(99 * 60, Math.round(t / 5) * 5)); this.patchSheet({ est: t }); };
+          const sizes = {}; pieces.forEach(p => { sizes[p.mins] = (sizes[p.mins] || 0) + 1; }); const ks = Object.keys(sizes).map(Number).sort((a, b) => b - a);
+          return {
+            eqLine: sh.mode === 'equal' ? this.TK.t6E2F43 : 'transparent', stLine: sh.mode === 'equal' ? 'transparent' : this.TK.t6E2F43,
+            eqTabC: sh.mode === 'equal' ? this.TK.t6E2F43 : '#8A8070', stTabC: sh.mode === 'equal' ? '#8A8070' : this.TK.t6E2F43,
+            stTotV: this.fmtDur(sh.est), stCntV: String(cnt), stEachV: this.fmtDur(each),
+            stTotUp: () => setTot(this.state.sheet.est + 15), stTotDn: () => setTot(this.state.sheet.est - 15),
+            stCntUp: () => setCnt(cnt + 1), stCntDn: () => setCnt(cnt - 1),
+            stEachUp: () => setEach(each + stepOf(each, true)), stEachDn: () => setEach(Math.max(5, each - stepOf(each, false))),
+            stTotIn: (e) => { const v = pd(e.target.value, true); if (v > 0) setTot(v); },
+            stCntIn: (e) => { const v = parseInt(e.target.value, 10); if (v > 0) setCnt(v); },
+            stEachIn: (e) => { const v = pd(e.target.value, false); if (v > 0) setEach(v); },
+            stKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); } },
+            stSum: ks.map(k => sizes[k] + (sizes[k] === 1 ? ' slice of ' : ' slices of ') + this.fmtDur(k)).join(' + ') + ' · you can rename them later' };
+        })(),
         bdHead: pieces.length + (pieces.length === 1 ? ' slice' : ' slices'),
         bdSub: pieces.length === 1 ? 'One piece of ' + this.fmtDur(sh.est) : full + (full === 1 ? ' slice of ' : ' slices of ') + this.fmtDur(sh.slice) + (odd.length ? ', plus a shorter ' + this.fmtDur(odd[0].mins) + ' one' : '') + ' · ' + this.fmtDur(sh.est) + ' in all',
         sliceVal: String(sh.slice),
