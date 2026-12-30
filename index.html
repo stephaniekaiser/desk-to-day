@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 29, 6:35 PM';</script>
+<script>window.__plannerBuild = 'Dec 29, 6:40 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2718,11 +2718,6 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div></sc-if>
 </div>
 </sc-if>
-<sc-if value="{{iBzIsBrk}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; border-top: 1px solid #EFE7D6; padding: 8px 2px 0">
-<div style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; font-size: calc(13px * {{fsK}}); color: #2B2722"><strong>Today:</strong> {{iTodayText}}</span><sc-if value="{{canNote}}" hint-placeholder-val="{{ false }}"><button onClick="{{noteToggle}}" aria-label="{{noteAria}}" title="{{noteAria}}" style="width: 28px; height: 28px; flex: none; border: 0; background: transparent; color: {{noteFg}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"></path><path d="M9 11h7M9 15h5"></path></svg></button></sc-if><button onClick="{{iMinus}}" aria-label="One less" style="width: 30px; height: 30px; border: 0; border-radius: 15px; background: #F3EDE0; color: #4A443B; font-size: calc(16px * {{fsK}}); font-weight: 700; padding: 0">−</button><span style="min-width: 22px; text-align: center; font-size: calc(15px * {{fsK}}); font-weight: 700">{{iTodayN}}</span><button onClick="{{iPlus}}" aria-label="One more" style="width: 30px; height: 30px; border: 0; border-radius: 15px; background: #F3EDE0; color: #4A443B; font-size: calc(16px * {{fsK}}); font-weight: 700; padding: 0">+</button></div>
-<sc-if value="{{noteOpen}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 6px; padding-top: 6px"><label for="{{noteId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Note</label><input id="{{noteId}}" value="{{noteVal}}" onInput="{{onNoteIn}}" onKeyDown="{{noteKey}}" placeholder="Note (optional)" style="outline-color: {{TK.tA0526A}}; height: 28px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 7px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722; flex: 1; min-width: 0"><button onClick="{{noteSave}}" style="height: 28px; flex: none; padding: 0 12px; border: 0; border-radius: 7px; background: {{TK.t6E2F43}}; color: #FFFFFF; font-size: calc(12.5px * {{fsH}}); font-weight: 700">Save</button></div></sc-if>
-<sc-if value="{{hasNote}}" hint-placeholder-val="{{ false }}"><div style="padding-top: 4px; font-size: calc(12px * {{fsK}}); font-style: italic; color: {{g7A}}">{{noteTxt}}</div></sc-if>
-</div></sc-if>
 <sc-if value="{{iBzIsBld}}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: center; gap: 8px; border-top: 1px solid #EFE7D6; padding: 8px 2px 0">
 <span style="flex: 1; font-size: calc(13px * {{fsK}}); color: #2B2722"><strong>Today:</strong> {{iTodayText}}</span>
 <sc-for list="{{iQuick}}" as="qk" hint-placeholder-count="2">
@@ -11831,9 +11826,9 @@ class Component extends DCLogic {
           iBzRings: rings.map(r0 => Object.assign({ solid: false, cc: '#2B2722', baseC: '#EFE7D6', baseW: 5 }, r0)), iBzRingCols: 'repeat(' + rings.length + ', minmax(0, ' + (rings.length > 4 ? 76 : 104) + 'px))', iBzOvCol: this.TK.t6E2F43,
           iBzTgtTp: ((Y(tgt) - 6) / 110 * 100).toFixed(2), iBzMnTp: ((Y(mn) - 6) / 110 * 100).toFixed(2), iBzStartPl: (+startX / 300 * 100 + 0.6).toFixed(2),
           iBzBars: bars.map(bb => { const h = +bb.h; if (!(ovOn && ovPts.length) || h < 16 || !bb.vt) return Object.assign({}, bb, { vc: '#2B2722' }); return Object.assign({}, bb, { vtp: ((+bb.y + 3) / 110 * 100).toFixed(2), vc: bb.fill === this.TK.tA0526A ? '#FFFFFF' : '#2B2722' }); }).map(bb => brk ? Object.assign({}, bb, { vc: '#5E564B' }) : bb), iBzGhosts: ghosts, iBzLabels: labels, iBzSeps: seps, iBzTgtY: Y(tgt), iBzMnY: Y(mn), iBzHasMn: !brk && mn < tgt, iBzTgtL: brk ? 'limit ' + lim : kShort(tgt) + ' goal', iBzHasTgt: lineOn, iBzTgtC: brk ? '#A89C88' : this.TK.tA0526A, iBkLegUnit: (g.unit ? g.unit.charAt(0).toUpperCase() + g.unit.slice(1) : 'Amount') + (unit === 'day' ? ' that day' : ' that week'), iBkLegCheck: unit === 'day' ? 'free day' : 'week at or under your limit', iBzChecks: checks, iBzIsBrk: brk, iBzIsBld: !brk, iBzOn: true,
-          iBzChartShow: !(brk && (R.mode === 'week' || R.mode === '7d') && bmode !== 'free'),
+          iBzChartShow: true,
           ...(() => { if (!brk) return { iBkRoomShow: false }; const ws = this.weekStartOff(0); let used = 0; for (let d = ws; d <= 0; d++) used += brkVal(g, d); const room = Math.max(0, lim - used);
-            return { iBkRoomShow: bmode !== 'free' && (R.mode === 'week' || R.mode === '7d'), iBkRoomTxt: room + ' of ' + lim, iBkRoomPct: lim ? Math.round(room / lim * 100) : 0 }; })(), iBzMnL: kShort(mn),
+            return { iBkRoomShow: false, iBkRoomTxt: room + ' of ' + lim, iBkRoomPct: lim ? Math.round(room / lim * 100) : 0 }; })(), iBzMnL: kShort(mn),
           iBzStart: startIn, iBzStartX: startX,
           iBzHasHelped: helped.length > 0, iBzOvOn: ovOn ? 'true' : 'false', iBzOvShow: ovOn && ovPts.length > 0, iBzOvPts: ovPts, iBzOvLine: ovPts.map(q => q.x + ',' + q.y).join(' '),
           iBzOvLast: ovLast + (ovUnit ? ' ' + ovUnit : ''), iBzOvPl: ovPts.length ? (Math.min(240, +ovPts[ovPts.length - 1].x + 5) / 300 * 100).toFixed(2) : '0', iBzOvTp: ovPts.length ? ((+ovPts[ovPts.length - 1].y - 6) / 110 * 100).toFixed(2) : '0',
