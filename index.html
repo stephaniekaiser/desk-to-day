@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 30, 9:16 AM';</script>
+<script>window.__plannerBuild = 'Dec 30, 10:05 AM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2707,65 +2707,43 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 
 
 <sc-if value="{{iIsNumber}}" hint-placeholder-val="{{ false }}">
-<section aria-label="Progress" style="flex: none; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; align-items: baseline; gap: 10px">
-<span style="margin-left: auto; font-size: calc(12px * {{fsH}}); color: {{g6B}}">{{iByLabel}}</span>
+<section aria-label="Progress" style="flex: none; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 5px; background: {{TK.tF6EDEF}}; border-radius: 8px; padding: 8px 10px"><span style="font-size: calc(13px * {{fsK}}); font-weight: 700; color: {{TK.t6E2F43}}">{{iRzTop}}</span>
+<span aria-hidden="true" style="position: relative; display: block; height: 6px; border-radius: 3px; background: #EFE7D6; overflow: hidden"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{iRzPct}}%; background: {{TK.tC9849A}}; border-radius: 3px"></span></span>
+<span style="display: flex; justify-content: space-between; font-size: calc(11px * {{fsK}}); color: {{g7A}}"><span>{{iRzStartL}}</span><span>{{iRzGoalL}}</span></span></div>
+<div role="radiogroup" aria-label="Time span" style="align-self: flex-start; display: flex; flex-wrap: wrap; gap: 2px; background: #EFE7D6; border-radius: 8px; padding: 2px">
+<sc-for list="{{iRzModes}}" as="rm" hint-placeholder-count="5"><button role="radio" aria-checked="{{rm.on}}" onClick="{{rm.pick}}" style="height: 28px; padding: 0 10px; border: 0; border-radius: 6px; background: {{rm.bg}}; color: {{rm.fg}}; font-size: calc(12.5px * {{fsTab}}); font-weight: 700; white-space: nowrap">{{rm.label}}</button></sc-for>
 </div>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
-<sc-for list="{{iStats}}" as="st" hint-placeholder-count="3">
-<div style="background: #F6F1E6; border-radius: 8px; padding: 6px 9px; display: flex; flex-direction: column; gap: 0">
-<span style="font-family: {{TK.fHead}}; font-size: calc(17px * {{fsK}}); font-weight: 600; color: #1F2A33; line-height: 1.15">{{st.big}}</span>
-<span style="font-size: calc(10.5px * {{fsK}}); color: {{g7A}}; line-height: 1.25">{{st.small}}</span>
+<span style="font-size: calc(12px * {{fsK}}); color: {{g7A}}">{{iRzPer}}</span>
+<div role="list" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{iRzRings}}" as="rr" hint-placeholder-count="4"><div role="listitem" aria-label="{{rr.l1}}: {{rr.ctr}} {{rr.l2}}" style="display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; min-width: 0">
+<span style="position: relative; width: min(100%, 60px); aspect-ratio: 1 / 1; display: block"><svg aria-hidden="true" viewBox="0 0 54 54" style="position: absolute; inset: 0; width: 100%; height: 100%"><circle cx="27" cy="27" r="22" fill="none" stroke="#EFE7D6" stroke-width="5"></circle><sc-if value="{{rr.has}}" hint-placeholder-val="{{ true }}"><circle cx="27" cy="27" r="22" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="{{rr.da}}" transform="rotate(-90 27 27)" style="stroke: {{rr.col}}"></circle></sc-if></svg><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: calc({{rr.fs}}px * {{fsK}}); font-weight: 700; color: #2B2722">{{rr.ctr}}</span></span>
+<span style="font-size: calc(11px * {{fsK}}); color: #6B6358; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%">{{rr.l1}}</span><span style="font-size: calc(10px * {{fsK}}); color: #9A8F7C; white-space: nowrap">{{rr.l2}}</span></div></sc-for>
 </div>
-</sc-for>
-</div>
-<svg role="img" aria-label="{{iChartAria}}" viewBox="0 0 280 96" style="width: 100%; height: auto; display: block">
-<line x1="0" x2="280" y1="{{iGoalY}}" y2="{{iGoalY}}" stroke-width="1" stroke-dasharray="4 3" opacity="0.7" style="stroke: {{iColor}}"></line>
-<line x1="{{iTgtX}}" x2="{{iTgtX}}" y1="4" y2="82" stroke="#D6CCB8" stroke-width="1" stroke-dasharray="2 3"></line>
-<polyline points="{{iIdeal}}" fill="none" stroke="#C9BFAC" stroke-width="1.2" stroke-dasharray="3 3"></polyline>
-<polyline points="{{iProj}}" fill="none" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.6" style="stroke: {{iColor}}"></polyline>
-<polyline points="{{iLine}}" fill="none" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" style="stroke: {{iColor}}"></polyline>
-<sc-for list="{{iPts}}" as="pt" hint-placeholder-count="6">
-<circle cx="{{pt.x}}" cy="{{pt.y}}" r="3" fill="#FFFFFF" stroke-width="1.6" style="stroke: {{iColor}}"></circle>
-</sc-for>
-<text x="2" y="93" font-size="9" fill="#8A8174">{{iStartLbl}}</text>
-<text x="{{iTgtX}}" y="93" font-size="9" fill="#8A8174" text-anchor="middle">{{iTgtLbl}}</text>
+<div style="display: flex; flex-direction: column; gap: 6px; border: 1px solid #EDE5D4; border-radius: 10px; background: rgba(255,255,255,0.55); padding: 10px 10px 8px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="font-size: calc(12.5px * {{fsK}}); font-weight: 700; color: #2B2722">{{iRzTitle}}</span>
+<sc-if value="{{iRzHasHelpers}}" hint-placeholder-val="{{ false }}"><button role="switch" aria-checked="{{iRzHelpA}}" onClick="{{iRzHelpToggle}}" style="border: 0; background: transparent; padding: 0; display: flex; align-items: center; gap: 6px; font-size: calc(11.5px * {{fsK}}); color: #4A443B">Show what's helping <span aria-hidden="true" style="position: relative; width: 28px; height: 16px; border-radius: 8px; background: {{iRzSwBg}}; display: inline-block"><span style="position: absolute; top: 2px; left: {{iRzSwX}}px; width: 12px; height: 12px; border-radius: 6px; background: #FFFFFF"></span></span></button></sc-if></div>
+<div style="position: relative; height: 170px">
+<svg role="img" aria-label="{{iRzAria}}" viewBox="0 0 300 150" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
+<sc-for list="{{iRzHb}}" as="hb" hint-placeholder-count="0"><rect x="{{hb.x}}" y="{{hb.y}}" width="{{hb.w}}" height="{{hb.h}}" rx="1" style="fill: {{TK.tF3E6EA}}"></rect></sc-for>
+<line vector-effect="non-scaling-stroke" x1="0" x2="300" y1="150" y2="150" stroke="#E6DCC8" stroke-width="1"></line>
+<sc-if value="{{iRzTgtOn}}" hint-placeholder-val="{{ true }}"><line vector-effect="non-scaling-stroke" x1="{{iRzTgtX}}" x2="{{iRzTgtX}}" y1="0" y2="150" stroke="#E6DCC8" stroke-width="1"></line></sc-if>
+<line vector-effect="non-scaling-stroke" x1="0" x2="300" y1="{{iRzGoalY}}" y2="{{iRzGoalY}}" stroke-width="1.2" stroke-dasharray="5 3" style="stroke: {{TK.tA0526A}}"></line>
+<sc-if value="{{iRzHasSteady}}" hint-placeholder-val="{{ true }}"><polyline vector-effect="non-scaling-stroke" points="{{iRzSteady}}" fill="none" stroke="#C9B9A4" stroke-width="1.2" stroke-dasharray="2 3"></polyline></sc-if>
+<sc-if value="{{iRzHasProj}}" hint-placeholder-val="{{ true }}"><polyline vector-effect="non-scaling-stroke" points="{{iRzProj}}" fill="none" stroke-width="1.4" stroke-dasharray="6 4" style="stroke: {{TK.tC9849A}}"></polyline></sc-if>
+<sc-if value="{{iRzHasLine}}" hint-placeholder-val="{{ true }}"><polyline vector-effect="non-scaling-stroke" points="{{iRzLine}}" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" style="stroke: {{TK.t6E2F43}}"></polyline></sc-if>
 </svg>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: calc(11px * {{fsK}}); color: {{g7A}}">
-<span style="display: flex; align-items: center; gap: 5px"><span style="width: 14px; border-top: 2px solid {{iColor}}"></span>Logged</span>
-<span style="display: flex; align-items: center; gap: 5px"><span style="width: 14px; border-top: 1.5px dashed {{iColor}}"></span>At this pace</span>
-<span style="display: flex; align-items: center; gap: 5px"><span style="width: 14px; border-top: 1.5px dashed #C9BFAC"></span>Steady path to goal</span>
+<sc-for list="{{iRzMarks}}" as="mk" hint-placeholder-count="3"><span title="{{mk.tip}}" style="position: absolute; left: calc({{mk.pl}}% - 3.5px); top: calc({{mk.pt}}% - 3.5px); width: 7px; height: 7px; border-radius: 4px; background: {{TK.t6E2F43}}"></span><span style="position: absolute; left: {{mk.pl}}%; top: {{mk.lt}}%; transform: translateX(-50%); white-space: nowrap; line-height: 1; font-size: calc(10.5px * {{fsK}}); font-weight: {{mk.fw}}; color: {{TK.t6E2F43}}">{{mk.txt}}</span></sc-for>
+<span style="position: absolute; right: 0; top: {{iRzGoalTp}}%; white-space: nowrap; line-height: 1; font-size: calc(10px * {{fsK}}); color: {{TK.tA0526A}}">{{iRzGoalTxt}}</span>
+<sc-if value="{{iRzTgtOn}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; left: calc({{iRzTgtPl}}% + 3px); top: 0; white-space: nowrap; line-height: 1; font-size: calc(10px * {{fsK}}); color: #9A8F7C">{{iRzTgtTxt}}</span></sc-if>
+<sc-if value="{{iRzStOn}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; left: {{iRzStPl}}%; top: 0; bottom: 0; border-left: 1px dashed #B5A88F"></span><span style="position: absolute; left: calc({{iRzStPl}}% + 3px); top: 0; line-height: 1; font-size: calc(10px * {{fsK}}); color: #9A8F7C">Started</span></sc-if>
+<sc-if value="{{iRzEmpty}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: calc(12px * {{fsK}}); color: {{g7A}}">Nothing logged in this stretch.</span></sc-if>
 </div>
-<div style="font-size: calc(13px * {{fsK}}); color: #5E5546">{{iPaceText}}</div>
-<div style="display: flex; align-items: center; gap: 8px; border-top: 1px solid #EFE7D6; padding: 8px 2px 0">
-<label for="ilog" style="flex: 1; font-size: calc(13px * {{fsK}}); color: #2B2722"><strong>Log today</strong> <span style="color: {{g7A}}">({{iUnit}})</span></label>
-<input id="ilog" type="number" onFocus="{{selAll}}" step="0.1" value="{{iLogDraft}}" onChange="{{iOnLogDraft}}" onInput="{{iOnLogDraft}}" onKeyDown="{{iLogKey}}" placeholder="{{iLastV}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; padding: 0 8px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722; background: #FFFFFF; min-width: 0; width: 90px">
-<button onClick="{{iLog}}" aria-label="Save today's number" style="width: 32px; height: 32px; border: 0; border-radius: 16px; background: {{TK.t6E2F43}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></button>
+<div aria-hidden="true" style="position: relative; height: 14px"><sc-for list="{{iRzXl}}" as="xl" hint-placeholder-count="3"><span style="position: absolute; left: {{xl.pl}}%; transform: translateX(-50%); white-space: nowrap; font-size: calc(10.5px * {{fsK}}); color: {{g7A}}">{{xl.txt}}</span></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: calc(11px * {{fsK}}); color: {{g7A}}"><span style="color: {{TK.t6E2F43}}">— logged</span><sc-if value="{{iRzHasProj}}" hint-placeholder-val="{{ true }}"><span style="color: {{TK.tC9849A}}">- - at this pace</span></sc-if><sc-if value="{{iRzHasSteady}}" hint-placeholder-val="{{ true }}"><span style="color: #B5A88F">··· steady path</span></sc-if><span style="color: {{TK.tA0526A}}">- - goal</span><sc-if value="{{iRzHelpOn}}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 2px; background: {{TK.tF3E6EA}}"></span>{{iRzHelpName}} (helper)</span></sc-if></div>
+<sc-if value="{{iRzHasChips}}" hint-placeholder-val="{{ false }}"><div role="radiogroup" aria-label="Which helper" style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{iRzHelpChips}}" as="hc" hint-placeholder-count="2"><button role="radio" aria-checked="{{hc.on}}" onClick="{{hc.pick}}" style="height: 24px; padding: 0 10px; border: 1px solid {{hc.bd}}; border-radius: 12px; background: {{hc.bg}}; color: {{TK.t6E2F43}}; font-size: calc(11.5px * {{fsH}}); font-weight: 700">{{hc.label}}</button></sc-for></div></sc-if>
 </div>
-<div style="display: flex; flex-direction: column; gap: 4px">
-<div style="display: flex; align-items: center; gap: 8px">
-<span style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}">Log</span>
-<span style="flex: 1"></span>
-<button onClick="{{iLogToggle}}" style="height: 22px; border: 0; background: transparent; padding: 0; font-size: calc(11px * {{fsK}}); font-weight: 700; color: {{TK.tA0526A}}">{{iLogToggleLabel}}</button>
-</div>
-<div class="scrollbox" style="max-height: {{iLogMaxH}}px; overflow-y: auto; display: flex; flex-direction: column">
-<sc-for list="{{iLogRows}}" as="lr" hint-placeholder-count="4">
-<div style="display: flex; align-items: center; gap: 8px; min-height: 32px; border-bottom: 1px solid #F1EBDD">
-<label for="{{lr.id}}" style="flex: 1; font-size: calc(13px * {{fsK}}); color: #4A443B">{{lr.date}}</label>
-<input id="{{lr.id}}" type="number" onFocus="{{selAll}}" step="0.1" value="{{lr.value}}" onChange="{{lr.onVal}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; padding: 0 8px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722; background: #FFFFFF; min-width: 0; width: 76px; height: 26px; font-weight: 600; text-align: right">
-<span style="font-size: calc(12px * {{fsK}}); color: {{g7A}}; width: 22px">{{iUnit}}</span>
-<button onClick="{{lr.remove}}" aria-label="Delete this entry" title="Delete" style="width: 24px; height: 24px; border: 0; border-radius: 12px; background: transparent; color: #B39B8F; display: flex; align-items: center; justify-content: center; padding: 0"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-</div>
-</sc-for>
-</div>
-<div style="display: flex; align-items: center; gap: 6px; margin-top: 4px">
-<label for="ipastd" style="font-size: calc(12px * {{fsH}}); color: {{g6B}}; flex: none">Add a past entry</label>
-<input id="ipastd" type="date" required value="{{iPastDate}}" onChange="{{iOnPastDate}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; padding: 0 8px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722; background: #FFFFFF; min-width: 0; flex: 1; height: 28px; font-weight: 500">
-<label for="ipastv" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Value</label>
-<input id="ipastv" type="number" onFocus="{{selAll}}" step="0.1" value="{{iPastVal}}" onChange="{{iOnPastVal}}" onInput="{{iOnPastVal}}" placeholder="{{iUnit}}" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; padding: 0 8px; font: inherit; font-size: calc(13px * {{fsK}}); font-weight: 600; color: #2B2722; background: #FFFFFF; min-width: 0; width: 70px; height: 28px">
-<button onClick="{{iAddPast}}" aria-label="Add this entry" style="width: 28px; height: 28px; flex: none; border: 0; border-radius: 14px; background: {{TK.t6E2F43}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; padding: 0"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></button>
-</div>
-</div>
+<p style="margin: 0; font-size: calc(12.5px * {{fsK}}); line-height: 1.45; color: #5E5546">{{iPaceText}}</p>
 </section>
 </sc-if>
 </sc-if>
@@ -12145,6 +12123,70 @@ class Component extends DCLogic {
           this.setState({ iLogDraft: '' });
           this.setToast('Logged ' + v + ' ' + g.unit + ' for today.');
         };
+        Object.assign(iVals, (() => {
+          // Finish line progress: one journey from start to the goal date. Default view is "Since start".
+          const RR = Object.assign({ mode: 'start' }, (s.iRzRng || {})[g.id] || {}), mode = RR.mode;
+          const setMode = (m) => this.setState({ iRzRng: Object.assign({}, this.state.iRzRng || {}, { [g.id]: { mode: m } }) });
+          const up = g.goalV > g.start, span = Math.abs(g.goalV - g.start) || 1, startDay = startD;
+          const daysLeft = Math.max(0, tgtD), totDays = Math.max(1, tgtD - startDay);
+          const md = (d) => this.MONTHS[this.dateFor(d).getMonth()].slice(0, 3) + ' ' + this.dateFor(d).getDate();
+          const t0 = this.dateFor(0); t0.setHours(0, 0, 0, 0); const offOf = (dt) => Math.round((dt - t0) / 86400000);
+          let a0, a1, per = '';
+          if (mode === 'start') { a0 = Math.min(startDay, n.ents.length ? n.ents[0].d : 0); a1 = Math.max(tgtD, 0, n.projDay !== null ? Math.min(n.projDay, tgtD + 60) : tgtD) + 2; per = 'Since you started · ' + md(startDay) + ' – ' + md(tgtD); }
+          else if (mode === 'week') { a0 = this.weekStartOff(0); a1 = a0 + 6; per = 'This week'; }
+          else if (mode === 'month') { const a = new Date(t0.getFullYear(), t0.getMonth(), 1); a0 = offOf(a); a1 = offOf(new Date(a.getFullYear(), a.getMonth() + 1, 0)); per = 'This month'; }
+          else if (mode === '12m') { a0 = offOf(new Date(t0.getFullYear(), t0.getMonth() - 11, 1)); a1 = 0; per = 'Last 12 months'; }
+          else { a0 = -29; a1 = 0; per = 'Last 30 days'; }
+          per = per + (mode !== 'start' ? ' · ' + md(a0) + ' – ' + md(Math.min(a1, Math.max(a1, 0))) : '');
+          const inR = n.ents.filter(e => e.d >= a0 && e.d <= a1);
+          const vals = inR.map(e => e.v).concat([g.goalV]).concat(mode === 'start' ? [g.start] : []);
+          let lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals); const pad = Math.max(0.5, (hi - lo) * 0.12); lo -= pad; hi += pad;
+          const W = 300, H = 150, X = (d) => (d - a0) / Math.max(1, a1 - a0) * (W - 16) + 8, Y = (v) => 10 + (hi - v) / (hi - lo || 1) * (H - 26);
+          const pc = (x, t) => (x / t * 100).toFixed(2);
+          const line = inR.map(e => X(e.d).toFixed(1) + ',' + Y(e.v).toFixed(1)).join(' ');
+          const lastE = n.ents[n.ents.length - 1] || { d: 0, v: g.start };
+          const mark = []; if (inR.length) { const f = inR[0], l = inR[inR.length - 1]; let ex = inR[0]; inR.forEach(e => { if (up ? e.v > ex.v : e.v < ex.v) ex = e; });
+            [f, ex, l].forEach((e, i) => { if (mark.some(m => m.d === e.d)) return; mark.push({ d: e.d, pl: pc(X(e.d), W), pt: pc(Y(e.v), H), lt: pc(Math.max(0, Y(e.v) - 15), H), txt: this.numTxt(g, e.v), fw: e === l ? 700 : 400, tip: md(e.d) + ': ' + this.numFmt(g, e.v) }); }); }
+          const steady = (startDay <= a1 && tgtD >= a0) ? X(startDay).toFixed(1) + ',' + Y(g.start).toFixed(1) + ' ' + X(tgtD).toFixed(1) + ',' + Y(g.goalV).toFixed(1) : '';
+          const projOn = n.projDay !== null && lastE.d >= a0 - 1 && (mode === 'start');
+          const pEnd = projOn ? Math.min(n.projDay, a1) : 0;
+          const proj = projOn ? X(lastE.d).toFixed(1) + ',' + Y(lastE.v).toFixed(1) + ' ' + X(pEnd).toFixed(1) + ',' + Y(n.projDay <= a1 ? g.goalV : lastE.v + n.slope * (a1 - lastE.d)).toFixed(1) : '';
+          const xl = []; if (mode === 'start') { [a0, 0, tgtD].forEach(d => { if (d >= a0 && d <= a1 && !xl.some(x => Math.abs(x.d - d) < (a1 - a0) / 8)) xl.push({ d: d, pl: pc(X(d), W), txt: d === 0 ? 'Today' : md(d) }); }); }
+          else { for (let i = 0; i <= 4; i++) { const d = Math.round(a0 + (a1 - a0) * i / 4); xl.push({ d: d, pl: pc(X(d), W), txt: md(d) }); } }
+          // helpers (the habits that help this goal) as soft bars under the line
+          const helpers = (s.goals || []).filter(x => (g.helpers || []).indexOf(x.id) >= 0 && x.status !== 'done');
+          const hRaw = (s.iRzHlp || {})[g.id], hSel = hRaw === undefined ? (s.settings.growOverlay && helpers[0] ? helpers[0].id : '') : hRaw, hg = helpers.find(x => x.id === hSel);
+          const hv = (x, d) => { const kk = kindOf(x); return d > 0 ? 0 : kk === 'build' ? buildVal(x, d) : kk === 'break' ? brkVal(x, d) : kk === 'track' ? this.trkSum(x, d) : 0; };
+          const hb = []; if (hg) { const d1 = Math.min(a1, 0), cnt = d1 - a0 + 1, step = cnt > 120 ? 7 : 1; let mx = 0; const pts = [];
+            for (let d = a0; d <= d1; d += step) { let v = 0; for (let k2 = 0; k2 < step && d + k2 <= d1; k2++) v += hv(hg, d + k2); if (step > 1) v = v / step; pts.push({ d: d, v: v }); mx = Math.max(mx, v); }
+            const bw = Math.max(1.2, (W - 16) / Math.max(1, (a1 - a0) / step) * 0.7);
+            pts.forEach(p => { if (p.v > 0) { const h = p.v / (mx || 1) * (H * 0.4); hb.push({ x: (X(p.d + (step - 1) / 2) - bw / 2).toFixed(1), y: (H - h).toFixed(1), w: bw.toFixed(1), h: h.toFixed(1) }); } }); }
+          const C = 2 * Math.PI * 22, ring = (f, col, ctr, l1, l2) => ({ da: (Math.max(0, Math.min(1, f)) * C).toFixed(1) + ' ' + C.toFixed(1), col: col, has: f > 0, ctr: ctr, l1: l1, l2: l2, fs: String(ctr).length > 4 ? 10 : 12 });
+          const moved = mode === 'start' ? Math.abs(g.start - n.cur) * (((up ? n.cur - g.start : g.start - n.cur) >= 0) ? 1 : -1) : (inR.length > 1 ? (up ? inR[inR.length - 1].v - inR[0].v : inR[0].v - inR[inR.length - 1].v) : 0);
+          const word = this.ntypeOf(g) === 'money' ? 'Saved' : up ? 'Gained' : 'Lost';
+          const paceW = Math.abs(n.slope * 7), needW = daysLeft > 0 ? n.left / (daysLeft / 7) : n.left;
+          const r1 = 1 - n.left / span;
+          return {
+            iRzTop: 'Now ' + this.numFmt(g, n.cur) + ' · ' + (n.left <= 0 ? 'you made it!' : this.numFmt(g, n.left) + ' to go') + (typeof g.target === 'number' ? ' · by ' + this.DAYS[this.dowFor(tgtD)].slice(0, 3) + ', ' + md(tgtD) + ' (' + daysLeft + (daysLeft === 1 ? ' day)' : ' days)') : ''),
+            iRzPct: Math.max(0, Math.min(100, Math.round(r1 * 100))), iRzStartL: 'Start ' + this.numTxt(g, g.start), iRzGoalL: 'Goal ' + this.numTxt(g, g.goalV),
+            iRzModes: [['start', 'Since start'], ['week', 'Week'], ['month', 'Month'], ['30d', '30d'], ['12m', '12m']].map(o => { const on = mode === o[0]; return { label: o[1], on: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fg: on ? this.TK.t6E2F43 : '#6B6358', pick: () => setMode(o[0]) }; }),
+            iRzPer: per,
+            iRzRings: [ring(r1, this.TK.t6E2F43, Math.max(0, Math.round(r1 * 100)) + '%', 'There', 'to ' + this.numTxt(g, g.goalV)),
+              ring(moved / span, this.TK.tC9849A, this.numTxt(g, Math.max(0, moved)), mode === 'start' ? word + ' so far' : word + ' in range', 'of ' + this.numFmt(g, span)),
+              ring(typeof g.target === 'number' ? daysLeft / totDays : 0, '#C9B9A4', String(daysLeft), 'Days left', 'of ' + totDays),
+              ring(needW > 0 ? Math.min(1, ((up ? n.slope : -n.slope) * 7) / needW) : 1, this.TK.tA0526A, n.ents.length >= 2 ? this.numTxt(g, Math.round(paceW * 10) / 10) : '–', 'Pace / week', n.left > 0 ? 'need ' + this.numTxt(g, Math.round(needW * 10) / 10) : 'goal reached')],
+            iRzLine: line, iRzHasLine: inR.length > 1, iRzMarks: mark, iRzGoalY: Y(g.goalV).toFixed(1), iRzGoalTp: pc(Math.max(0, Y(g.goalV) - 13), H), iRzGoalTxt: 'goal ' + this.numTxt(g, g.goalV),
+            iRzSteady: steady, iRzHasSteady: !!steady, iRzProj: proj, iRzHasProj: !!proj,
+            iRzTgtOn: tgtD >= a0 && tgtD <= a1 && typeof g.target === 'number', iRzTgtX: X(tgtD).toFixed(1), iRzTgtPl: pc(X(tgtD), W), iRzTgtTxt: md(tgtD),
+            iRzStOn: mode !== 'start' && startDay > a0 && startDay <= a1, iRzStPl: pc(X(startDay), W),
+            iRzXl: xl, iRzEmpty: inR.length === 0, iRzHb: hb, iRzHasHelpers: helpers.length > 0, iRzHelpOn: !!hg, iRzHelpA: hg ? 'true' : 'false',
+            iRzHelpToggle: () => this.setState({ iRzHlp: Object.assign({}, this.state.iRzHlp || {}, { [g.id]: hg ? '' : (helpers[0] ? helpers[0].id : '') }) }),
+            iRzHelpChips: helpers.length > 1 && hg ? helpers.map(x => ({ label: x.title, on: x.id === hSel ? 'true' : 'false', bg: x.id === hSel ? this.TK.tFBEDEE : '#FFFFFF', bd: x.id === hSel ? this.TK.t6E2F43 : this.TK.tE2B9C4, pick: () => this.setState({ iRzHlp: Object.assign({}, this.state.iRzHlp || {}, { [g.id]: x.id }) }) })) : [],
+            iRzHasChips: helpers.length > 1 && !!hg, iRzHelpName: hg ? hg.title : '',
+            iRzTitle: /^(lbs?|pounds?|kgs?|kilos?)$/i.test(String(g.unit || '').trim()) ? 'Weight' : this.ntypeOf(g) === 'money' ? 'Saved' : (g.unit ? g.unit.charAt(0).toUpperCase() + g.unit.slice(1) : 'Progress'), iRzSwBg: hg ? this.TK.t6E2F43 : '#D8CDB6', iRzSwX: hg ? 14 : 2,
+            iRzAria: 'Line chart of ' + (g.unit || 'values') + ', ' + per + '. Now ' + this.numFmt(g, n.cur) + ', goal ' + this.numFmt(g, g.goalV) + '.'
+          };
+        })());
         Object.assign(iVals, {
           iIsNumber: true,
           iStats: [
