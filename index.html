@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 29, 6:10 PM';</script>
+<script>window.__plannerBuild = 'Dec 29, 6:35 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -11736,7 +11736,7 @@ class Component extends DCLogic {
         if (brk) {
           const r = 16, C = 2 * Math.PI * r;
           if (R.mode === 'week' || R.mode === '7d') {
-            for (let i = 0; i < 7; i++) { const d = pFrom + i, fut = d > 0, pre = d < st0, v = val(d), free = !fut && !pre && v === 0;
+            for (let i = 0; i < 7; i++) { const d = pFrom + i, fut = d > 0, v = val(d), pre = d < st0 && !(v > 0), free = !fut && d >= st0 && v === 0;
               rings.push({ box: 'min(100%, 52px)', da: '0 100', col: this.TK.t6E2F43, hasArc: false, hasOver: false, oda: '0 100', overCol: 'none', fs: 11,
                 dash: fut || pre ? '3 3' : 'none', baseC: fut || pre ? '#E6DCC8' : '#CFC4B2', baseW: 2, solid: free, cc: '#7A6F62',
                 center: fut || pre || free ? '' : String(v), l1: this.DSHORT[this.dowFor(d)], l1w: d === 0 ? 700 : 400, l1c: d === 0 ? this.TK.t6E2F43 : '#6B6358', l2: '',
