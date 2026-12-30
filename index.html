@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 29, 7:40 PM';</script>
+<script>window.__plannerBuild = 'Dec 29, 7:58 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2656,6 +2656,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <sc-if value="{{iBzOn}}" hint-placeholder-val="{{ true }}">
 <section aria-label="How it's going" style="flex: none; display: flex; flex-direction: column; gap: 8px">
 <sc-if value="{{iIsBreak}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 2px; background: {{TK.tF6EDEF}}; border-radius: 8px; padding: 7px 10px"><span style="font-size: calc(13px * {{fsK}}); font-weight: 700; color: {{TK.t6E2F43}}">{{iWeekTxt}}</span><span style="font-size: calc(12.5px * {{fsK}}); color: #5E5546">{{iEncourage}}</span></div></sc-if>
+<sc-if value="{{iTkTopOn}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px; background: {{TK.tF6EDEF}}; border-radius: 8px; padding: 8px 10px"><span style="font-size: calc(13px * {{fsK}}); font-weight: 700; color: {{TK.t6E2F43}}">{{iTkTop}}</span><sc-if value="{{iTkTopHasBar}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: relative; display: block; height: 5px; border-radius: 3px; background: #EFE7D6; overflow: hidden"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{iTkTopPct}}%; background: {{iTkTopC}}; border-radius: 3px"></span></span></sc-if></div></sc-if>
 <div role="radiogroup" aria-label="Time frame" style="align-self: flex-start; display: flex; gap: 2px; background: {{TK.tF6EDEF}}; border-radius: 8px; padding: 2px">
 <sc-for list="{{iBzModes}}" as="bm" hint-placeholder-count="6"><button role="radio" aria-checked="{{bm.on}}" onClick="{{bm.set}}" style="height: 26px; padding: 0 9px; border: 0; border-radius: 6px; background: {{bm.bg}}; color: {{bm.fg}}; box-shadow: {{bm.shadow}}; font-size: calc(12px * {{fsK}}); font-weight: 700; white-space: nowrap">{{bm.label}}</button></sc-for>
 </div>
@@ -2676,7 +2677,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <span aria-hidden="true" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; font-size: calc({{rg.fs}}px * {{fsK}}); font-weight: 700; color: {{rg.cc}}">{{rg.center}}</span>
 </div>
 <span aria-hidden="true" style="margin-top: 2px; font-size: calc(10.5px * {{fsK}}); font-weight: {{rg.l1w}}; color: {{rg.l1c}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%">{{rg.l1}}</span>
-<span aria-hidden="true" style="font-size: calc(10px * {{fsK}}); color: #9A8F7C; min-height: 1.2em; white-space: nowrap">{{rg.l2}}</span>
+<span aria-hidden="true" style="font-size: calc(10px * {{fsK}}); color: {{rg.l2c}}; min-height: 1.2em; white-space: nowrap">{{rg.l2}}</span>
 </div></sc-for>
 </div>
 <sc-if value="{{iBkRoomShow}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px; border: 1px solid #EDE5D4; border-radius: 10px; background: rgba(255,255,255,0.55); padding: 10px 12px"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-size: calc(12.5px * {{fsK}}); font-weight: 700; color: #2B2722">Room left this week</span><span style="font-size: calc(12px * {{fsK}}); color: {{g6B}}">{{iBkRoomTxt}}</span></div><span aria-hidden="true" style="position: relative; display: block; height: 10px; border-radius: 5px; background: {{TK.tF6EDEF}}; overflow: hidden"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{iBkRoomPct}}%; border-radius: 5px; background: {{TK.t6E2F43}}"></span></span><span style="font-size: calc(11.5px * {{fsK}}); color: {{g7A}}">Starts full each week and goes down as you log.</span></div></sc-if>
@@ -2696,7 +2697,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </svg>
 <div aria-hidden="true" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none">
 <sc-if value="{{iBzHasTgt}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; white-space: nowrap; line-height: 1; left: 85.6%; top: {{iBzTgtTp}}%; font-size: calc(10px * {{fsK}}); color: {{iBzTgtC}}">{{iBzTgtL}}</span></sc-if>
-<sc-for list="{{iBzChecks}}" as="ck" hint-placeholder-count="2"><span title="{{ck.tip}}" style="position: absolute; white-space: nowrap; line-height: 1; left: {{ck.pl}}%; top: 76%; transform: translateX(-50%); font-size: calc(11px * {{fsK}}); font-weight: 700; color: {{TK.t6E2F43}}">✓</span></sc-for>
+<sc-for list="{{iBzChecks}}" as="ck" hint-placeholder-count="2"><span title="{{ck.tip}}" style="position: absolute; white-space: nowrap; line-height: 1; left: {{ck.pl}}%; top: {{ck.tp}}%; transform: translateX(-50%); font-size: calc(11px * {{fsK}}); font-weight: 700; color: {{TK.t6E2F43}}">✓</span></sc-for>
 <sc-if value="{{iBzHasMn}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; white-space: nowrap; line-height: 1; left: 85.6%; top: {{iBzMnTp}}%; font-size: calc(10px * {{fsK}}); color: #7A7064">{{iBzMnL}}</span></sc-if>
 <sc-if value="{{iBzStart}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; white-space: nowrap; line-height: 1; left: {{iBzStartPl}}%; top: 2%; font-size: calc(9px * {{fsK}}); color: #9A8F7C">Started</span></sc-if>
 <sc-for list="{{iBzBars}}" as="bv" hint-placeholder-count="5"><span style="position: absolute; white-space: nowrap; line-height: 1; left: {{bv.vl}}%; top: {{bv.vtp}}%; transform: translateX(-50%); font-size: calc(10px * {{fsK}}); color: {{bv.vc}}">{{bv.vt}}</span></sc-for>
@@ -2704,7 +2705,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <sc-for list="{{iBzLabels}}" as="bl" hint-placeholder-count="7"><span style="position: absolute; white-space: nowrap; line-height: 1; left: {{bl.pl}}%; top: 89%; transform: {{bl.tx}}; font-size: calc(10px * {{fsK}}); color: #6B6358">{{bl.t}}</span></sc-for>
 </div>
 </div>
-<sc-if value="{{iBzIsBrk}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: calc(11px * {{fsK}}); color: {{g7A}}"><span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #E2DACB"></span>{{iBkLegUnit}}</span><span style="display: flex; align-items: center; gap: 5px"><span style="font-weight: 700; color: {{TK.t6E2F43}}">✓</span>{{iBkLegCheck}}</span></div></sc-if>
+<sc-if value="{{iBzIsBrk}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: calc(11px * {{fsK}}); color: {{g7A}}"><span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 2px; background: {{iBkLegC}}"></span>{{iBkLegUnit}}</span><sc-if value="{{iBkHasLeg2}}" hint-placeholder-val="{{ false }}"><span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 2px; background: #E2DACB"></span>{{iBkLeg2}}</span></sc-if><sc-if value="{{iBkHasCheck}}" hint-placeholder-val="{{ true }}"><span style="display: flex; align-items: center; gap: 5px"><span style="font-weight: 700; color: {{TK.t6E2F43}}">✓</span>{{iBkLegCheck}}</span></sc-if></div></sc-if>
 <sc-if value="{{iBzIsBld}}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: calc(11px * {{fsK}}); color: {{g7A}}">
 <span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 2px; background: {{TK.tA0526A}}"></span>Reached goal</span>
 <span style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 2px; background: {{TK.tE2B9C4}}"></span>Still counts</span>
@@ -2719,6 +2720,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div></sc-if>
 </div>
 </sc-if>
+<sc-if value="{{iTkSrcOn}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px; border: 1px solid #EDE5D4; border-radius: 10px; background: rgba(255,255,255,0.55); padding: 10px 12px"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px"><span style="font-size: calc(12.5px * {{fsK}}); font-weight: 700; color: #2B2722">Where it came from</span><span style="font-size: calc(11.5px * {{fsK}}); color: {{g7A}}">{{iTkSrcPer}}</span></div><div aria-hidden="true" style="display: flex; height: 12px; border-radius: 6px; overflow: hidden"><sc-for list="{{iTkSrc}}" as="sr" hint-placeholder-count="3"><span title="{{sr.tip}}" style="display: block; width: {{sr.w}}%; background: {{sr.c}}"></span></sc-for></div><div style="display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: calc(11px * {{fsK}}); color: {{g7A}}"><sc-for list="{{iTkSrc}}" as="sl" hint-placeholder-count="3"><span title="{{sl.tip}}" style="display: flex; align-items: center; gap: 5px"><span style="width: 10px; height: 10px; border-radius: 2px; background: {{sl.c}}"></span>{{sl.lbl}}</span></sc-for></div></div></sc-if>
 <sc-if value="{{iBzIsBld}}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: center; gap: 8px; border-top: 1px solid #EFE7D6; padding: 8px 2px 0">
 <span style="flex: 1; font-size: calc(13px * {{fsK}}); color: #2B2722"><strong>Today:</strong> {{iTodayText}}</span>
 <sc-for list="{{iQuick}}" as="qk" hint-placeholder-count="2">
@@ -2729,81 +2731,6 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </sc-if>
 
 
-<sc-if value="{{iIsTrack}}" hint-placeholder-val="{{ false }}">
-<section aria-label="Log" style="flex: none; display: flex; flex-direction: column; gap: 10px">
-<sc-if value="{{iTkShowStart}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 6px; background: {{TK.tF6EDEF}}; border-radius: 10px; padding: 10px 12px">
-<span style="font-size: calc(13px * {{fsK}}); font-weight: 700; color: {{TK.t6E2F43}}">What do you want to track?</span>
-<span style="font-size: calc(12px * {{fsK}}); color: #5E5546">Pick a starter to fill in the unit, goal and quick labels. You can change any of it in Details.</span>
-<div style="display: flex; flex-wrap: wrap; gap: 6px">
-<sc-for list="{{iTkStarters}}" as="st" hint-placeholder-count="4"><button onClick="{{st.pick}}" style="height: 32px; padding: 0 12px; border: 1px solid {{TK.tE2B9C4}}; border-radius: 16px; background: #FFFFFF; color: {{TK.t6E2F43}}; font-size: calc(13px * {{fsK}}); font-weight: 600">{{st.label}}</button></sc-for>
-</div>
-</div>
-</sc-if>
-<div style="display: flex; align-items: center; gap: 6px">
-<button onClick="{{iTkPrev}}" aria-label="Day before" style="width: 30px; height: 30px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 15px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
-<span style="min-width: 0; font-family: {{TK.fHead}}; font-size: calc(16px * {{fsK}}); font-weight: 600; color: {{TK.t6E2F43}}; text-align: center; flex: 1">{{iTkDayLbl}}</span>
-<button onClick="{{iTkNext}}" disabled="{{iTkNextDis}}" aria-label="Day after" style="width: 30px; height: 30px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 15px; background: #FFFFFF; color: {{TK.t6E2F43}}; opacity: {{iTkNextOp}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></button>
-<sc-if value="{{iTkNotToday}}" hint-placeholder-val="{{ false }}"><button onClick="{{iTkToday}}" style="height: 30px; flex: none; padding: 0 10px; border: 0; border-radius: 15px; background: {{TK.tF6EDEF}}; color: {{TK.t6E2F43}}; font-size: calc(12px * {{fsH}}); font-weight: 700">Today</button></sc-if>
-</div>
-<div style="display: flex; flex-direction: column; gap: 5px; background: #FFFFFF; border: 1px solid #EFE7D6; border-radius: 10px; padding: 10px 12px">
-<div style="display: flex; align-items: baseline; gap: 6px"><span style="font-family: {{TK.fHead}}; font-size: calc(26px * {{fsH}}); font-weight: 700; color: #2B2722">{{iTkTotal}}</span><span style="font-size: calc(13px * {{fsK}}); color: {{g6B}}">{{iTkGoalTxt}}</span></div>
-<sc-if value="{{iTkHasGoal}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: relative; display: block; height: 7px; border-radius: 4px; background: {{TK.tF6EDEF}}; overflow: hidden"><span style="position: absolute; top: 0; bottom: 0; left: 0; width: {{iTkPct}}%; border-radius: 4px; background: {{iTkBarCol}}"></span></span></sc-if>
-<span style="font-size: calc(12.5px * {{fsK}}); color: #5E5546">{{iTkLine}}</span>
-</div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<sc-if value="{{iTkHasChips}}" hint-placeholder-val="{{ true }}">
-<div role="group" aria-label="Quick labels" style="display: flex; flex-wrap: wrap; gap: 6px">
-<sc-for list="{{iTkChips}}" as="kc" hint-placeholder-count="4"><button onClick="{{kc.tap}}" aria-pressed="{{kc.on}}" title="{{kc.tip}}" style="height: 30px; padding: 0 11px; border: 1px solid {{kc.bd}}; border-radius: 15px; background: {{kc.bg}}; color: {{kc.fg}}; font-size: calc(12.5px * {{fsK}}); font-weight: 600">{{kc.label}}</button></sc-for>
-</div>
-</sc-if>
-<div style="display: flex; gap: 6px; align-items: center">
-<label for="tk-what" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">What</label>
-<input id="tk-what" value="{{iTkWhat}}" onInput="{{iTkOnWhat}}" onChange="{{iTkOnWhat}}" onKeyDown="{{iTkKey}}" autocomplete="off" placeholder="{{iTkWhatPh}}" style="outline-color: {{TK.tA0526A}}; flex: 1; min-width: 0; height: 36px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; padding: 0 10px; font: inherit; font-size: calc(14px * {{fsK}}); background: #FFFFFF">
-<label for="tk-amt" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Amount</label>
-<input id="tk-amt" type="number" inputmode="decimal" min="0" value="{{iTkAmt}}" onInput="{{iTkOnAmt}}" onChange="{{iTkOnAmt}}" onKeyDown="{{iTkKey}}" placeholder="{{iTkUnitPh}}" style="outline-color: {{TK.tA0526A}}; width: 92px; flex: none; height: 36px; box-sizing: border-box; border: 1px solid #E6DCC8; border-radius: 8px; padding: 0 8px; font: inherit; font-size: calc(14px * {{fsH}}); background: #FFFFFF">
-<button onClick="{{iTkAdd}}" style="height: 36px; flex: none; padding: 0 14px; border: 0; border-radius: 8px; background: {{TK.t6E2F43}}; color: #FFFFFF; font-size: calc(13px * {{fsH}}); font-weight: 700">Add</button>
-</div>
-</div>
-<div style="display: flex; flex-direction: column">
-<sc-for list="{{iTkGroups}}" as="tg" hint-placeholder-count="2">
-<div onDragOver="{{tg.over}}" onDrop="{{tg.drop}}" style="display: flex; flex-direction: column; margin-bottom: 6px">
-<sc-if value="{{tg.hasName}}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: baseline; gap: 8px; padding: 6px 2px 4px; border-bottom: 1px solid {{TK.tE2B9C4}}"><span style="flex: 1; font-size: calc(12.5px * {{fsK}}); font-weight: 700; color: #4A443B">{{tg.name}}</span><span style="font-size: calc(12px * {{fsK}}); color: {{g7A}}">{{tg.sub}}</span></div></sc-if>
-<sc-for list="{{tg.rows}}" as="te" hint-placeholder-count="2">
-<div onDragOver="{{te.over}}" onDrop="{{te.drop}}" style="display: flex; align-items: center; gap: 8px; min-height: calc(36px * {{rowK}}); border-bottom: 1px solid #EFE7D6; padding: 0 2px">
-<span draggable="true" onDragStart="{{te.dragStart}}" onDragEnd="{{dragEnd}}" aria-hidden="true" title="Drag to reorder, or onto another group" style="width: 16px; height: 28px; flex: none; display: flex; align-items: center; justify-content: center; color: #B9AF9C; cursor: grab"><svg width="8" height="14" viewBox="0 0 12 18" fill="currentColor"><circle cx="3" cy="3" r="1.6"></circle><circle cx="9" cy="3" r="1.6"></circle><circle cx="3" cy="9" r="1.6"></circle><circle cx="9" cy="9" r="1.6"></circle><circle cx="3" cy="15" r="1.6"></circle><circle cx="9" cy="15" r="1.6"></circle></svg></span>
-<sc-if value="{{te.hasTag}}" hint-placeholder-val="{{ true }}"><span style="flex: none; height: 20px; display: inline-flex; align-items: center; padding: 0 8px; border-radius: 10px; background: {{TK.tF6EDEF}}; color: {{TK.t6E2F43}}; font-size: calc(11px * {{fsH}}); font-weight: 700">{{te.tag}}</span></sc-if>
-<span style="flex: 1; min-width: 0; font-size: calc(14px * {{fsK}}); color: #2B2722; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{te.what}}</span>
-<span style="flex: none; font-size: calc(13.5px * {{fsH}}); font-weight: 700; color: #2B2722">{{te.amt}}</span>
-<button onClick="{{te.remove}}" aria-label="Remove {{te.aria}}" title="Remove" style="width: 28px; height: 28px; flex: none; border: 0; border-radius: 14px; background: transparent; color: #9A4A3A; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
-</div>
-</sc-for>
-</div>
-</sc-for>
-<sc-if value="{{iTkNoEntries}}" hint-placeholder-val="{{ false }}"><p style="margin: 2px; font-size: calc(13px * {{fsK}}); color: {{g7A}}">{{iTkEmptyTxt}}</p></sc-if>
-</div>
-<sc-if value="{{iTkHasRecent}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 6px">
-<span style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}">Recent · tap to add again</span>
-<div style="display: flex; flex-wrap: wrap; gap: 6px">
-<sc-for list="{{iTkRecent}}" as="rc" hint-placeholder-count="3"><button onClick="{{rc.add}}" style="max-width: 100%; height: 30px; padding: 0 10px; border: 1px dashed {{TK.tC9849A}}; border-radius: 15px; background: #FFFFFF; color: #2B2722; font-size: calc(12.5px * {{fsK}}); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">+ {{rc.label}}</button></sc-for>
-</div>
-</div>
-</sc-if>
-<div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #EFE7D6; padding-top: 10px">
-<span style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}">Last 14 days</span>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
-<sc-for list="{{iTkStats}}" as="ks" hint-placeholder-count="2"><div style="background: {{TK.tF6EDEF}}; border-radius: 8px; padding: 6px 9px; display: flex; flex-direction: column"><span style="font-family: {{TK.fHead}}; font-size: calc(17px * {{fsK}}); font-weight: 700; color: #2B2722">{{ks.big}}</span><span style="font-size: calc(11.5px * {{fsK}}); color: {{g6B}}">{{ks.small}}</span></div></sc-for>
-</div>
-<svg role="img" aria-label="{{iTkAria}}" viewBox="0 0 280 80" preserveAspectRatio="none" style="width: 100%; height: 120px; display: block">
-<line x1="0" x2="280" y1="78" y2="78" stroke="#E6DCC8" stroke-width="1"></line>
-<sc-for list="{{iTkBars}}" as="kb" hint-placeholder-count="14"><rect onClick="{{kb.pick}}" x="{{kb.x}}" y="{{kb.y}}" width="{{kb.w}}" height="{{kb.h}}" rx="2" style="fill: {{kb.fill}}; stroke: {{kb.ring}}; stroke-width: 1.5; cursor: pointer"><title>{{kb.tip}}</title></rect></sc-for>
-<sc-if value="{{iTkHasGoal}}" hint-placeholder-val="{{ true }}"><line x1="0" x2="280" y1="{{iTkGoalY}}" y2="{{iTkGoalY}}" stroke-width="1.2" stroke-dasharray="4 3" style="stroke: {{TK.t6E2F43}}"></line></sc-if>
-</svg>
-<div aria-hidden="true" style="position: relative; height: 14px; margin-top: -6px"><sc-for list="{{iTkLabels}}" as="kl" hint-placeholder-count="14"><span style="position: absolute; top: 0; left: {{kl.pct}}%; transform: translateX(-50%); font-size: calc(10px * {{fsK}}); color: {{g8A}}">{{kl.t}}</span></sc-for></div>
-</div>
-</section>
-</sc-if>
 
 <sc-if value="{{iIsNumber}}" hint-placeholder-val="{{ false }}">
 <section aria-label="Progress" style="flex: none; display: flex; flex-direction: column; gap: 8px">
@@ -11753,10 +11680,12 @@ class Component extends DCLogic {
 
       // Building progress: rings on top (days in Week, 4 summary rings otherwise) and a bar chart below, with an optional line for what it helps.
       const bviz = () => {
-        const brk = k === 'break', lim = +g.limit || 0, bmode = g.mode || 'both', aim = +g.aimFree || 0;
-        const tgt = brk ? Math.max(1, lim) : (g.daily || 1), mn = brk ? tgt : Math.max(1, Math.min(g.minimum || 1, tgt));
+        const brk = k === 'break', trk = k === 'track', lim = +g.limit || 0, bmode = g.mode || 'both', aim = +g.aimFree || 0;
+        const tGoal = +g.daily || 0, tMost = trk && g.aim === 'atMost';
+        const tgt = brk ? Math.max(1, lim) : trk ? Math.max(1, tGoal) : (g.daily || 1), mn = brk || trk ? tgt : Math.max(1, Math.min(g.minimum || 1, tgt));
+        const tLog = (d) => (g.tlog || []).some(e => e.d === d), onT = (v, lg) => tGoal ? (tMost ? lg && v <= tGoal : v >= tGoal) : lg;
         const st0 = typeof g.startDay === 'number' ? Math.min(0, g.startDay) : 0;
-        const keys = [].concat(Object.keys(g.logs || {}), Object.keys(g.totals || {})).map(Number).filter(n => !isNaN(n) && n <= 0);
+        const keys = [].concat(Object.keys(g.logs || {}), Object.keys(g.totals || {}), (g.tlog || []).map(e => e.d)).map(Number).filter(n => !isNaN(n) && n <= 0);
         const first = Math.min(st0, keys.length ? Math.min.apply(null, keys) : 0);
         const R = Object.assign({ mode: this.growDef(), shift: 0, from: null, to: null }, (s.iRng || {})[g.id] || {});
         if (['week', 'month', '7d', '30d', '12m', 'custom'].indexOf(R.mode) < 0) { R.mode = this.growDef(); R.shift = 0; }
@@ -11773,13 +11702,33 @@ class Component extends DCLogic {
         else if (R.mode === 'custom') { pFrom = typeof R.from === 'number' ? R.from : first; pTo = typeof R.to === 'number' ? Math.min(0, R.to) : 0; if (pFrom > pTo) { const x = pFrom; pFrom = pTo; pTo = x; } perTxt = 'Custom'; }
         else { pFrom = -29; pTo = 0; perTxt = 'Last 30 days'; }
         const canStep = R.mode === 'week' || R.mode === 'month';
-        const val = (d) => d > 0 ? 0 : (brk ? brkVal(g, d) : buildVal(g, d));
-        const colOfV = (v) => brk ? '#E2DACB' : v >= tgt ? this.TK.tA0526A : v >= mn ? this.TK.tE2B9C4 : '#D9CFBC';
+        const val = (d) => d > 0 ? 0 : (brk ? brkVal(g, d) : trk ? this.trkSum(g, d) : buildVal(g, d));
+        const colOfV = (v, lg) => trk ? (onT(v, lg === undefined ? v > 0 : lg) ? this.TK.tC9849A : '#E2DACB') : brk ? '#E2DACB' : v >= tgt ? this.TK.tA0526A : v >= mn ? this.TK.tE2B9C4 : '#D9CFBC';
         const nTot = pTo - pFrom + 1;
         const past = []; for (let d = pFrom; d <= Math.min(0, pTo); d++) past.push({ d: d, v: val(d) });
         // rings
         const rings = [];
-        if (brk) {
+        if (trk) {
+          const r = 16, C = 2 * Math.PI * r, G = tGoal || 1, uu = g.unit || '';
+          if (R.mode === 'week' || R.mode === '7d') {
+            for (let i = 0; i < 7; i++) { const d = pFrom + i, fut = d > 0, v = val(d), lg = !fut && tLog(d), f = Math.min(1, v / G), ov = tGoal && v > tGoal ? Math.min(1, (v - tGoal) / tGoal) : 0;
+              const l2 = !lg ? '' : tMost ? (v <= tGoal ? '✓' : 'over ' + kShort(v - tGoal)) : (tGoal ? (v >= tGoal ? '✓' : Math.round(v / G * 100) + '%') : '');
+              rings.push({ box: 'min(100%, 56px)', da: (f * C).toFixed(1) + ' ' + C.toFixed(1), col: this.TK.tC9849A, hasArc: lg && v > 0, hasOver: tMost && ov > 0, oda: (ov * C).toFixed(1) + ' ' + C.toFixed(1), overCol: '#A89C88', fs: 10,
+                dash: fut || !lg ? '3 3' : 'none', baseW: fut || !lg ? 3 : 5, baseC: fut || !lg ? '#E6DCC8' : '#EFE7D6', center: lg ? kShort(v) : '', l1: this.DSHORT[this.dowFor(d)], l1w: d === 0 ? 700 : 400, l1c: d === 0 ? this.TK.t6E2F43 : '#6B6358',
+                l2: d === 0 && lg && l2 !== '✓' && tMost ? 'so far' : l2, l2c: l2 === '✓' ? this.TK.t6E2F43 : '#9A8F7C',
+                tip: md(d) + ': ' + (fut ? 'not yet' : !lg ? 'nothing logged' : Math.round(v).toLocaleString('en-US') + ' ' + uu + (tGoal ? (tMost ? (v <= tGoal ? ' · at or under goal' : ' · ' + Math.round(v - tGoal).toLocaleString('en-US') + ' over') : ' · ' + Math.round(v / G * 100) + '% of goal') : '')) }); }
+          } else {
+            const pastS = past.filter(x => x.d >= Math.min(st0, first)), lgd = pastS.filter(x => tLog(x.d)), on = lgd.filter(x => onT(x.v, true)), avg = lgd.length ? lgd.reduce((q, x) => q + x.v, 0) / lgd.length : 0;
+            let best = 0, run = 0; pastS.forEach(x => { if (tLog(x.d) && onT(x.v, true)) { run++; best = Math.max(best, run); } else if (x.d !== 0) run = 0; });
+            const defs = [{ n: lgd.length, of: pastS.length, l1: 'Days logged', l2: 'of ' + pastS.length, col: '#C9B9A4', ctr: String(lgd.length) }];
+            if (tGoal) defs.push({ n: on.length, of: lgd.length, l1: 'On target', l2: 'of ' + lgd.length + ' logged', col: this.TK.t6E2F43, ctr: String(on.length) });
+            defs.push({ n: avg, of: tGoal || avg || 1, l1: 'Avg logged day', l2: tGoal ? Math.round(avg / tGoal * 100) + '% of goal' : uu, col: this.TK.tC9849A, ctr: avg ? Math.round(avg).toLocaleString('en-US') : '–' });
+            if (tGoal) defs.push({ n: best, of: Math.max(7, best), l1: 'Best streak', l2: 'on target', col: this.TK.t6E2F43, ctr: best + 'd' });
+            defs.forEach(x => { const f = Math.min(1, x.of ? x.n / x.of : 0);
+              rings.push({ box: 'min(100%, 64px)', da: (f * C).toFixed(1) + ' ' + C.toFixed(1), col: x.col, hasArc: f > 0, hasOver: false, oda: '0 100', overCol: 'none', dash: 'none', fs: x.ctr.length > 4 ? 9.5 : 11,
+                center: x.ctr, l1: x.l1, l1w: 400, l1c: '#6B6358', l2: x.l2, tip: x.l1 + ': ' + x.ctr + ' ' + x.l2 }); });
+          }
+        } else if (brk) {
           const r = 16, C = 2 * Math.PI * r;
           if (R.mode === 'week' || R.mode === '7d') {
             for (let i = 0; i < 7; i++) { const d = pFrom + i, fut = d > 0, v = val(d), pre = d < st0 && !(v > 0), free = !fut && d >= st0 && v === 0;
@@ -11819,25 +11768,26 @@ class Component extends DCLogic {
         }
         // buckets for the bar chart
         let unit = 'day';
-        if (R.mode === '12m') unit = brk ? 'week' : 'month';
+        if (R.mode === '12m') unit = brk || trk ? 'week' : 'month';
         else if (R.mode === 'custom') unit = nTot <= 92 ? 'day' : nTot <= 548 ? 'week' : 'month';
         const bk = [];
         if (unit === 'day') { for (let d = pFrom; d <= pTo; d++) bk.push({ d0: d, d1: d }); }
         else if (unit === 'week') { let w = this.weekStartOff(pFrom); while (w <= pTo) { bk.push({ d0: Math.max(w, pFrom), d1: Math.min(w + 6, pTo) }); w += 7; } }
         else { const a = this.dateFor(pFrom); let y = a.getFullYear(), m = a.getMonth(); while (true) { const d0 = offOf(new Date(y, m, 1)), d1 = offOf(new Date(y, m + 1, 0)); if (d0 > pTo) break; bk.push({ d0: Math.max(d0, pFrom), d1: Math.min(d1, pTo), y: y, m: m }); m++; if (m > 11) { m = 0; y++; } } }
-        bk.forEach(b => { let sum = 0, n = 0; for (let d = b.d0; d <= Math.min(0, b.d1); d++) { const v = val(d); if (v > 0) { sum += v; n++; } } b.v = unit === 'day' ? val(b.d0) : brk ? sum : (n ? sum / n : 0); b.fut = b.d0 > 0; b.today = b.d0 <= 0 && b.d1 >= 0; });
+        bk.forEach(b => { let sum = 0, n = 0; for (let d = b.d0; d <= Math.min(0, b.d1); d++) { const v = val(d); if (v > 0) { sum += v; n++; } } b.v = unit === 'day' ? val(b.d0) : brk ? sum : (n ? sum / n : 0); b.lg = trk ? (unit === 'day' ? tLog(b.d0) : n > 0) : b.v > 0; b.fut = b.d0 > 0; b.today = b.d0 <= 0 && b.d1 >= 0; });
         const W = 252, top = 12, base = 94;
-        const lineOn = !brk || (unit === 'week' && bmode !== 'free' && lim > 0);
-        const maxV = brk ? Math.max(lineOn ? lim * 1.4 : 0, ...bk.map(b => b.v), 3) : Math.max(tgt * 1.12, ...bk.map(b => b.v));
+        const lineOn = trk ? tGoal > 0 : (!brk || (unit === 'week' && bmode !== 'free' && lim > 0));
+        const maxV = trk ? Math.max(tGoal * 1.15, ...bk.map(b => b.v), 1) : brk ? Math.max(lineOn ? lim * 1.4 : 0, ...bk.map(b => b.v), 3) : Math.max(tgt * 1.12, ...bk.map(b => b.v));
         const Y = (v) => +(base - v / maxV * (base - top)).toFixed(1);
         const slot = W / Math.max(1, bk.length), bw = Math.max(2, Math.min(28, slot * 0.7));
         const showVals = bk.length <= 14;
         const bars = [], ghosts = [], labels = [], seps = [], checks = [];
         bk.forEach((b, i) => { const cx = slot * i + slot / 2;
           if (b.fut && bk.length <= 31) ghosts.push({ x: (cx - bw / 2).toFixed(1), w: bw.toFixed(1) });
-          if (!b.fut && b.v > 0) bars.push({ x: (cx - bw / 2).toFixed(1), y: Y(b.v), w: bw.toFixed(1), h: Math.max(1, base - Y(b.v)).toFixed(1), fill: colOfV(b.v), stroke: b.today && !brk ? this.TK.t6E2F43 : 'none',
-            tip: (unit === 'day' ? md(b.d0) : unit === 'week' ? 'Week of ' + md(b.d0) : this.MONTHS[b.m] + ' ' + b.y) + ': ' + Math.round(b.v).toLocaleString('en-US') + ' ' + (g.unit || '') + (unit === 'day' || brk ? '' : ' a day on days logged'), vl: (cx / 300 * 100).toFixed(2), vtp: ((Y(b.v) - 12) / 110 * 100).toFixed(2), vt: showVals || brk ? kShort(b.v) : '' });
-          if (brk && !b.fut && b.d1 >= st0 && (unit === 'day' ? b.v === 0 : (bmode !== 'free' && b.v <= lim))) checks.push({ pl: (cx / 300 * 100).toFixed(2), tip: (unit === 'day' ? md(b.d0) + ': free day' : 'Week of ' + md(b.d0) + ': at or under your limit') });
+          if (!b.fut && b.v > 0) bars.push({ x: (cx - bw / 2).toFixed(1), y: Y(b.v), w: bw.toFixed(1), h: Math.max(1, base - Y(b.v)).toFixed(1), fill: colOfV(b.v, b.lg), stroke: b.today && !brk ? this.TK.t6E2F43 : 'none',
+            tip: (unit === 'day' ? md(b.d0) : unit === 'week' ? 'Week of ' + md(b.d0) : this.MONTHS[b.m] + ' ' + b.y) + ': ' + Math.round(b.v).toLocaleString('en-US') + ' ' + (g.unit || '') + (unit === 'day' || brk ? '' : ' a day on days logged') + (trk && tGoal ? (onT(b.v, b.lg) ? ' · on target' : (tMost ? ' · over' : ' · under')) : ''), vl: (cx / 300 * 100).toFixed(2), vtp: ((Y(b.v) - 12) / 110 * 100).toFixed(2), vt: showVals || brk ? kShort(b.v) : '' });
+          if (trk && tMost && tGoal && !b.fut && b.lg && b.v <= tGoal) checks.push({ pl: (cx / 300 * 100).toFixed(2), tp: ((Y(b.v) - 13) / 110 * 100).toFixed(2), tip: (unit === 'day' ? md(b.d0) : 'Week of ' + md(b.d0)) + ': at or under your goal' });
+          if (brk && !b.fut && b.d1 >= st0 && (unit === 'day' ? b.v === 0 : (bmode !== 'free' && b.v <= lim))) checks.push({ pl: (cx / 300 * 100).toFixed(2), tp: b.v > 0 ? ((Y(b.v) - 13) / 110 * 100).toFixed(2) : '76', tip: (unit === 'day' ? md(b.d0) + ': free day' : 'Week of ' + md(b.d0) + ': at or under your limit') });
           let t = '';
           if (unit === 'day') { const dt = this.dateFor(b.d0);
             if (bk.length <= 7) t = this.DSHORT[dt.getDay()];
@@ -11874,10 +11824,22 @@ class Component extends DCLogic {
           iBzFromStart: () => setR({ mode: 'custom', from: first, to: 0, shift: 0 }),
           iBzCustom: R.mode === 'custom', iBzFrom: toISO(pFrom), iBzTo: toISO(Math.min(0, pTo)), iBzMin: toISO(Math.min(first, -3650)), iBzMax: toISO(0),
           iBzOnFrom: (e) => { if (e.target.value) setR({ from: fromISO(e.target.value) }); }, iBzOnTo: (e) => { if (e.target.value) setR({ to: fromISO(e.target.value) }); },
-          iBzRings: rings.map(r0 => Object.assign({ solid: false, cc: '#2B2722', baseC: '#EFE7D6', baseW: 5 }, r0)), iBzRingCols: 'repeat(' + rings.length + ', minmax(0, ' + (rings.length > 4 ? 76 : 104) + 'px))', iBzOvCol: this.TK.t6E2F43,
+          iBzRings: rings.map(r0 => Object.assign({ solid: false, cc: '#2B2722', baseC: '#EFE7D6', baseW: 5, l2c: '#9A8F7C' }, r0)), iBzRingCols: 'repeat(' + rings.length + ', minmax(0, ' + (rings.length > 4 ? 76 : 104) + 'px))', iBzOvCol: this.TK.t6E2F43,
           iBzTgtTp: ((Y(tgt) - 6) / 110 * 100).toFixed(2), iBzMnTp: ((Y(mn) - 6) / 110 * 100).toFixed(2), iBzStartPl: (+startX / 300 * 100 + 0.6).toFixed(2),
-          iBzBars: bars.map(bb => { const h = +bb.h; if (!(ovOn && ovPts.length) || h < 16 || !bb.vt) return Object.assign({}, bb, { vc: '#2B2722' }); return Object.assign({}, bb, { vtp: ((+bb.y + 3) / 110 * 100).toFixed(2), vc: bb.fill === this.TK.tA0526A ? '#FFFFFF' : '#2B2722' }); }).map(bb => brk ? Object.assign({}, bb, { vc: '#5E564B' }) : bb), iBzGhosts: ghosts, iBzLabels: labels, iBzSeps: seps, iBzTgtY: Y(tgt), iBzMnY: Y(mn), iBzHasMn: !brk && mn < tgt, iBzTgtL: brk ? 'limit ' + lim : kShort(tgt) + ' goal', iBzHasTgt: lineOn, iBzTgtC: brk ? '#A89C88' : this.TK.tA0526A, iBkLegUnit: (g.unit ? g.unit.charAt(0).toUpperCase() + g.unit.slice(1) : 'Amount') + (unit === 'day' ? ' that day' : ' that week'), iBkLegCheck: unit === 'day' ? 'free day' : 'week at or under your limit', iBzChecks: checks, iBzIsBrk: brk, iBzIsBld: !brk, iBzOn: true,
+          iBzBars: bars.map(bb => { const h = +bb.h; if (!(ovOn && ovPts.length) || h < 16 || !bb.vt) return Object.assign({}, bb, { vc: '#2B2722' }); return Object.assign({}, bb, { vtp: ((+bb.y + 3) / 110 * 100).toFixed(2), vc: bb.fill === this.TK.tA0526A ? '#FFFFFF' : '#2B2722' }); }).map(bb => brk ? Object.assign({}, bb, { vc: '#5E564B' }) : trk ? Object.assign({}, bb, { vc: bb.fill === '#E2DACB' ? '#5E564B' : '#FFFFFF', vtp: ((+bb.y + 3) / 110 * 100).toFixed(2) }) : bb), iBzGhosts: ghosts, iBzLabels: labels, iBzSeps: seps, iBzTgtY: Y(tgt), iBzMnY: Y(mn), iBzHasMn: !brk && mn < tgt, iBzTgtL: brk ? 'limit ' + lim : trk ? 'goal ' + kShort(tGoal) : kShort(tgt) + ' goal', iBzIsTrk: trk, iBzHasTgt: lineOn, iBzTgtC: brk ? '#A89C88' : this.TK.tA0526A, iBkLegUnit: trk ? 'On target' : (g.unit ? g.unit.charAt(0).toUpperCase() + g.unit.slice(1) : 'Amount') + (unit === 'day' ? ' that day' : ' that week'), iBkLegCheck: trk ? 'at or under your goal' : unit === 'day' ? 'free day' : 'week at or under your limit',
+          iBkLegC: trk ? this.TK.tC9849A : '#E2DACB', iBkLeg2: trk && tGoal ? (tMost ? 'Over' : 'Under') : '', iBkHasLeg2: trk && tGoal > 0, iBkHasCheck: !trk || (tMost && tGoal > 0), iBzChecks: checks, iBzIsBrk: brk || trk, iBzIsBld: !brk && !trk, iBzOn: true,
           iBzChartShow: true,
+          ...(() => { if (!trk) return { iTkSrcOn: false, iTkTopOn: false };
+            const es = (g.tlog || []).filter(e => e.d >= pFrom && e.d <= Math.min(0, pTo)), tot = es.reduce((q, e) => q + (+e.v || 0), 0), by = {};
+            es.forEach(e => { const l = e.l || ''; if (l) by[l] = (by[l] || 0) + (+e.v || 0); });
+            const cols = [this.TK.t6E2F43, this.TK.tA0526A, this.TK.tC9849A, this.TK.tE2B9C4, '#D9CFBC', '#B5A88F'];
+            const order = (g.labels || []).map(x => x.l).filter(l => by[l]).concat(Object.keys(by).filter(l => !(g.labels || []).some(x => x.l === l)));
+            const other = tot - Object.keys(by).reduce((q, l) => q + by[l], 0);
+            const segs = order.map((l, i) => ({ l: l, v: by[l], c: cols[i % cols.length] })).concat(other > 0 && order.length ? [{ l: 'No label', v: other, c: '#E6DCC8' }] : []);
+            const v0 = this.trkSum(g, 0), G0 = +g.daily || 0, left = G0 - v0;
+            return { iTkSrcOn: segs.length > 0 && tot > 0, iTkSrc: segs.map(x => ({ w: (x.v / tot * 100).toFixed(2), c: x.c, lbl: x.l + ' ' + Math.round(x.v / tot * 100) + '%', tip: x.l + ': ' + Math.round(x.v).toLocaleString('en-US') + ' ' + (g.unit || '') })), iTkSrcPer: perTxt.toLowerCase(),
+              iTkTopOn: true, iTkTop: 'Today: ' + (G0 ? this.numTxt(g, v0) + ' of ' + this.trkFmt(g, G0) : this.trkFmt(g, v0)) + (G0 ? (tMost ? (left >= 0 ? ' · ' + this.numFmt(g, left) + ' left' : ' · ' + this.numFmt(g, -left) + ' over') : (left > 0 ? ' · ' + this.numFmt(g, left) + ' to go' : ' · goal reached')) : ''),
+              iTkTopPct: G0 ? Math.min(100, Math.round(v0 / G0 * 100)) : 0, iTkTopHasBar: G0 > 0, iTkTopC: tMost && v0 > G0 ? '#A89C88' : (!tMost && v0 >= G0 ? this.TK.t6E2F43 : this.TK.tC9849A) }; })(),
           ...(() => { if (!brk) return { iBkRoomShow: false }; const ws = this.weekStartOff(0); let used = 0; for (let d = ws; d <= 0; d++) used += brkVal(g, d); const room = Math.max(0, lim - used);
             return { iBkRoomShow: false, iBkRoomTxt: room + ' of ' + lim, iBkRoomPct: lim ? Math.round(room / lim * 100) : 0 }; })(), iBzMnL: kShort(mn),
           iBzStart: startIn, iBzStartX: startX,
@@ -12084,7 +12046,7 @@ class Component extends DCLogic {
         const stats = [{ big: logged.length ? this.trkFmt(g, Math.round(sum / logged.length)) : '–', small: 'a day on average (days you logged)' }];
         if (goal) stats.push({ big: met + ' of ' + logged.length, small: 'logged days ' + (g.aim === 'atMost' ? 'at or under ' : 'reaching ') + this.trkFmt(g, goal) });
         else stats.push({ big: this.trkFmt(g, sum), small: 'in total' });
-        Object.assign(iVals, {
+        Object.assign(iVals, bviz(), {
           iIsTrack: true,
           iTkShowStart: !(g.tlog || []).length && !g.trkSet,
           iTkStarters: Object.keys(TRK_ST).map(key => ({ label: TRK_ST[key].label, pick: () => { const o = TRK_ST[key]; upd({ trkSet: true, title: (!g.title || g.title === 'New tracker') ? o.title : g.title, unit: o.unit, daily: o.daily, aim: o.aim, labels: o.labels.map(x => Object.assign({}, x)) }); this.setState({ iTab: 'details' }); } }))
