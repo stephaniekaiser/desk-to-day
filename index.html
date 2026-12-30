@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 30, 9:01 AM';</script>
+<script>window.__plannerBuild = 'Dec 30, 9:05 AM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -13539,7 +13539,7 @@ class Component extends DCLogic {
                 showPlan: false,
                 work: (() => {
                   const sm5 = this.schedMap(), hm = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
-                  const opts = [15, 30, 45, 60, 90, 120, 150, 180, 240, 300, 360, 420, 480, 600, 720, 900, 1200];
+                  const opts = [5, 10, 15, 20, 30, 45, 60, 75, 90, 105, 120, 150, 180, 210, 240, 300, 360, 420, 480];
                   const fdw = (d) => { const dt = this.dateFor(d); return this.DSHORT[dt.getDay()] + ' ' + this.MONTHS[dt.getMonth()] + ' ' + dt.getDate(); };
                   return this.asWorkTasks(sel, a).map(t => ({ t: t, sc: sm5[t.id], day: sm5[t.id] ? sm5[t.id].day : t.dayAssign }))
                     .sort((x, y) => (x.t.done ? 1 : 0) - (y.t.done ? 1 : 0) || (typeof x.day === 'number' ? x.day : 9e9) - (typeof y.day === 'number' ? y.day : 9e9) || (x.sc ? x.sc.start : 0) - (y.sc ? y.sc.start : 0))
@@ -13560,11 +13560,11 @@ class Component extends DCLogic {
                       onDesc: (e) => this.asWorkDesc(t.id, sel.id, a.id, e.target.value),
                       dateVal: typeof day === 'number' ? this.isoFor(day) : '', timeVal: sc ? String(sc.start) : '',
                       timeOpts: (() => { const o = [{ v: '', l: 'No time' }]; for (let m = 300; m < 1440; m += 15) o.push({ v: String(m), l: this.fmtTime(m, false) }); if (sc && sc.start % 15) o.push({ v: String(sc.start), l: this.fmtTime(sc.start, false) }); return o.sort((x, y) => (x.v === '' ? -1 : y.v === '' ? 1 : +x.v - +y.v)); })(),
-                      minsVal: String(t.mins || 30), minsOpts: opts.concat(opts.indexOf(t.mins) < 0 && t.mins ? [t.mins] : []).sort((x, y) => x - y).map(m => ({ v: String(m), l: this.fmtDur(m) })),
+                      minsVal: String(t.mins || 30), minsOpts: this.lenWithCustom(opts.concat(opts.indexOf(t.mins) < 0 && t.mins ? [t.mins] : []).sort((x, y) => x - y).map(m => ({ v: String(m), l: this.fmtDur(m) }))),
                       isDone: !!t.done, notDone: !t.done, doneTxt: 'Done',
                       onDate: (e) => { const v = e.target.value; if (v) this.asWorkSet(t.id, { day: this.offFromISO(v) }); },
                       onTime: (e) => { const v = e.target.value; this.asWorkSet(t.id, { start: v === '' ? null : parseInt(v, 10) }); },
-                      onMins: (e) => { const v = parseInt(e.target.value, 10) || 30; this.asWorkSet(t.id, { mins: v }); },
+                      onMins: (e) => this.lenPick(e, t.mins || 30, (v) => this.asWorkSet(t.id, { mins: Math.max(5, v) })),
                       openTask: () => { this.setState({ view: 'desk' }); this.openTaskEdit(t.id); },
                       descKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.setState({ awEdit: null }); } },
                       editBtnLbl: editing ? 'Done editing ' : 'Edit ', notEditing: !editing,
