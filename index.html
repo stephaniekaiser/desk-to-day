@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 29, 7:33 PM';</script>
+<script>window.__plannerBuild = 'Dec 29, 7:40 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2965,7 +2965,6 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 <div style="display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap">
 <sc-if value="{{iLgNoteOn}}" hint-placeholder-val="{{ true }}"><div style="flex: 1 1 180px; display: flex; flex-direction: column; gap: 3px"><label for="lg-note" style="font-size: calc(10px * {{fsH}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g9A}}">Note (optional)</label><input id="lg-note" value="{{iLgNote}}" onInput="{{iLgOnNote}}" onKeyDown="{{iLgKey}}" placeholder="Anything to remember" style="outline-color: {{TK.tA0526A}}; height: 32px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13.5px * {{fsK}}); color: #2B2722"></div></sc-if>
-<sc-if value="{{iLgNoneOn}}" hint-placeholder-val="{{ false }}"><button onClick="{{iLgNoneTap}}" style="height: 32px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 8px; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0 12px; font-size: calc(13px * {{fsH}}); font-weight: 700; white-space: nowrap">Nothing that day</button></sc-if>
 <button id="lg-add-btn" onClick="{{iLgAddBtn}}" style="height: 32px; flex: none; padding: 0 14px; border: 0; border-radius: 8px; background: {{TK.t6E2F43}}; color: #FFFFFF; font-size: calc(13px * {{fsH}}); font-weight: 700">Add</button>
 </div>
 </div>
@@ -11728,7 +11727,7 @@ class Component extends DCLogic {
           iLgAmt: A.amt, iLgOnAmt: (e) => setA({ amt: e.target.value }), iLgUnit: k === 'track' ? (unit === '$' ? '$' : unit) : (this.ntypeOf(g) === 'money' ? 'dollars' : this.numUnitWord(Object.assign({}, g, { unit: unit }))),
           iLgIsTrack: k === 'track', iLgWhat: A.what, iLgOnWhat: (e) => setA({ what: e.target.value }),
           iLgLabelVal: A.l, iLgLabelOpts: [{ v: '', l: 'No label' }].concat((g.labels || []).map(lb => ({ v: lb.l, l: lb.l }))), iLgOnLabel: (e) => setA({ l: e.target.value }), iLgHasLabels: k === 'track' && (g.labels || []).length > 0,
-          iLgNoneOn: k === 'break',
+          iLgNoneOn: false,
           iLgNoneTap: () => { const a2 = (this.state.iLgAdd && this.state.iLgAdd.gid === g.id) ? this.state.iLgAdd : A, d = Math.min(0, a2.d || 0);
             if (g.logs && typeof g.logs[d] === 'number' && g.logs[d] > 0) { this.setError('That day already has ' + g.logs[d] + ' ' + (g.unit || '') + ' logged.'); return; }
             updG(x => ({ logs: Object.assign({}, x.logs || {}, { [d]: 0 }) })); this.setToast('Saved: nothing that day.'); },
