@@ -12321,7 +12321,7 @@ class Component extends DCLogic {
         iVals.iNotesShow = hasNotes || s.iNotesFor === g.id; iVals.iNotesAdd = !iVals.iNotesShow;
         iVals.iNotesOpenGo = () => { this.setState({ iNotesFor: g.id }); setTimeout(() => { try { const el = document.getElementById('gnotes'); if (el) el.focus(); } catch (e) {} }, 60); };
       }
-      iVals.iShowSteps = isTasksR ? tabNow === 'progress' : (k === 'reach' ? tabNow === 'helping' : false);
+      iVals.iShowSteps = isTasksR ? tabNow === 'progress' : (k === 'reach' && g.measure !== 'number' ? tabNow === 'helping' : false);
       iVals.iShowWins = !!gVals.gHasWins && (k === 'reach' ? tabNow === (isTasksR ? 'progress' : 'helping') : tabNow === 'progress');
       iVals.iShowNotes = false;
       iVals.iHelpingEmpty = false;
