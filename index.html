@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 30, 10:30 AM';</script>
+<script>window.__plannerBuild = 'Dec 30, 10:38 AM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2765,11 +2765,11 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <sc-if value="{{wh.canOpen}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: {{TK.tA0526A}}"><path d="{{wh.chev}}"></path></svg></sc-if>
 </button>
 <span style="padding-left: 28px; font-size: calc(11.5px * {{fsK}}); color: {{g7A}}">{{wh.rule}}</span>
-<sc-if value="{{wh.enough}}" hint-placeholder-val="{{ true }}"><div style="display: grid; grid-template-columns: minmax(0, 130px) 72px minmax(0, 1fr); align-items: center; gap: 4px 8px; font-size: calc(12px * {{fsK}})">
+<sc-if value="{{wh.hasBars}}" hint-placeholder-val="{{ true }}"><div style="display: grid; grid-template-columns: minmax(0, 150px) 76px minmax(0, 1fr); align-items: center; gap: 4px 8px; font-size: calc(12px * {{fsK}})">
 <span>{{wh.goodL}}</span><strong style="color: {{TK.t6E2F43}}">{{wh.goodV}}</strong><span aria-hidden="true" style="display: block; height: 9px; border-radius: 5px; width: {{wh.goodW}}%; background: {{wh.goodC}}"></span>
 <span style="color: {{g7A}}">{{wh.otherL}}</span><span>{{wh.otherV}}</span><span aria-hidden="true" style="display: block; height: 9px; border-radius: 5px; width: {{wh.otherW}}%; background: #D8CDB6"></span>
 </div></sc-if>
-<sc-if value="{{wh.notEnough}}" hint-placeholder-val="{{ false }}"><span style="padding-left: 28px; font-size: calc(11.5px * {{fsK}}); color: {{g7A}}">Needs at least 2 good weeks and 2 other weeks to compare.</span></sc-if>
+<sc-if value="{{wh.hasNote}}" hint-placeholder-val="{{ false }}"><span style="padding-left: 28px; font-size: calc(11.5px * {{fsK}}); color: {{g7A}}">{{wh.note}}</span></sc-if>
 <sc-if value="{{wh.open}}" hint-placeholder-val="{{ false }}"><div role="list" aria-label="Week by week" style="display: flex; gap: 2px; border-top: 1px solid #F1EBDD; padding-top: 8px; overflow-x: auto">
 <sc-for list="{{wh.strip}}" as="ws" hint-placeholder-count="6"><div role="listitem" title="{{ws.tip}}" aria-label="{{ws.tip}}" style="flex: 1 0 44px; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: calc(10.5px * {{fsK}})">
 <span style="color: #9A8F7C; white-space: nowrap">{{ws.lbl}}</span>
@@ -12361,20 +12361,43 @@ class Component extends DCLogic {
                 judge = (w) => { const a = avgW(w); if (a === null) return { has: false }; return { good: most ? a <= med : a > med, n: Math.round(a), has: true, isAvg: true }; }; } }
             else { judge = () => ({ has: false }); }
             const rows = weeks.map(w => Object.assign({ w: w }, judge(w))).filter(r => r.has);
-            const gd = rows.filter(r => r.good), ot = rows.filter(r => !r.good), avg = (a) => a.length ? a.reduce((q, r) => q + r.w.imp, 0) / a.length : 0;
+            const avg = (a) => a.length ? a.reduce((q, r) => q + r.w.imp, 0) / a.length : 0;
+            let gd = rows.filter(r => r.good), ot = rows.filter(r => !r.good), how = 'good';
+            // When every week lands on one side, compare "more" against "less" of the helper instead (e.g. 6–7 walking days vs 4–5).
+            const better = kk === 'break' ? -1 : (rows.some(r => r.isAvg) ? (x.aim === 'atMost' ? -1 : 1) : 1);
+            if ((gd.length < 2 || ot.length < 2) && rows.length >= 4) {
+              const ns = rows.map(r => r.n).sort((a, b) => a - b), med = ns[Math.floor((ns.length - 1) / 2)];
+              let inc = false, side = (r) => inc ? (better > 0 ? r.n >= med : r.n <= med) : (better > 0 ? r.n > med : r.n < med); if (rows.filter(side).length < 2) inc = true; const mo = rows.filter(side), le = rows.filter(r => !side(r));
+              if (mo.length >= 2 && le.length >= 2) {
+                const unitN = kk === 'break' ? ' ' + (x.unit || 'times') : rows[0].isAvg ? '' : ' days';
+                const rng = (a) => { const v = a.map(r => r.n), lo = Math.min.apply(null, v), hi = Math.max.apply(null, v), f = (q) => rows[0].isAvg ? kShort(q) : String(q); return (lo === hi ? f(lo) : f(lo) + '–' + f(hi)) + unitN; };
+                goodL = 'Weeks with ' + rng(mo); otherL = 'Weeks with ' + rng(le); gd = mo; ot = le; how = 'more';
+                rule = rule + ' · almost every week was on one side, so this compares more against less';
+              }
+            }
             const ga = avg(gd), oa = avg(ot), diff = ga - oa, enough = gd.length >= 2 && ot.length >= 2;
-            const lvl = !enough ? 0 : diff >= 0.6 * scale ? 3 : diff >= 0.25 * scale ? 2 : 1;
+            const allSame = rows.length >= 2 && rows.every(r => r.n === rows[0].n);
+            const allGood = rows.length > 0 && rows.every(r => r.good), noGood = rows.length > 0 && rows.every(r => !r.good);
+            let lvl = !enough ? 0 : diff >= 0.6 * scale ? 3 : diff >= 0.25 * scale ? 2 : 1;
+            let badge = ['Early look', 'No clear link yet', 'Some link', 'Strong link'][lvl], note = '';
+            if (!enough && how === 'good' && allGood && rows.length >= 2) { badge = 'Consistent'; note = 'Every week was a good week · you averaged ' + fmtCh(up ? ga : -ga) + ' ' + uw + ' a week while doing it.'; }
+            else if (!enough && how === 'good' && noGood && rows.length >= 2) { badge = 'No good weeks yet'; note = "No good weeks yet · you've averaged " + fmtCh(up ? oa : -oa) + ' ' + uw + ' a week. Once you have a couple, this will compare them.'; }
+            else if (!enough) note = rows.length ? 'Early look: needs 2+ weeks of each kind before it calls a link.' : 'Nothing logged for this helper since you started.';
             const mx = Math.max(Math.abs(ga), Math.abs(oa), 0.01);
             const open = (s.iWhOpen || {})[g.id + x.id] !== undefined ? (s.iWhOpen || {})[g.id + x.id] : false;
-            const strip = rows.slice(-8).map(r => { const good = r.w.imp > 0; return { lbl: md(r.w.ws), ch: fmtCh(r.w.ch), h: Math.round(Math.min(1, Math.abs(r.w.imp) / Math.max(0.01, Math.max.apply(null, rows.map(q => Math.abs(q.w.imp))))) * 36) + 2, bc: good ? this.TK.t6E2F43 : '#D8CDB6', dotBg: r.good ? this.TK.t6E2F43 : 'transparent', dotBd: r.good ? this.TK.t6E2F43 : '#C9B9A4', cnt: r.isAvg ? kShort(r.n) : String(r.n), tip: 'Week of ' + md(r.w.ws) + ': ' + fmtCh(r.w.ch) + ' ' + uw + (r.good ? ' · good week' : '') }; });
-            return { id: x.id, title: x.title, icoD: this.gIconD(x) || KIND[kk].icon, lvl: lvl, diff: diff, rule: rule,
-              badge: ['Not enough data yet', 'No clear link yet', 'Some link', 'Strong link'][lvl], bBg: ['transparent', '#EFE7D6', this.TK.tF3E6EA, this.TK.t6E2F43][lvl], bFg: ['#9A8F7C', '#6B6155', this.TK.t6E2F43, '#FFFFFF'][lvl], bBd: lvl ? 'transparent' : '#D8CDB6',
-              enough: enough, notEnough: !enough, cardBd: lvl === 3 ? this.TK.tC9849A : '#E6DCC8',
-              goodL: goodL + ' (' + gd.length + ')', otherL: otherL + ' (' + ot.length + ')', goodV: fmtCh(up ? ga : -ga) + ' ' + uw, otherV: fmtCh(up ? oa : -oa) + ' ' + uw,
-              goodW: Math.max(2, Math.round(Math.max(0, ga) / mx * 100)), otherW: Math.max(2, Math.round(Math.max(0, oa) / mx * 100)), goodC: lvl >= 2 ? this.TK.t6E2F43 : this.TK.tC9849A,
-              open: open && enough, chev: open ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6', canOpen: enough, toggle: () => this.setState({ iWhOpen: Object.assign({}, this.state.iWhOpen || {}, { [g.id + x.id]: !open }) }),
-              strip: strip, aria: x.title + ': ' + ['not enough data yet', 'no clear link yet', 'some link', 'strong link'][lvl] };
-          }).sort((a, b) => (b.enough - a.enough) || (b.diff - a.diff));
+            const gset = {}; gd.forEach(r => { gset[r.w.ws] = true; });
+            const maxImp = Math.max(0.01, Math.max.apply(null, rows.map(q => Math.abs(q.w.imp)).concat([0.01])));
+            const strip = rows.slice(-8).map(r => { const good = r.w.imp > 0, gw = !!gset[r.w.ws]; return { lbl: md(r.w.ws), ch: fmtCh(r.w.ch), h: Math.round(Math.min(1, Math.abs(r.w.imp) / maxImp) * 36) + 2, bc: good ? this.TK.t6E2F43 : '#D8CDB6', dotBg: gw ? this.TK.t6E2F43 : 'transparent', dotBd: gw ? this.TK.t6E2F43 : '#C9B9A4', cnt: r.isAvg ? kShort(r.n) : String(r.n), tip: 'Week of ' + md(r.w.ws) + ': ' + fmtCh(r.w.ch) + ' ' + uw + (gw ? (how === 'more' ? ' · a "more" week' : ' · good week') : '') }; });
+            const consist = badge === 'Consistent';
+            return { id: x.id, title: x.title, icoD: this.gIconD(x) || KIND[kk].icon, lvl: lvl, diff: diff, rule: rule, rows: rows.length,
+              badge: badge, bBg: consist ? this.TK.tF3E6EA : ['transparent', '#EFE7D6', this.TK.tF3E6EA, this.TK.t6E2F43][lvl], bFg: consist ? this.TK.t6E2F43 : ['#9A8F7C', '#6B6155', this.TK.t6E2F43, '#FFFFFF'][lvl], bBd: lvl || consist ? 'transparent' : '#D8CDB6',
+              enough: enough, hasBars: rows.length > 0, hasNote: !!note, note: note, cardBd: lvl === 3 ? this.TK.tC9849A : '#E6DCC8',
+              goodL: goodL + ' (' + gd.length + ')', otherL: otherL + ' (' + ot.length + ')',
+              goodV: gd.length ? fmtCh(up ? ga : -ga) + ' ' + uw : 'none yet', otherV: ot.length ? fmtCh(up ? oa : -oa) + ' ' + uw : 'none yet',
+              goodW: gd.length ? Math.max(2, Math.round(Math.max(0, ga) / mx * 100)) : 0, otherW: ot.length ? Math.max(2, Math.round(Math.max(0, oa) / mx * 100)) : 0, goodC: lvl >= 2 ? this.TK.t6E2F43 : this.TK.tC9849A,
+              open: open && rows.length > 0, chev: open ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6', canOpen: rows.length > 0, toggle: () => this.setState({ iWhOpen: Object.assign({}, this.state.iWhOpen || {}, { [g.id + x.id]: !open }) }),
+              strip: strip, aria: x.title + ': ' + badge };
+          }).sort((a, b) => (b.enough - a.enough) || (b.diff - a.diff) || (b.rows - a.rows));
           res.forEach((r, i) => { r.rank = r.enough ? String(i + 1) : '–'; r.rkBg = r.enough ? this.TK.tF3E6EA : '#EFE7D6'; r.rkFg = r.enough ? this.TK.t6E2F43 : '#9A8F7C'; });
           const moveW = /^(lbs?|pounds?|kgs?|kilos?)$/i.test(String(g.unit || '').trim()) ? (up ? 'your weight going up' : 'your weight dropping') : 'your progress';
           const best = res.filter(r => r.lvl >= 2), none = res.filter(r => r.lvl === 1);
