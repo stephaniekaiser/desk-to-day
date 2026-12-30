@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 29, 6:52 PM';</script>
+<script>window.__plannerBuild = 'Dec 29, 6:57 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -779,13 +779,13 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <div style="display: flex; flex-direction: column; gap: 12px">
 <sc-if value="{{hasGrowBuild}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column">
-<div style="display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 2px; border-bottom: 1px solid {{TK.tE2B9C4}}"><span style="font-size: calc(12px * {{fsH}}); font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: {{TK.t6E2F43}}">Building · {{growDayWord}}</span></div>
+<div style="display: flex; align-items: center; gap: 8px; min-height: 24px; margin-top: 2px; padding: 2px; border-bottom: 1px solid #E6DCC8"><span style="font-size: calc(11px * {{fsH}}); font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: {{g6B}}">Building</span></div>
 <sc-for list="{{growBuild}}" as="gb" hint-placeholder-count="2">
 <div style="display: flex; flex-direction: column; border-bottom: 1px solid #EFE7D6">
 <button onClick="{{gb.toggle}}" aria-expanded="{{gb.openA}}" style="display: flex; align-items: center; gap: 10px; min-height: calc(46px * {{rowK}}); border: 0; background: transparent; padding: 4px 2px; text-align: left; color: #2B2722">
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
 <span style="display: flex; align-items: baseline; gap: 8px"><span style="flex: 1; min-width: 0; font-size: calc(14px * {{fsK}}); font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{gb.name}}</span><span style="flex: none; font-size: calc(12px * {{fsH}}); color: {{g6B}}">{{gb.shortLine}}</span></span>
-<span aria-hidden="true" style="position: relative; height: 5px; border-radius: 3px; background: {{TK.tF6EDEF}}; overflow: hidden; display: block"><span style="position: absolute; top: 0; bottom: 0; left: 0; width: {{gb.pctP}}%; background: {{TK.tE2B9C4}}"></span><span style="position: absolute; top: 0; bottom: 0; left: 0; width: {{gb.pctD}}%; background: {{TK.t6E2F43}}"></span></span>
+<span aria-hidden="true" style="position: relative; height: 4px; border-radius: 2px; background: #F3EEE4; overflow: hidden; display: block"><span style="position: absolute; top: 0; bottom: 0; left: 0; width: {{gb.pctP}}%; background: #EEDDE2"></span><span style="position: absolute; top: 0; bottom: 0; left: 0; width: {{gb.pctD}}%; background: {{gb.doneC}}"></span></span>
 </span>
 <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8A8174" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none; transform: {{gb.chev}}"><path d="M6 9l6 6 6-6"></path></svg>
 </button>
@@ -867,7 +867,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </sc-if>
 <sc-if value="{{hasGrowBreak}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column">
-<div style="display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 2px; border-bottom: 1px solid {{TK.tE2B9C4}}"><span style="font-size: calc(12px * {{fsH}}); font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: {{TK.t6E2F43}}">Putting down · {{growDayWord}}</span></div>
+<div style="display: flex; align-items: center; gap: 8px; min-height: 24px; margin-top: 2px; padding: 2px; border-bottom: 1px solid #E6DCC8"><span style="font-size: calc(11px * {{fsH}}); font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: {{g6B}}">Putting down</span></div>
 <sc-for list="{{growBreak}}" as="gk" hint-placeholder-count="1">
 <div style="display: flex; flex-direction: column; border-bottom: 1px solid #EFE7D6">
 <div style="display: flex; align-items: center; gap: 8px; min-height: calc(42px * {{rowK}}); padding: 0 2px">
@@ -887,12 +887,12 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </sc-if>
 <sc-if value="{{hasGrowTrack}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column">
-<div style="display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 2px; border-bottom: 1px solid {{TK.tE2B9C4}}"><span style="font-size: calc(12px * {{fsH}}); font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: {{TK.t6E2F43}}">Tracking · {{growDayWord}}</span></div>
+<div style="display: flex; align-items: center; gap: 8px; min-height: 24px; margin-top: 2px; padding: 2px; border-bottom: 1px solid #E6DCC8"><span style="font-size: calc(11px * {{fsH}}); font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: {{g6B}}">Tracking</span></div>
 <sc-for list="{{growTrack}}" as="gt" hint-placeholder-count="2">
 <button onClick="{{gt.open}}" aria-label="{{gt.aria}}" title="Open to log" style="display: flex; align-items: center; gap: 10px; min-height: calc(46px * {{rowK}}); border: 0; border-bottom: 1px solid #EFE7D6; background: transparent; padding: 4px 2px; text-align: left; color: #2B2722">
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
 <span style="display: flex; align-items: baseline; gap: 8px"><span style="flex: 1; min-width: 0; font-size: calc(14px * {{fsK}}); font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{gt.title}}</span><span style="flex: none; font-size: calc(13px * {{fsH}}); font-weight: 700; color: {{gt.fg}}">{{gt.total}}</span></span>
-<sc-if value="{{gt.hasGoal}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: relative; height: 5px; border-radius: 3px; background: {{TK.tF6EDEF}}; overflow: hidden; display: block"><span style="position: absolute; top: 0; bottom: 0; left: 0; width: {{gt.pct}}%; background: {{gt.bar}}"></span></span></sc-if>
+<sc-if value="{{gt.hasGoal}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: relative; height: 4px; border-radius: 2px; background: #F3EEE4; overflow: hidden; display: block"><span style="position: absolute; top: 0; bottom: 0; left: 0; width: {{gt.pct}}%; background: {{gt.bar}}"></span></span></sc-if>
 <span style="font-size: calc(11.5px * {{fsK}}); color: {{g7A}}">{{gt.line}}</span>
 </span>
 <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8A8174" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M9 6l6 6-6 6"></path></svg>
@@ -902,10 +902,10 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </sc-if>
 <sc-if value="{{hasGrowReach}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column">
-<div style="display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 2px; border-bottom: 1px solid {{TK.tE2B9C4}}"><span style="font-size: calc(12px * {{fsH}}); font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: {{TK.t6E2F43}}">Finish lines</span></div>
+<div style="display: flex; align-items: center; gap: 8px; min-height: 24px; margin-top: 2px; padding: 2px; border-bottom: 1px solid #E6DCC8"><span style="font-size: calc(11px * {{fsH}}); font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: {{g6B}}">Finish lines</span></div>
 <sc-for list="{{growReach}}" as="gr" hint-placeholder-count="1">
 <div style="display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid #EFE7D6; padding: 8px 2px">
-<button onClick="{{gr.openGoal}}" aria-label="{{gr.aria}}" title="Open this Finish line" style="border: 0; background: transparent; padding: 0; text-align: left; display: flex; flex-direction: column; gap: 4px; color: #2B2722"><span style="display: flex; align-items: baseline; gap: 8px; width: 100%"><span style="flex: 1; min-width: 0; font-size: calc(14px * {{fsK}}); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{gr.title}}</span><span style="flex: none; font-size: calc(12.5px * {{fsK}}); color: {{g6B}}">{{gr.sum}}</span></span><span aria-hidden="true" style="position: relative; width: 100%; height: 5px; border-radius: 3px; background: {{TK.tF6EDEF}}; overflow: hidden; display: block"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{gr.pct}}%; background: {{gr.fill}}; border-radius: 3px"></span></span></button>
+<button onClick="{{gr.openGoal}}" aria-label="{{gr.aria}}" title="Open this Finish line" style="border: 0; background: transparent; padding: 0; text-align: left; display: flex; flex-direction: column; gap: 4px; color: #2B2722"><span style="display: flex; align-items: baseline; gap: 8px; width: 100%"><span style="flex: 1; min-width: 0; font-size: calc(14px * {{fsK}}); white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{gr.title}}</span><span style="flex: none; font-size: calc(12.5px * {{fsK}}); color: {{g6B}}">{{gr.sum}}</span></span><span aria-hidden="true" style="position: relative; width: 100%; height: 4px; border-radius: 2px; background: #F3EEE4; overflow: hidden; display: block"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{gr.pct}}%; background: {{gr.fill}}; border-radius: 2px"></span></span></button>
 <sc-if value="{{gr.noPanel}}" hint-placeholder-val="{{ true }}"><div style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; min-width: 0; font-size: calc(12px * {{fsK}}); color: {{g6B}}">{{gr.line}}</span><button onClick="{{gr.openLog}}" style="height: 28px; flex: none; border: 1px solid {{TK.tE2B9C4}}; border-radius: 7px; background: #FFFFFF; padding: 0 10px; font-size: calc(12.5px * {{fsH}}); font-weight: 700; color: {{TK.t6E2F43}}; display: inline-flex; align-items: center; gap: 4px"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>{{gr.btnLbl}}</button></div></sc-if>
 <sc-if value="{{gr.panel}}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; background: {{TK.tF6EDEF}}; border-radius: 8px; padding: 6px 8px"><label for="{{gr.valId}}" style="font-size: calc(12px * {{fsK}}); font-weight: 700; color: #2B2722">Now at</label><span style="font-size: calc(12.5px * {{fsK}}); color: #4A443B">{{gr.pre}}</span><input id="{{gr.valId}}" type="text" inputmode="decimal" onFocus="{{selAll}}" value="{{gr.valDraft}}" onInput="{{gr.onVal}}" onKeyDown="{{gr.key}}" style="outline-color: {{TK.tA0526A}}; height: 28px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 7px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722; width: 84px; text-align: right"><span style="font-size: calc(12.5px * {{fsK}}); color: #4A443B">{{gr.unitW}}</span><label for="{{gr.noteId}}" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Note</label><input id="{{gr.noteId}}" value="{{gr.noteDraft}}" onInput="{{gr.onNote}}" onKeyDown="{{gr.key}}" placeholder="Note (optional)" style="outline-color: {{TK.tA0526A}}; height: 28px; box-sizing: border-box; border: 1px solid {{TK.tE2B9C4}}; border-radius: 7px; background: #FFFFFF; padding: 0 8px; font: inherit; font-size: calc(13px * {{fsK}}); color: #2B2722; flex: 1 1 120px; min-width: 100px"><button onClick="{{gr.saveBtn}}" style="height: 28px; flex: none; padding: 0 12px; border: 0; border-radius: 7px; background: {{TK.t6E2F43}}; color: #FFFFFF; font-size: calc(12.5px * {{fsH}}); font-weight: 700">Save</button><button onClick="{{gr.close}}" aria-label="Close" style="width: 26px; height: 26px; flex: none; border: 0; background: transparent; color: {{g6B}}; padding: 0; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div></sc-if>
 </div>
@@ -1752,15 +1752,15 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <sc-if value="{{quoteUnder}}" hint-placeholder-val="{{ false }}"><p style="margin: 4px 0 0; font-family: {{TK.fHead}}; font-size: calc(17px * {{fsCal}}); line-height: 1.2; color: {{themeInk}}; opacity: 0.9">“{{themeQuote}}”</p></sc-if>
 </div>
 <div style="display: flex; align-items: center; gap: 6px">
-<button onClick="{{addEventHere}}" aria-label="Add an event" title="Add an event" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: {{TK.t6E2F43}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+<button onClick="{{addEventHere}}" aria-label="Add an event" title="Add an event" style="width: 32px; height: 32px; border-radius: 16px; border: 0; background: {{TK.t6E2F43}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
 </button>
 <div style="position: relative">
-<button onClick="{{zoomToggle}}" aria-label="Calendar zoom: {{zoomCur}}" aria-expanded="{{zoomOpenA}}" title="Calendar zoom" style="width: 44px; height: 44px; border-radius: 22px; border: 1.5px solid #D8CDB6; background: #FFFFFF; color: #2B2722; display: flex; align-items: center; justify-content: center; padding: 0">
+<button onClick="{{zoomToggle}}" aria-label="Calendar zoom: {{zoomCur}}" aria-expanded="{{zoomOpenA}}" title="Calendar zoom" style="width: 32px; height: 32px; border-radius: 16px; border: 1.5px solid #D8CDB6; background: #FFFFFF; color: #2B2722; display: flex; align-items: center; justify-content: center; padding: 0">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v5M12 16v5M9 6l3-3 3 3M9 18l3 3 3-3M4 12h16"></path></svg>
 </button>
 <sc-if value="{{zoomOpen}}" hint-placeholder-val="{{ false }}">
-<div role="group" aria-label="Calendar zoom" style="position: absolute; top: 50px; right: 0; z-index: 30; display: flex; flex-direction: column; gap: 2px; min-width: 150px; padding: 6px; background: {{popBg}}; border: 1px solid #E6DCC8; border-radius: 12px; box-shadow: 0 10px 26px rgba(60,40,20,0.16)">
+<div role="group" aria-label="Calendar zoom" style="position: absolute; top: 40px; right: 0; z-index: 30; display: flex; flex-direction: column; gap: 2px; min-width: 150px; padding: 6px; background: {{popBg}}; border: 1px solid #E6DCC8; border-radius: 12px; box-shadow: 0 10px 26px rgba(60,40,20,0.16)">
 <span style="font-size: calc(11px * {{fsCal}}); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{g6B}}; padding: 4px 8px">Calendar zoom</span>
 <sc-for list="{{zoomBtns}}" as="zb" hint-placeholder-count="3">
 <button onClick="{{zb.pick}}" aria-pressed="{{zb.pressed}}" style="height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: {{zb.menuBg}}; color: #2B2722; font-size: calc(13.5px * {{fsCal}}); font-weight: {{zb.fw}}; text-align: left; display: flex; align-items: center; justify-content: space-between">{{zb.label}}<span style="color: {{TK.t6E2F43}}">{{zb.tick}}</span></button>
@@ -1768,10 +1768,10 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 </div>
 </sc-if>
 </div>
-<button onClick="{{prevDay}}" aria-label="Previous day" style="width: calc(44px * {{navK}}); height: calc(44px * {{navK}}); flex: none; border-radius: 50%; border: 1.5px solid {{TK.t6E2F43}}; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; box-shadow: 0 1px 3px rgba(60,40,20,0.15); display: flex; align-items: center; justify-content: center">
+<button onClick="{{prevDay}}" aria-label="Previous day" style="width: 32px; height: 32px; flex: none; border-radius: 50%; border: 1.5px solid {{TK.t6E2F43}}; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; box-shadow: 0 1px 3px rgba(60,40,20,0.15); display: flex; align-items: center; justify-content: center">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>
 </button>
-<button onClick="{{nextDay}}" aria-label="Next day" style="width: calc(44px * {{navK}}); height: calc(44px * {{navK}}); flex: none; border-radius: 50%; border: 1.5px solid {{TK.t6E2F43}}; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; box-shadow: 0 1px 3px rgba(60,40,20,0.15); display: flex; align-items: center; justify-content: center">
+<button onClick="{{nextDay}}" aria-label="Next day" style="width: 32px; height: 32px; flex: none; border-radius: 50%; border: 1.5px solid {{TK.t6E2F43}}; background: #FFFFFF; color: {{TK.t6E2F43}}; padding: 0; box-shadow: 0 1px 3px rgba(60,40,20,0.15); display: flex; align-items: center; justify-content: center">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg>
 </button>
 </div>
@@ -14227,7 +14227,7 @@ class Component extends DCLogic {
         return {
           id: g.id, name: hb.title || g.title, title: g.title,
           line: D > 0 ? fmtN(planned) + ' of ' + fmtN(tgt) + ' ' + unit + ' planned' : fmtN(done) + ' of ' + fmtN(tgt) + ' ' + unit + ' done · ' + fmtN(planned + logged) + ' planned',
-          pctP: pctP, pctD: pctD,
+          pctP: pctP, pctD: pctD, doneC: pctD >= 100 ? this.TK.t6E2F43 : this.TK.tC9849A,
           hint: needMin ? 'Plan about ' + this.fmtDur(needMin) + ' more to reach ' + fmtN(tgt) + '.' : (planned ? 'Enough planned to reach your goal.' : ''),
           hasHint: !!needMin || !!planned,
           blocks: blocks.map(b => ({ label: this.fmtTime(b.start, false) + ' · ' + this.fmtDur(b.mins) + (showPer ? ' ≈ ' + fmtN(b.mins * per) + ' ' + unit : ''), rep: !!b.rep, done: b.done ? 'true' : 'false',
@@ -14316,7 +14316,7 @@ class Component extends DCLogic {
         const DR = (s.growReachDraft || {})[g.id] || {};
         const rd = () => { const d2 = (this.state.growReachDraft || {})[g.id] || {}, a = document.getElementById('grv-' + g.id), b = document.getElementById('grn-' + g.id); return [d2.v !== undefined ? d2.v : (a ? a.value : ''), d2.n !== undefined ? d2.n : (b ? b.value : '')]; };
         const setDR = (p2) => this.setState({ growReachDraft: Object.assign({}, this.state.growReachDraft || {}, { [g.id]: Object.assign({}, ((this.state.growReachDraft || {})[g.id]) || {}, p2) }) });
-        return { id: g.id, title: g.title || 'Finish line', pct: pct, fill: this.TK.t6E2F43,
+        return { id: g.id, title: g.title || 'Finish line', pct: pct, fill: met ? this.TK.t6E2F43 : this.TK.tC9849A,
           sum: met ? 'You made it!' : up ? this.numFmt(g, cur) + ' of ' + this.numFmt(g, gv) : this.numFmt(g, left) + ' to go',
           line: last && !last.isStart ? 'Last: ' + this.numFmt(g, cur) + ' · ' + (last.d === 0 ? 'today' : last.d === -1 ? 'yesterday' : this.MONTHS[ld.getMonth()].slice(0, 3) + ' ' + ld.getDate()) + (up && !met ? ' · ' + this.numFmt(g, left) + ' to go' : '') : 'Started at ' + this.numFmt(g, st),
           noPanel: !open, panel: open, valId: 'grv-' + g.id, noteId: 'grn-' + g.id, unitW: this.numUnitWord(g), pre: this.ntypeOf(g) === 'money' ? '$' : '',
@@ -14330,7 +14330,7 @@ class Component extends DCLogic {
       }) : [];
       const growTrack = D <= 0 ? (s.goals || []).filter(g => g.kind === 'track' && g.status === 'active' && !(typeof g.startDay === 'number' && g.startDay > D)).map(g => {
         const v = this.trkSum(g, D), logged = (g.tlog || []).some(e => e.d === D), st = this.trkStatus(g, v, logged);
-        return { id: g.id, title: g.title || 'Tracker', total: this.trkTotalTxt(g, v), hasGoal: !!g.daily, pct: st.pct, bar: st.bar, fg: st.over ? this.TK.t6E2F43 : '#2B2722', line: st.line,
+        return { id: g.id, title: g.title || 'Tracker', total: this.trkTotalTxt(g, v), hasGoal: !!g.daily, pct: st.pct, bar: st.over ? st.bar : (st.pct >= 100 ? this.TK.t6E2F43 : this.TK.tC9849A), fg: st.over ? this.TK.t6E2F43 : '#2B2722', line: st.line,
           aria: (g.title || 'Tracker') + ', ' + this.trkTotalTxt(g, v) + '. ' + st.line + '. Open to log.',
           open: () => this.setState({ view: 'goals', selGoal: g.id, iTab: 'progress', iSetup: false, sel: null, trkDraft: null, trkDay: Object.assign({}, this.state.trkDay || {}, { [g.id]: D }), mobilePage: (this.state.vw || 1194) < 900 ? 'right' : this.state.mobilePage }) };
       }) : [];
