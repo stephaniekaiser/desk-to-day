@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 29, 6:40 PM';</script>
+<script>window.__plannerBuild = 'Dec 29, 6:43 PM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -11620,7 +11620,7 @@ class Component extends DCLogic {
             return Object.assign({ editable: false, amtTxt: '', pre: '', id: rid }, r, { notEdit: !r.editable, canEdit: !!ed, noEdit: !ed, editing: open,
               amtTxt: k === 'track' && r.amtTxt ? r.amtTxt : fmtA(+r.val || 0), unitW: k === 'track' ? r.unit : this.numUnitWord(Object.assign({}, g, { unit: unit })), pre: k === 'track' ? (r.pre || '') : (this.ntypeOf(g) === 'money' ? '$' : ''),
               hasNote: !!String(r.note || '').trim(), noteTxt: r.note || '', noteIndent: (r.indent || 0) + 2,
-              edHasN: !!(ed && ed.hasN), edN: ed ? ed.n || '' : '', edNId: rid + '-n', onEdN: (e) => { if (ed) ed.set({ n: String(e.target.value || '').trim() }); },
+              edHasN: !!(ed && ed.hasN), edN: ed ? ed.n || '' : '', edNId: rid + '-n', onEdN: (e) => { if (ed) ed.set({ n: String(e.target.value || '') }); },
               delAria: askDel ? 'Tap again to delete' : (r.removeLbl || 'Delete'), delTxt: askDel ? 'Delete?' : '', delPad: askDel ? 8 : 0, delBg: askDel ? '#FBE9E4' : 'transparent', delFg: askDel ? '#9A4A3A' : '#A0877C',
               remove: () => { if (this.state.iLgDelAsk !== rid) { this.setState({ iLgDelAsk: rid }); clearTimeout(this._lgDelT); this._lgDelT = setTimeout(() => { if (this.state.iLgDelAsk === rid) this.setState({ iLgDelAsk: null }); }, 4000); return; } this.setState({ iLgDelAsk: null }); r.remove(); },
               whatShow: (r.what || '–') + (k !== 'track' && String(r.note || '').trim() ? ' · ' + r.note : ''), whatC: r.what || String(r.note || '').trim() ? '#2B2722' : '#A89E8E', hasNote: false,
@@ -11628,7 +11628,7 @@ class Component extends DCLogic {
               edHasW: !!(ed && ed.hasW), edHasL: !!(ed && ed.hasW && (g.labels || []).length), edW: ed ? ed.w || '' : '', edT: hm, edL: ed ? ed.l || '' : '',
               edWId: rid + '-w', edTId: rid + '-t', edLId: rid + '-l',
               edLOpts: [{ v: '', l: 'No label' }].concat((g.labels || []).map(lb => ({ v: lb.l, l: lb.l }))),
-              onEdW: (e) => { if (ed) ed.set({ w: String(e.target.value || '').trim() }); },
+              onEdW: (e) => { if (ed) ed.set({ w: String(e.target.value || '') }); },
               onEdL: (e) => { if (ed) ed.set({ l: e.target.value || '' }); },
               onEdT: (e) => { if (!ed) return; const m = /^(\d{1,2}):(\d{2})/.exec(e.target.value || ''); ed.set({ t: m ? (+m[1]) * 60 + (+m[2]) : undefined }); },
               edKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); try { e.target.blur(); } catch (er) {} close(); } }, edDone: close,
