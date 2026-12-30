@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
 <style>html,body{background:#252D2C;height:100%;margin:0}</style>
-<script>window.__plannerBuild = 'Dec 30, 8:39 AM';</script>
+<script>window.__plannerBuild = 'Dec 30, 8:57 AM';</script>
 <script src="dc-runtime.js"></script>
 </head>
 <body>
@@ -2251,8 +2251,8 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{outline:2px so
 <div style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; box-sizing: border-box; padding: 22px 24px 18px; display: flex; flex-direction: column; gap: 12px">
 <header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 6px 10px; padding-left: 16px">
 <div style="min-width: 0">
-<div style="font-size: calc(12px * {{fsH}}); letter-spacing: 0.14em; text-transform: uppercase; color: {{g6B}}; font-weight: 700; margin-bottom: 6px">Plan ahead · {{deskRange}}</div>
 <h2 style="margin: 0; font-family: {{TK.fHead}}; font-weight: 600; font-size: calc(32px * {{fsH}}); line-height: 1.1; color: {{TK.t6E2F43}}; white-space: nowrap"><button onClick="{{jumpDeskWeek}}" aria-label="{{deskWeekName}}. Jump to another week" title="Jump to a week" style="border: 0; background: transparent; padding: 0; margin: 0; font: inherit; color: inherit; display: inline-flex; align-items: center; gap: 6px; cursor: pointer">{{deskWeekName}}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.6"><path d="M6 9l6 6 6-6"></path></svg></button></h2>
+<p style="margin: 2px 0 0; font-size: calc(13.5px * {{fsK}}); color: {{g6B}}">Plan ahead · {{deskRange}}</p>
 </div>
 <div style="display: flex; align-items: center; gap: 6px">
 <sc-if value="{{deskNotCurrent}}" hint-placeholder-val="{{ false }}">
@@ -13234,7 +13234,7 @@ class Component extends DCLogic {
             this.setState(st => ({ toast: null, tasks: st.tasks.map(t => set[t.id] ? Object.assign({}, t, { done: false, doneDay: undefined, doneAt: undefined }) : t), courses: st.courses.map(c => c.id === sel.id ? Object.assign({}, c, { finished: false }) : c) }));
           });
         },
-        scTitlePx: (s.vw || 1194) < 700 ? 26 : 30, scTitleRows: (() => { const w = (s.vw || 1194) < 900 ? Math.max(260, (s.vw || 600) - 200) : 440; const cw = ((s.vw || 1194) < 700 ? 26 : 30) * this.kSoft(0.6, 2) * 0.56; return Math.max(1, Math.min(4, Math.ceil(((sel.title || '').length * cw) / w))); })(), scTitleKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); } },
+        scTitlePx: (s.vw || 1194) < 700 ? 21 : 24, scTitleRows: (() => { const w = (s.vw || 1194) < 900 ? Math.max(260, (s.vw || 600) - 200) : 440; const cw = ((s.vw || 1194) < 700 ? 21 : 24) * this.kSoft(0.6, 2) * 0.56; return Math.max(1, Math.min(4, Math.ceil(((sel.title || '').length * cw) / w))); })(), scTitleKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); } },
         scTitle: sel.title, scOnTitle: (e) => { const v = e.target.value; this.setState({ courses: this.state.courses.map(c => c.id === sel.id ? Object.assign({}, c, { title: v }) : c) }); },
         scBook: sel.book || '', scIsbn: sel.isbn || '',
         scBookOpen: !!s.scBookOpen, scBookOpenA: s.scBookOpen ? 'true' : 'false', scBookChev: s.scBookOpen ? 'rotate(90deg)' : 'none',
@@ -13539,7 +13539,7 @@ class Component extends DCLogic {
                 showPlan: false,
                 work: (() => {
                   const sm5 = this.schedMap(), hm = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
-                  const opts = [15, 30, 45, 60, 90, 120, 150, 180, 240, 300, 360];
+                  const opts = [15, 30, 45, 60, 90, 120, 150, 180, 240, 300, 360, 420, 480, 600, 720, 900, 1200];
                   const fdw = (d) => { const dt = this.dateFor(d); return this.DSHORT[dt.getDay()] + ' ' + this.MONTHS[dt.getMonth()] + ' ' + dt.getDate(); };
                   return this.asWorkTasks(sel, a).map(t => ({ t: t, sc: sm5[t.id], day: sm5[t.id] ? sm5[t.id].day : t.dayAssign }))
                     .sort((x, y) => (x.t.done ? 1 : 0) - (y.t.done ? 1 : 0) || (typeof x.day === 'number' ? x.day : 9e9) - (typeof y.day === 'number' ? y.day : 9e9) || (x.sc ? x.sc.start : 0) - (y.sc ? y.sc.start : 0))
